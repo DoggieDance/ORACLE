@@ -6599,3 +6599,8 @@ cards like Namor." In the builder and in search, on the main site (not only the 
   Talrand, Namor the Sub-Mariner, Blood Artist, Rhystic Study, Smothering Tithe, Sythis, Mulldrifter, Swords to Plowshares,
   Sol Ring, Anointed Procession. Browser checks (desktop 1440, phone 390, Odin 960×540 with the controller layer): open from the
   dossier and deck lines, colors scope, Add, View all, B back. Grizzly Bears gets no button.
+
+## v8.82 — 2026-12-22 — FIX: deck-line button vs the Odin app's X
+The Odin app (odin-apps, ORACLE flavour) as installed before today presses a deck line's FIRST `.dl-btn` for X ("Take out").
+v8.81 put the new Cards That Do This button first, so X would have opened it. The button is now `.dl-role` (styled with the
+`.dl-btn` rules, not one of them); the app update (Y = cards that do this, X = the line's last button) waits for the Odin.
