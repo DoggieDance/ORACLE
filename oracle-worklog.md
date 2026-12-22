@@ -6659,3 +6659,11 @@ it… transformed" and read as blink); blink no longer matches a card exiling IT
   the in-deck re-sort had moved the card you just added to the end of its row, and the Odin's focus with it.
 - Same release: the dossier's In Deck button removes the card (removeCard, Undo toast); setCommander and addCard(asCommander)
   go through withNewCommander(): the old commander moves into the 99 instead of vanishing, and the toast offers Undo.
+
+## v8.87 — 2026-12-22 — FIX: import dropped front-face names of double-faced cards
+Importing the user's Loki list (Moxfield export, front-face names) gave "Imported 96 cards": Glasspool Mimic, Hydroelectric
+Specimen, Poppet Stitcher and Sink into Stupor resolved on Scryfall (/cards/collection matches a front face) but nameToCard is
+keyed by the full "A // B" name, so they were silently skipped — not even counted as not found. Now every face name and the
+front half index the card, and any parsed line still unmatched is pushed to notFound. Also: added cards move to the end of their
+Cards That Do This row again (user preferred that; what they disliked was the Odin's highlight and screen chasing the card,
+fixed in the Odin app: coming back restores the scroll and puts the highlight on the same spot).
