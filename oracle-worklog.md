@@ -6604,3 +6604,19 @@ cards like Namor." In the builder and in search, on the main site (not only the 
 The Odin app (odin-apps, ORACLE flavour) as installed before today presses a deck line's FIRST `.dl-btn` for X ("Take out").
 v8.81 put the new Cards That Do This button first, so X would have opened it. The button is now `.dl-role` (styled with the
 `.dl-btn` rules, not one of them); the app update (Y = cards that do this, X = the line's last button) waits for the Odin.
+
+## v8.83 — 2026-12-22 — Cards That Do This, judged as a deck builder would use it
+Asked "does it work well for building your current deck?", I ran a mono-blue Talrand deck's cards (Opt, Brainstorm, Ponder,
+Counterspell, Mana Drain, Arcane Signet, Cyclonic Rift, Snap, Rhystic Study, High Tide, Blue Sun's Zenith, Frantic Search,
+Pongify, Archmage Emeritus) through it in U. Good: counters, rocks, bounce, Rhystic, Talrand. Wrong, and fixed:
+- Side jobs ranked as main jobs (Arcane Denial's delayed draw 2nd for Brainstorm; Eldrazi Scion makers for High Tide): a match
+  that is not the candidate's PRIMARY job drops two tiers; quoted granted abilities are stripped before reading effects.
+- Draw lumped together (Opt next to Blue Sun's Zenith): cost bands (≤2, 3–4, 5+) and scale-vs-fixed are tiers, but ONLY for
+  the cards / dig / mana / bodies families: free counters and removal have misleading mana values (Force of Will, 5).
+- Gifts to opponents read as yours (Beast Within's Beast, Varchild's Survivors, "each opponent draws"): token/draw/life
+  effects whose subject is another player are skipped; "that player" counts as another only when the trigger named one
+  (Howling Mine and High Tide stay readable).
+- Rocks with a cash-in (Mind Stone, Commander's Sphere): a {T}: Add ability weighs like any activated job, so it stays primary.
+- Mana search now includes "add an amount of" (Mana Drain) and "adds an additional" (High Tide, Wild Growth).
+- In the overlay, cards already in the deck sort to the back of each shelf.
+Coverage 67.3% (was 68.6%: cards whose only "job" was an opponent's gift or a quoted grant are no longer read).

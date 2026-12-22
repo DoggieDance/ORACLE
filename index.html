@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Oracle">
 <meta name="theme-color" content="#0a0b12">
 <title>Oracle — Commander Deck Builder</title>
-<meta name="oracle-build" content="v8.82 · 2026-12-22">
+<meta name="oracle-build" content="v8.83 · 2026-12-22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0c46a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f0da89'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2259,7 +2259,7 @@
 <body>
 <div id="root"><div class="boot-state">Loading Oracle…</div></div>
 <script>
-console.info('%cORACLE%c v8.82 \u00B7 2026-12-22', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
+console.info('%cORACLE%c v8.83 \u00B7 2026-12-22', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
 window.__oracleShowBootFailure = function (msg) {
   var r = document.getElementById('root');
   if (r && !window.__oracleMounted) r.innerHTML = '<div class="boot-state">' + msg + '<br>Pull down to refresh and try again.</div>';
@@ -18831,6 +18831,7 @@ function Skeletons({ n, wrap, lines }) {
 // Newest first. One entry per improvement run. The badge in the topbar shows
 // CHANGELOG[0].build and must always match <meta name="oracle-build">.
 const CHANGELOG = [
+    { build: 'v8.83', date: '2026-12-22', focus: 'ui', commander: '—', summary: "CARDS THAT DO THIS, sharper for deck building. A card whose main job is the same now comes before one that only does it on the side (Opt finds Brainstorm, Consider and Thought Scour, not Arcane Denial's delayed draw). Cheap and expensive card draw, mana and token cards are told apart (cantrips vs Blue Sun's Zenith; 2-mana vs 4-mana rocks), while counterspells and removal are not, so Force of Will stays with Counterspell. Tokens, cards or life handed to an OPPONENT no longer count as yours (Beast Within's Beast, Varchild's Survivors), abilities granted in quotes no longer count as the card's own (an Eldrazi Scion's mana), and a rock's tap-for-mana is its main job even when it can be cashed in for a card (Mind Stone). Cards already in your deck move to the back of each shelf." },
     { build: 'v8.82', date: '2026-12-22', focus: 'ui', commander: '—', summary: "FIX — the new Cards That Do This button on deck lines no longer takes the place of Take Out on the Odin's controller (X), for the Odin app as it is installed now. Looks and works the same everywhere else." },
     { build: 'v8.81', date: '2026-12-22', focus: 'ui', commander: '—', summary: "NEW — CARDS THAT DO THIS. Every card's dossier, and every line in a deck, can now find cards that do the same job. ORACLE reads the card's text into what it watches for and what it does (Talrand watches your instants and sorceries and makes a 2/2 Drake) and lays out up to four shelves: cards that do the same thing (Young Pyromancer, Murmuring Mystic, and Kykar, which sees every noncreature spell), payoffs that scale with the spell (Namor the Sub-Mariner makes a Merfolk per blue mana symbol, Shark Typhoon an X/X), the same payoff from other spells (Sigil of the Empty Throne on enchantments, Sai on artifacts) and the same trigger with other payoffs (Guttersnipe, Archmage Emeritus). A card with several jobs lets you pick which one to match. With a deck open it keeps to your commander's colors unless you choose Any colors. Removal, mana rocks, doublers and other cards without a trigger get the same effect, the same effect in another form, and close cousins. Shelves are decided by what the cards say; EDHREC rank only orders them." },
     { build: 'v8.80', date: '2026-11-24', focus: 'ui', commander: '—', summary: "FIX — the new Every Token Counts shelf listed Get Lost, whose Map tokens go to the OPPONENT whose creature you removed. Cards where the other player's controller creates the tokens are now left out." },
@@ -24517,7 +24518,7 @@ const ROLE_TRIGGERS = [
     { k: 'dice', g: 'misc', label: 'you roll a die', short: 'dice', re: /\byou roll (?:a|one or more) d(?:ie|ice)|\byou roll\b/, q: 'you roll' },
     // the turn
     { k: 'upkeep', g: 'turn', label: 'your upkeep begins', short: 'upkeep', re: /\bat the beginning of (?:your|each)(?: player's| opponent's)? upkeep/, q: 'at the beginning of (?:your|each) upkeep' },
-    { k: 'draw-step', g: 'turn', label: 'your draw step begins', short: 'draw step', re: /\bat the beginning of (?:your|each(?: player's)?) draw step/, q: 'at the beginning of (?:your|each) draw step' },
+    { k: 'draw-step', g: 'turn', label: 'a draw step begins', short: 'draw step', re: /\bat the beginning of (?:your|each(?: player's)?) draw step/, q: 'at the beginning of (?:your|each) draw step' },
     { k: 'main', g: 'turn', label: 'your main phase begins', short: 'main phase', re: /\bat the beginning of (?:your |each )?(?:precombat |first |second |postcombat )?main phase/, q: 'at the beginning of (?:your )?(?:precombat |first )?main phase' },
     { k: 'combat-begin', g: 'turn', label: 'combat on your turn begins', short: 'combat begins', re: /\bat the beginning of (?:combat on your turn|each combat|combat)\b/, q: 'at the beginning of (?:combat on your turn|each combat)' },
     { k: 'end-step', g: 'turn', label: 'your end step begins', short: 'end step', re: /\bat the beginning of (?:your|each(?: player's| opponent's)?|the next|the) end step/, q: 'at the beginning of (?:your|each) end step' }
@@ -24573,7 +24574,7 @@ const ROLE_EFFECTS = [
     { k: 'counters', f: 'grow', label: 'puts +1/+1 counters', short: '+1/+1 counters', re: /\bputs? (?:a|an|one|two|three|four|x|that many|[a-z]+) \+1\/\+1 counters? on\b|\+1\/\+1 counters? on (?:each|it|~|target|that)\b|\b(?:adapt|bolster|support) (?:\d+|x)\b/, q: '\\+1\\/\\+1 counters? on' },
     { k: 'pump', f: 'grow', label: 'pumps creatures', short: 'pump', re: /\bgets? \+(?:\d+|x)\/\+(?:\d+|x) until end of turn\b|\bget \+(?:\d+|x)\/\+(?:\d+|x) until end of turn\b/, q: 'gets? \\+(?:\\d+|x)\\/\\+(?:\\d+|x) until end of turn' },
     { k: 'anthem', f: 'grow', label: 'pumps the team for good', short: 'anthem', test: e => /\b(?:other )?(?:[a-z]+ )*creatures you control get \+\d+\/\+\d+/.test(e) && !/until end of turn/.test(e), q: 'creatures you control get \\+\\d+\\/\\+\\d+' },
-    { k: 'mana', f: 'mana', label: 'makes mana', short: 'mana', re: /\badds? (?:an additional |one additional )?(?:\{[wubrgcs0-9x]\}|one mana|two mana|three mana|x mana|an amount of|mana)|\badds? (?:one|two|three) mana\b/, q: 'add (?:\\{|one mana|two mana|three mana|x mana)' },
+    { k: 'mana', f: 'mana', label: 'makes mana', short: 'mana', re: /\badds? (?:an additional |one additional )?(?:\{[wubrgcs0-9x]\}|one mana|two mana|three mana|x mana|an amount of|mana)|\badds? (?:one|two|three) mana\b/, q: 'adds? (?:an additional |one additional )?(?:\\{|one mana|two mana|three mana|x mana|an amount of)' },
     { k: 'ramp', f: 'mana', label: 'puts lands onto the battlefield', short: 'land ramp', test: e => ROLE_RAMP_RE.test(e), q: 'search your library for [^.]*land[^.]*onto the battlefield' },
     { k: 'cost', f: 'mana', label: 'makes spells cheaper', short: 'cost cut', test: e => /\b(?:spells?|abilities)\b[^.]{0,50}?\bcosts? \{\d+\} less\b/.test(e) && !/~ costs? \{/.test(e), q: 'costs? \\{\\d\\} less' },
     { k: 'untap', f: 'mana', label: 'untaps permanents', short: 'untap', re: /\buntap (?:target|all|each|it|~|up to (?:one|two|three|x)|that|those|another|two|x|one)\b/, q: 'untap (?:target|all|each|up to|another|two)' },
@@ -24615,14 +24616,36 @@ const ROLE_EFFECTS = [
 const ROLE_EFF_BY_K = {};
 const ROLE_EFF_NOUN = {'token-copy': 'Token copies', 'tokens': 'Creature tokens', 'treasure': 'Treasure', 'clue': 'Clues', 'food': 'Food', 'thing-token': 'Tokens', 'loot': 'Looting', 'draw': 'Card draw', 'impulse': 'Impulse draw', 'dig': 'Card selection', 'burn': 'Damage', 'drain': 'Life drain', 'lifegain': 'Lifegain', 'counters': '+1/+1 counters', 'pump': 'Pump', 'anthem': 'Anthems', 'mana': 'Mana', 'ramp': 'Land ramp', 'cost': 'Cost reduction', 'untap': 'Untapping', 'copy': 'Spell copies', 'scry': 'Scry', 'mill': 'Mill', 'tutor': 'Tutors', 'recur': 'Recursion', 'reanimate': 'Reanimation', 'wipe': 'Board wipes', 'destroy': 'Destroy removal', 'exile': 'Exile removal', 'burn-creature': 'Burn removal', 'bounce': 'Bounce', 'shrink': '-N/-N removal', 'fight': 'Fight removal', 'steal': 'Theft', 'counter': 'Counterspells', 'edict': 'Edicts', 'discard': 'Discard', 'blink': 'Flicker', 'proliferate': 'Proliferate', 'extra-combat': 'Extra combats', 'double-tokens': 'Token doublers', 'double-counters': 'Counter doublers', 'retrigger': 'Trigger doublers', 'extra-land': 'Extra land drops', 'goad': 'Goad', 'protect': 'Protection', 'tuck': 'Tuck removal', 'clone': 'Clones', 'equip-protect': 'Protective gear', 'equip-boost': 'Boosting gear', 'evasion': 'Team evasion', 'pillow': 'Attack taxes', 'land-recursion': 'Land recursion'};
 ROLE_EFFECTS.forEach(e => { ROLE_EFF_BY_K[e.k] = e; e.noun = ROLE_EFF_NOUN[e.k] || e.label; });
-const ROLE_EXCLUSIVE = { tokens: 'token-copy', draw: 'loot', exile: 'blink' };    // the plain one yields to the specific one
-function roleEffectsOf(eff) {
+const ROLE_EXCLUSIVE = { tokens: 'token-copy', draw: 'loot', exile: 'blink' };
+// Effects that can be handed to another player: "its controller creates a 3/3 Beast" (Beast Within), "each opponent draws a
+// card", "that player creates that many Survivors" (Varchild). Only a match whose subject is you (or no one) counts.
+const ROLE_GIFTABLE = { tokens: 1, treasure: 1, clue: 1, food: 1, 'thing-token': 1, draw: 1, loot: 1, lifegain: 1, 'token-copy': 1 };
+const ROLE_OTHER_SUBJECT_RE = /\b(?:its controller|their controllers?|each opponent|target opponent|an opponent|defending player|each other player|its owner|that (?:creature|permanent|spell)'s controller)\s+(?:may\s+)?$/;
+// "that player" is someone else only when the trigger named an opponent ("deals combat damage to a player, that player
+// creates..."); after "each player's draw step" it is everyone, you included (Howling Mine, High Tide).
+const ROLE_THAT_PLAYER_RE = /\bthat player\s+(?:may\s+)?$/;
+const ROLE_OPP_TRIGGER_RE = /\b(?:an opponent|each opponent|defending player|deals (?:combat )?damage to (?:a|target) player|target (?:opponent|player))\b/;
+const ROLE_GLOBAL_RE = new Map();    // the plain one yields to the specific one
+function roleEffectsOf(eff, trigText) {
     const e = String(eff || '');
+    const oppTrig = ROLE_OPP_TRIGGER_RE.test(String(trigText || ''));
     const found = [];
     ROLE_EFFECTS.forEach(d => {
         let at = -1;
         if (d.test) { if (d.test(e)) { const m = e.match(/\b(?:exile|search|creatures you control|put)\b/); at = m ? m.index : 0; } }
-        else { const m = e.match(d.re); if (m && !(d.mine && /^[^.]{0,24}?\byou (?:control|own)\b/.test(e.slice(m.index + m[0].length)))) at = m.index; }
+        else {
+            if (!ROLE_GLOBAL_RE.has(d.k)) ROLE_GLOBAL_RE.set(d.k, new RegExp(d.re.source, 'g'));
+            const g = ROLE_GLOBAL_RE.get(d.k);
+            g.lastIndex = 0;
+            let m;
+            while ((m = g.exec(e)) !== null) {
+                if (m[0] === '') { g.lastIndex++; continue; }
+                if (d.mine && /^[^.]{0,24}?\byou (?:control|own)\b/.test(e.slice(m.index + m[0].length))) continue;
+                const before = e.slice(Math.max(0, m.index - 48), m.index);
+                if (ROLE_GIFTABLE[d.k] && (ROLE_OTHER_SUBJECT_RE.test(before) || (oppTrig && ROLE_THAT_PLAYER_RE.test(before)))) continue;
+                at = m.index; break;
+            }
+        }
         if (at >= 0) found.push({ d: d, at: at });
     });
     const keys = new Set(found.map(x => x.d.k));
@@ -24673,25 +24696,27 @@ function readRoles(card) {
     const abilities = [];
     const seen = new Set();
     roleAbilities(card).forEach(ab => {
-        const effs = roleEffectsOf(ab.eff);
+        ab.eff = String(ab.eff || '').replace(/"[^"]*"/g, ' ');
+        const effs = roleEffectsOf(ab.eff, ab.trigText);
         if (!effs.length) return;
-        let trig = null;
+        let trig = null, trigs = [];
         if (ab.kind === 'trig') {
             const ts = roleTriggersOf(ab.trigText);
+            trigs = ts;
             trig = ts[0] || { k: 'other', g: 'other', label: ab.trigText.replace(/^(?:whenever|when|at the beginning of) /, ''), short: 'its trigger' };
         }
         const sig = (trig ? trig.k : ab.kind) + '|' + effs.map(e => e.k).join(',');
         if (seen.has(sig)) return;
         seen.add(sig);
         abilities.push({
-            kind: ab.kind, trig: trig, effs: effs, scale: roleScale(ab.trigText, ab.eff, effs[0].k), body: roleTokenBody(ab.eff),
+            kind: ab.kind, trig: trig, trigs: trigs, effs: effs, scale: roleScale(ab.trigText, ab.eff, effs[0].k), body: roleTokenBody(ab.eff),
             cost: ab.cost || '', src: ab.src, faceType: ab.face ? ab.face.type : '',
             once: !!(trig && trig.one)
         });
     });
     // The job the shelves open on: a repeatable trigger first (that is an engine), then a spell's
     // effect, an activated ability, a static one, a one-shot trigger, a plain mana ability.
-    const weight = a => a.kind === 'trig' ? (a.trig.k === 'other' ? 4 : (a.once ? 5 : 9)) : a.kind === 'spell' ? 8 : a.kind === 'act' ? (a.effs[0].k === 'mana' ? 3 : 7) : 6;
+    const weight = a => a.kind === 'trig' ? (a.trig.k === 'other' ? 4 : (a.once ? 5 : 9)) : a.kind === 'spell' ? 8 : a.kind === 'act' ? (a.effs[0].k === 'mana' && !/\{t\}/.test(a.cost) ? 3 : 7) : 6;
     let primary = -1, best = -1;
     abilities.forEach((a, i) => { const w = weight(a) * 10 + (ROLE_EFF_WEIGHT[a.effs[0].k] || 5); if (w > best) { best = w; primary = i; } });
     const out = { abilities: abilities, primary: primary };
@@ -24767,6 +24792,18 @@ function roleQs(base, frags, tail, extra) {
 // Each shelf has a Scryfall query (what to fetch), keep() (does a fetched card belong) and close()
 // (how near it is, lower first; EDHREC rank breaks ties). roleAssign() puts every fetched card on the
 // FIRST shelf that keeps it, whichever query found it, so a card one query misses still lands right.
+// Does this job watch one of these triggers (any of a compound clause's: "enters or attacks")?
+function roleWatches(y, keys) { return !!(y && y.trig && ((y.trigs && y.trigs.length ? y.trigs : [y.trig]).some(t => keys.indexOf(t.k) !== -1))); }
+// Closeness tiers shared by every shelf: the matched job should be the card's MAIN job (Arcane Denial's delayed draw
+// is not what it is for), cost about the same (cheap cantrips vs refuel spells; 2-mana vs 4-mana rocks), and scale
+// the same way (Opt draws one, Blue Sun's Zenith draws X).
+const ROLE_BANDED = { cards: 1, dig: 1, mana: 1, bodies: 1 };   // not removal or counters: Force of Will is free, its 5 is misleading
+function roleBand(mv) { return mv <= 2 ? 0 : (mv <= 4 ? 1 : 2); }
+function roleShapeTier(a, src, y, c, r) {
+    return (r && r.abilities[r.primary] !== y ? 2 : 0)
+        + (ROLE_BANDED[a.effs[0].f] ? Math.abs(roleBand(c.cmc || 0) - roleBand(src.cmc || 0)) : 0)
+        + (ROLE_AMOUNT_EFFECTS[a.effs[0].k] && ((y.scale.k !== 'one') !== (a.scale.k !== 'one')) ? 1 : 0);
+}
 function roleShelves(src, a, ci) {
     const srcIsLand = /\bLand\b/.test(String(src.type_line || '').split('//')[0]);
     const base = 'legal:commander -oracleid:' + src.oracle_id + (ci != null ? (ci ? ' id<=' + ci : ' id:c') : '') + (srcIsLand ? '' : ' -t:land');
@@ -24792,16 +24829,16 @@ function roleShelves(src, a, ci) {
                 ? 'These watch the spells ' + nm + ' watches and answer with ' + nounLc + '. Cards that see every noncreature spell, or every spell, see your ' + (T.sees === 'IS' ? 'instants and sorceries' : 'spells') + ' too.'
                 : 'These watch for the same thing as ' + nm + ' (' + T.label + ') and answer with ' + nounLc + '.',
             qs: roleQs(base, sameF, '[^.]*' + E.q),
-            keep: x => x.abilities.find(y => y.trig && same.indexOf(y.trig.k) !== -1 && has(y, E.k) && (srcScales || y.scale.k === 'one')),
-            close: y => (y.trig.k === T.k ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2) + (a.body && y.body === a.body ? -0.5 : 0)
+            keep: x => x.abilities.find(y => roleWatches(y, same) && has(y, E.k) && (srcScales || y.scale.k === 'one')),
+            close: (y, c, r) => (roleWatches(y, [T.k]) ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2) + (r && r.abilities[r.primary] !== y ? 1 : 0) + (a.body && y.body === a.body ? -0.5 : 0)
         });
         if (ROLE_AMOUNT_EFFECTS[E.k]) shelves.push({
             key: 'scales', title: srcScales ? 'Also scales' : (spells ? 'Scales with the spell' : 'Scales up'),
             sub: noun + ', scaled up',
             why: spells ? 'The count or size comes from the spell itself: its mana value, its colored mana symbols, or X. Bigger spells pay more.' : 'The same payoff, multiplied: "that many", "for each", "equal to". A wider board or a bigger trigger pays more.',
             qs: roleQs(base, spells ? [groupQ] : sameF, '[^.]*' + E.q, 'o:/(?:that many|equal to|for each|where x is|x\\/x|mana value|mana symbols)/'),
-            keep: x => x.abilities.find(y => (spells ? sameGroup(y) : (y.trig && same.indexOf(y.trig.k) !== -1)) && has(y, E.k) && y.scale.k !== 'one'),
-            close: y => (same.indexOf(y.trig.k) !== -1 ? 0 : 1) + (y.scale.k === 'pips' || y.scale.k === 'mv' ? -0.5 : 0)
+            keep: x => x.abilities.find(y => (spells ? sameGroup(y) : roleWatches(y, same)) && has(y, E.k) && y.scale.k !== 'one'),
+            close: y => (roleWatches(y, same) ? 0 : 1) + (y.scale.k === 'pips' || y.scale.k === 'mv' ? -0.5 : 0)
         });
         shelves.push({
             key: 'elsewhere', title: spells ? 'Same payoff, other spells' : (T.one ? 'Same payoff, other moments' : 'Same payoff, other triggers'),
@@ -24809,15 +24846,15 @@ function roleShelves(src, a, ci) {
             why: spells ? 'The same ' + nounLc + ', watching other kinds of spells: enchantments, artifacts, creatures, big spells, a second spell a turn. They suit a deck that casts those, or sit beside ' + nm + ' in one that casts both.' : 'The same ' + nounLc + ' from a different trigger. A deck that makes that happen gets the same payoff' + (T.g !== 'self' ? '; the closest triggers come first.' : '.'),
             qs: roleQs(base, [groupQ], '[^.]*' + E.q),
             keep: x => x.abilities.find(y => (spells ? sameGroup(y) : repeatable(y)) && has(y, E.k)),
-            close: y => (y.trig.g === T.g ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2)
+            close: (y, c, r) => (y.trig.g === T.g ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2) + (r && r.abilities[r.primary] !== y ? 1 : 0)
         });
         if (!T.one) shelves.push({
             key: 'watch', title: 'Same trigger, other payoffs',
             sub: 'Other payoffs when ' + T.label,
             why: 'These watch the same thing as ' + nm + ' but pay off another way: cards, damage, mana, counters. Same deck, a different reward.',
             qs: roleQs(base, sameF, ''),
-            keep: x => x.abilities.find(y => y.trig && same.indexOf(y.trig.k) !== -1 && !has(y, E.k)),
-            close: y => (y.trig.k === T.k ? 0 : 1)
+            keep: x => x.abilities.find(y => roleWatches(y, same) && !has(y, E.k)),
+            close: y => (roleWatches(y, [T.k]) ? 0 : 1)
         });
     } else {
         // A spell's effect, an activated or a static ability: the same effect in the same form, in the
@@ -24833,7 +24870,7 @@ function roleShelves(src, a, ci) {
         const srcTg = roleTargets(a.eff || a.src), srcAmt = E.k === 'mana' ? roleManaAmt(a.src) : 0;
         // whole tiers: a card of the same type that hits what the source hits (or makes as much mana)
         // is tier 0; each mismatch drops it a tier; inside a tier, EDHREC orders.
-        const near = (y, c) => (y.effs[0].k === E.k || y.effs[0].f === fam ? 0 : 2) + (mainType && String(c.type_line || '').toLowerCase().indexOf(mainType) !== -1 ? 0 : 1)
+        const near = (y, c, r) => roleShapeTier(a, src, y, c, r) + (y.effs[0].k === E.k || y.effs[0].f === fam ? 0 : 2) + (mainType && String(c.type_line || '').toLowerCase().indexOf(mainType) !== -1 ? 0 : 1)
             + (srcTg ? (roleTargets(y.src).split('').some(ch => srcTg.indexOf(ch) !== -1 || ch === 'P') ? 0 : 1) : 0)
             + (srcAmt ? Math.min(2, Math.abs(roleManaAmt(y.src) - srcAmt)) : 0);
         const how = isSpell ? ', as a spell' : (a.kind === 'act' ? ' you can activate' : '');
@@ -24876,7 +24913,7 @@ function roleAssign(shelves, cards) {
         const r = readRoles(c);
         for (let i = 0; i < shelves.length; i++) {
             const m = shelves[i].keep(r);
-            if (m) { out[i].push({ card: c, match: m, close: shelves[i].close(m, c) }); break; }
+            if (m) { out[i].push({ card: c, match: m, close: shelves[i].close(m, c, r) }); break; }
         }
     });
     out.forEach(list => list.sort((x, y) => (x.close - y.close) || ((x.card.edhrec_rank || 1e9) - (y.card.edhrec_rank || 1e9))));
@@ -24985,7 +25022,8 @@ function RoleOverlay({ source, deck, onClose, onAdd, onOpenDetail, onViewAll }) 
                 React.createElement("div", { className: "symbol" }, "\u2726"),
                 React.createElement("div", null, "ORACLE can't read a job from this card's text yet.")),
             shelves.map((sh, si) => {
-                const list = (state.lists[si] || []).slice(0, 16);
+                // building a deck, the cards you don't have yet come first; ones already in it keep their ✓ at the back
+                const list = (state.lists[si] || []).map((x, k) => [x, k]).sort((p, q) => (isInDeck(p[0].card) - isInDeck(q[0].card)) || (p[1] - q[1])).map(p => p[0]).slice(0, 16);
                 if (!list.length) {
                     if (!loading || si < state.done) return null;
                     return React.createElement("div", { key: sh.key, className: "synergy-section rail-in" },
