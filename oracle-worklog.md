@@ -6647,3 +6647,15 @@ them / divided as you choose" (burn), token and type anthems, "sacrifices each/a
 creature card", quoted "{T}: Add" grants (Cryptolith Rite) count as mana. New jobs: tap (tappers), fog, regenerate, topdeck
 (Sensei's Top). X spells scale as "as big as the X you pay". Still unread by design: vanilla/keyword-only. Still missing
 (bigger work): rule changers (stax), copy-ability, flash grants, growing stats.
+
+## v8.86 — 2026-12-22 — FIX: The Legend of Kuruk on Talrand's "Does the same thing"
+Reported by the user. Kuruk is a 4-mana Saga (I, II: scry 2, draw; III: exile it, return transformed) whose back face, Avatar
+Kuruk, says "Whenever you cast a spell, create a 1/1 Spirit". The reader treated every face as live. Now: abilities on the back
+face of a transform/flip/meld card carry `later` (tag and job line say "after it transforms"; +100 on closeness, so they sort
+after every card that does the job now; modal DFCs are castable either way and are not `later`). Saga chapter lines ("I, II —")
+become one-shot `chapter` triggers before ability words are stripped (chapter III had been stripped to "exile ~, then return
+it… transformed" and read as blink); blink no longer matches a card exiling ITSELF or returning transformed.
+- Same release: a card added while the overlay is open stays in place (deck snapshot at open decides what sorts to the back);
+  the in-deck re-sort had moved the card you just added to the end of its row, and the Odin's focus with it.
+- Same release: the dossier's In Deck button removes the card (removeCard, Undo toast); setCommander and addCard(asCommander)
+  go through withNewCommander(): the old commander moves into the 99 instead of vanishing, and the toast offers Undo.
