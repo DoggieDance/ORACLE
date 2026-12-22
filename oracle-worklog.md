@@ -6637,3 +6637,13 @@ option", plus Orvar (cheap spells that target any permanent type), wheels and do
 - Feeds It shelf on engines: cast triggers get cheap spells of the kind they watch (cantrips first; 0-cost suspend cards count
   as 1); Orvar's "if it targets one or more other permanents you control" gets the own-target fuel; death and sacrifice
   triggers get sac outlets.
+
+## v8.85 — 2026-12-22 — Cards That Do This reads more cards (67.3% → 71.8%)
+Unread nonland cards, sorted by why (Jan-2024 bulk, 7,500 of 24,936): known trigger + unknown effect 2,285; rule changers
+("can't", "instead", "may play") 1,526; activated, unknown effect 1,050; keywords only 963 (correctly unread); other statics
+905; spells, unknown effect 549; growing stats 222. This pass fixed wording gaps and my v8.83 quote-strip regression:
+"returns/puts" and "each player's graveyard" (reanimate), "up to three/four" (recursion), "any number of targets / each of
+them / divided as you choose" (burn), token and type anthems, "sacrifices each/all" (edicts), Animate Dead's "return enchanted
+creature card", quoted "{T}: Add" grants (Cryptolith Rite) count as mana. New jobs: tap (tappers), fog, regenerate, topdeck
+(Sensei's Top). X spells scale as "as big as the X you pay". Still unread by design: vanilla/keyword-only. Still missing
+(bigger work): rule changers (stax), copy-ability, flash grants, growing stats.
