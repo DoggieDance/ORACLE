@@ -6464,3 +6464,138 @@ sink). Every digest opens with the card's OFFICIAL RULINGS (Scryfall) as referee
 
 Blast radius vs live v8.72 over 3,675 commanders: 40 changed (39 own-entry gain Copy the Commander, Maha gains a rail; Gisa's
 rail changed contents not name), 0 lost a rail, 0 errors. Rendered rails read.
+
+## v8.74 — 2026-11-24 — PAIR STUDY: God-Eternal Rhonas (missed) vs Xenagos, God of Revels (studied, community gap)
+
+Community first: Arctic Shift digests (Rhonas 14 threads/135 comments + 8 rulings; Xenagos 139 threads/143 comments + 14
+rulings), plus Bennie Smith's SCG "Doubling Your Fun With God-Eternal Rhonas" and EDHREC "Technically Playable: Xenagos".
+
+- Rhonas rendered NO atom (two abilities, so the v8.71 own-entry fallback correctly declined). New atom **teamdouble**
+  (TEAM_DOUBLE_RE: "double the power (and toughness) of each (other) creature you control") — reaches Rhonas and Zopandrel.
+  Family: Bodies Worth Doubling (pow>=5 evasive) · Team Trample (TEAM_TRAMPLE_Q — r/EDH's top objection "no trample and gets
+  chumped") · Cash In the Power (CASH_POWER_Q) · Re-Trigger the Entry (test: entry trigger — blink, Sabertooth/Stampeding
+  Wildebeests bounce, Panharmonicon, Helm of the Host/Blade of Selves) · Extra Combats (test: combat trigger). Plan "Double and
+  Trample". Ruling 701.9b: doubling reads power as it resolves → pump/overrun first (in the why).
+- Xenagos: new **Cash In the Power** rail (Greater Good, Momentous Fall, Life's Legacy, Rishkar's Expertise, Soul's Majesty,
+  Fling, Chandra's Ignition, Warstorm Surge, Soul's Fire — every one named in threads). Gated by FREE_POWER_DOUBLE_RE (free
+  beginning-of-combat doubling of the creature's own power): the first cut leaked it onto Tuya/Skanos/Syr Faren/Arahbo/Doran and
+  displaced a real shelf on each under the 9-rail budget. Insight extended (tall not wide; keeping devotion <7 on purpose;
+  5–6 MV fatties). Trap cap is 5, so the finding went into the insight.
+- Found while reading the diff: DORAN, BESIEGED BY TIME was read as a combat power-doubler because his X ("the difference between
+  its power and toughness") contains the word "power". COMBAT_DOUBLER_PUMP_RE now excludes "the difference"; Doran swaps the
+  Xenagos shelves for Declare-Step Triggers + Extra Combats.
+- Caught by Scryfall QA of rendered queries: unclosed paren in Re-Trigger (fixed); family whys that named Rhonas-only facts
+  (third-from-top, Reddit quote) moved to Rhonas's STUDY_DB so Zopandrel's report stays true.
+- Zopandrel: Extra Combats rail is trimmed by the v7.51 9-rail budget (countersgen takes 3 slots off his indestructible-counter
+  line — a likely misread, LEAD for a later study); Ramp to the Bomb drops out of the top atoms.
+
+Blast radius vs live v8.73 over 3,675 commanders: 4 changed (Rhonas, Xenagos, Zopandrel, Doran), 0 errors. Every new query
+run live on Scryfall in the commander's colours; rendered rails read.
+
+## v8.75 — 2026-11-24 — KEYWORD COUNTERS ARE KEYWORDS (lead from the v8.74 Zopandrel read)
+
+- countersgen fired on any "counter on", so a keyword counter a commander puts on ITSELF as protection ("put an indestructible
+  counter on Mondrak") dealt Counter Batteries / Proliferate / Counter Sinks — proliferating a keyword counter does nothing.
+  New COUNTERS_GEN_RE: a keyword counter (flying…shield) no longer counts; adds "removing a counter" (Falco Spara), "kinds of
+  counters" (Perrie), "counters remain on" (Me, the Immortal). 19 changed: the four Dominus praetors, Captain America, Rigo,
+  Mai, Super-Adaptoid, Owen Grady, Grist, Sorin, Beorn, Butch, Rinoa, Abigale, Gilraen, Miles lose a wrong Counter Engine;
+  PIR (was plan-less) and BRAD BOIMLER ("that many plus one of each of those kinds of counters" — counter doublers) GAIN it.
+- Same misread in the Voltron keyword fallback (commanders with no printed keywords): "indestructible counter" fired Voltron and
+  LED Mondrak (a token doubler). Stripped before the test: Mondrak, Drivnod, Arwen and four Myojins lose Voltron.
+- The counters fix left CAPTAIN AMERICA, SUPER-SOLDIER plan-less, which exposed the real gap: TRIBE_SCAN_RE matched only
+  "<tribe>s you control", so "-es" plurals ("other HEROES you control") never read. Now `e?s`; five Hero commanders gain
+  Hero Typal (297 Heroes legal). pluralTribe gained hero→heroes ("More Heros" → "More Heroes", 17 titles).
+Blast radius vs v8.74: 19 + 5 + 24(17 title-only) changed, 0 errors; Hero shelves QA'd live on Scryfall.
+
+## v8.76 — 2026-11-24 — STUDY: Neyith of the Dire Hunt (recorded miss closed)
+
+The pingcreature note had recorded Neyith (2,098 decks) as a deliberate miss: she rewards fights without causing one, so no
+damage clause existed to read, and widening to the bare word `fight` would cross the enrage eTest. Community first (32 threads /
+109 comments, 8 rulings; Goonhammer primer), then a dedicated door: FIGHT_PAYOFF_RE reads only the PAYOFF template ("whenever
+one or more creatures you control fight…"), so causers (The Tarrasque, Kogla) stay out — Tarrasque matched a first cut and was
+excluded by reading it. Family `fightpay`: Creatures That Fight (players: fight on bodies beats fight spells) · Fight Spells
+(fight ONLY — bites draw nothing, per ruling) · Deathtouch Fighters (DEATHTOUCH_GRANT_Q — the exact shelf the old note named:
+Ohran Frostfang, Basilisk Collar, Saryth) · Lures & Forced Blocks (test: "become blocked"). Plan "Fight Club". STUDY_DB: 4 traps
+(bites, fight-spell control piddles out, defender picks the forced blocker → trample/deathtouch, once per combat / 3 mana).
+Blast radius: 1 changed (Neyith), 0 errors. Every shelf QA'd live on Scryfall in RG.
+
+## v8.77 — 2026-11-24 — STUDY: Florian, Voldaren Scion (and the "life lost this turn" class)
+
+Florian rendered nothing. Community (21 threads / 70 comments, 7 rulings; CSI article) + a census found a class of seven:
+Neheb the Eternal, Rakdos Lord of Riots, Florian, Sygg, Davros, Abaddon, Megatron — all read "life your opponents lost this
+turn". New atom `lostlife` (LIFE_LOST_RE) excludes the mana-per-point template that P.combatMana owns, so Neheb and Megatron
+are byte-identical. Family: Bleed Every Opponent (BLEED_EACH_Q — total across opponents, must be on YOUR turn) · Double the
+Damage · Extra Combats (test: "postcombat main" — ruling: every main after the first is postcombat). Plan "Bleed and Cash In".
+STUDY_DB Florian: X 3-5 is enough (one card exiled), keep mana for postcombat, this-turn/lost-not-net rulings, extra combats.
+Blast radius: 5 changed (Rakdos, Florian, Sygg, Davros, Abaddon — Davros trades two minor shelves under the 9-rail budget),
+0 errors. Shelves QA'd live in BR.
+
+## v8.78 — 2026-11-24 — STUDY: Anzrag, the Quake-Mole (Neyith's pair: paid for being BLOCKED)
+
+Community: 18 threads / 141 comments, 4 rulings, Draftsim guide. Anzrag read only as a generic extra-combat deck; the
+community's whole build is force the block → survive it → have blockers to be blocked by. New atom `blockedpay`
+(BLOCKED_PAY_RE "whenever … becomes blocked", excluding Karn's symmetric "blocks or becomes blocked" stat shift, which led his
+artifact deck in the first cut). Family: Lures & Forced Blocks (LURE_Q, shared with Neyith — one constant) · Survive the
+Block (test BLOCK_STAYS_RE: not for commanders whose trigger returns/exiles/sacrifices/removes the creature — Grazilaxx, Norin,
+Ib Halfheart, Nivea) · Give Them Blockers (Hunted Troll, Akroan Horse, Forbidden Orchard). Plan "Get Blocked".
+Blast radius: 8 changed (Anzrag, Grazilaxx, General Marhault (was plan-less), Norin, She-Hulk, Ib Halfheart, Bill Ferny, Nivea),
+0 errors; She-Hulk/Ib/Bill trade a minor typal-mana or drain shelf under the 9-rail budget. QA'd live in RG.
+
+## v8.79 — 2026-11-24 — STUDY Mondrak, Glory Dominus / Chatterfang, Squirrel General (pair)
+Community first: Scryfall rulings (Mondrak 1, Chatterfang 5), Arctic Shift digests (community/mondrak-glory-dominus.md,
+chatterfang-squirrel-general.md), EDHREC "Power Sink: Chatterfang Off the Walnuts", Commander Spellbook 3000-4871, Cardsrealm.
+Misread: Mondrak led with ARISTOCRATS (sac atom fired on the COST of "{1}{W/P}{W/P}, Sacrifice two…: put an indestructible
+counter on Mondrak") and carried the mana-sink "Activated-Ability Toolbox" plan for the same line. Players treat it as a one-shot
+shield. Fix: SELF_PROTECT_FX_RE (indestructible/hexproof/shield counter on self, regenerate self, self gains indestructible/
+hexproof/protection until EOT; targeted shields excluded) is removed from manaSinkActivations and copyableActivations, and
+stripSelfProtectSac removes such lines from the sac atom's input ONLY when the cost includes mana. A mana-free sac (Yahenni,
+Varolz) is a free outlet and stays aristocrats; the first draft stripped those, and the audit caught it.
+New token-family rails: Every Token Counts (test TOKEN_ANY_REPL_RE, "tokens", not "creature tokens": Treasure/Food/Clue
+makers — Mondrak, Chatterfang, Peregrin, Adrix and Nev, Bard, Quina, Donatello) and Deaths Into Tokens (test
+TOKEN_PLUS_CREATURE_RE — Chatterfang, Quina: dies→create a token; Pitiless Plunderer leads; the 2-card loop).
+Blast radius: 21 changed, 0 errors. Plans: Mondrak → Go-Wide Tokens only; Zopandrel loses Aristocrats (its Extra Combats rail
+returns, closing that open lead); Solphim/Wolverine/Kytheon/Thrun/Korlash lose Toolbox; Ink-Eyes gains Graveyard Value; Rhys the
+Exiled swaps Aristocrats for Lifegain. Jareth, Silvos and Eron lose their only core rail (Ability Copiers on a regenerate/protection
+self-shield) and are now honestly plan-less vanilla beaters. Scryfall QA: Every Token Counts 247 (BG) leads Black Market
+Connections, Deadly Dispute, Tireless Provisioner, Pitiless Plunderer, Academy Manufactor; 95 (W) leads Smothering Tithe;
+Deaths Into Tokens 12 leads Pitiless Plunderer. STUDY_DB: both new, 5 traps + insight each.
+
+## v8.80 — 2026-11-24 — VERIFY live v8.79: Every Token Counts leak
+Live read of Mondrak showed Get Lost on Every Token Counts — "Its controller creates two Map tokens" hands the tokens to the
+victim. TOKEN_NONCREATURE_MAKER_Q now also excludes "controller creates" and "opponents create". W pool 95 → 89, all 89
+read by hand as you-create makers (Smothering Tithe, Academy Manufactor, Monologue Tax, Witch's Oven…). Audit: 0 rail/plan
+changes, 0 errors.
+
+## v8.81 — 2026-12-22 — NEW: CARDS THAT DO THIS (Same Role)
+
+The user's ask: "find cards that can fit the same role in deck building … if you have Talrand, Sky Summoner, you should be able
+to find cards that do similar things … whether it is observing instants or sorceries getting cast or creating tokens when it
+sees that happen … another card creates tokens when it sees enchantments are cast, or makes tokens equal to blue pips in cast
+cards like Namor." In the builder and in search, on the main site (not only the Odin).
+
+- New reader `readRoles(card)`: splits rules text into abilities (triggered / activated / spell / static; modes inherit their
+  trigger; reminder text kept only when it IS an ability, e.g. prowess), and reads each into WATCHES (≈60 triggers in families:
+  spells cast, the board, combat, cards, life, counters, the turn, opponents, the card itself) → DOES (≈55 effects in families:
+  bodies, cards, damage, mana, removal, wipes, doubling …) → SCALES (one / per colored pip / the spell's mana value / "that many"
+  / for each). Scale is read only in the sentence carrying the main effect and only for effects with an amount (Swords' "gains
+  life equal to its power" is the victim's, not a scale). The main effect is the heaviest, then the earliest (Sythis = card draw,
+  not lifegain). Self-targeting is not removal (Ephemerate is blink, not exile).
+- "Same watch": a trigger that sees every spell the source sees counts as the same job (Kykar's noncreature and "any spell"
+  cards see Talrand's instants and sorceries).
+- `roleShelves` builds up to four shelves per job: Does the same thing · Scales with the spell (or Scales up) · Same payoff,
+  other spells/triggers/moments · Same trigger, other payoffs. Spells, activated and static jobs get Does the same thing · the
+  same job in the other form · Close cousins (destroy / exile / bounce / tuck …), ordered by what removal can hit and how much
+  mana a rock makes. `roleAssign` puts every fetched card on the FIRST shelf that keeps it, whichever query found it.
+- UI: `RoleOverlay` (Workshop shelf markup, so desktop grid / phone rails / Odin controller all work), "Find cards that do this"
+  in the dossier (only when a job is read), a button on every deck line including the commander's; scoped to the commander's
+  colors with an Any colors switch; View all hands the shelf's search to the Search tab.
+- SCRYFALL LIMITS FOUND (all silent unless the error is read): a regex nested more than two groups deep → "Too many nested
+  groups", and in a full search that term is DROPPED (the shelf would list all 31,418 cards); more than six regex terms in one
+  search → 400 "Too many regular expression operators used"; one regex with eight alternatives → "Regular expression too
+  complex". Alternatives are sent as separate o:/…/ terms joined by OR, six per search, more → several searches. `~` works
+  inside regexes. Checked: every generated query over the Jan-2024 oracle bulk has depth ≤ 2 and ≤ 6 terms; the 40 most complex
+  regex terms all accepted live.
+- Coverage on 24,936 commander-legal nonland cards (Jan-2024 bulk): a job read on 68.6%. Read-and-shelf checks, local and live:
+  Talrand, Namor the Sub-Mariner, Blood Artist, Rhystic Study, Smothering Tithe, Sythis, Mulldrifter, Swords to Plowshares,
+  Sol Ring, Anointed Procession. Browser checks (desktop 1440, phone 390, Odin 960×540 with the controller layer): open from the
+  dossier and deck lines, colors scope, Add, View all, B back. Grizzly Bears gets no button.

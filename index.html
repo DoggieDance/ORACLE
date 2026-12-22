@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Oracle">
 <meta name="theme-color" content="#0a0b12">
 <title>Oracle — Commander Deck Builder</title>
-<meta name="oracle-build" content="v8.80 · 2026-11-24">
+<meta name="oracle-build" content="v8.81 · 2026-12-22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0c46a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f0da89'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2230,6 +2230,25 @@
     /* Workshop: the Deck Doctor joins the reading column instead of stretching 1200px bars */
     .detail-overlay.synergy-overlay .cov-card { max-width: 760px; margin-left: auto; margin-right: auto; }
   }
+
+  /* v8.81 — CARDS THAT DO THIS (Same Role). The overlay reuses the Workshop's shelves; these are its own parts. */
+  .view-printings-btn.role-btn { border-color: color-mix(in srgb, var(--blue-info) 45%, transparent); background: color-mix(in srgb, var(--blue-info) 11%, transparent); color: #cfe6fb; }
+  .view-printings-btn.role-btn:active { background: color-mix(in srgb, var(--blue-info) 19%, transparent); }
+  .role-jobs { display: flex; flex-direction: column; gap: 6px; margin: 0 2px 14px; }
+  .role-jobs-label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 2px 1px; }
+  .role-job { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; width: 100%; text-align: left; padding: 9px 12px; border: 1px solid var(--hair); border-radius: 12px; background: rgba(255,255,255,.035); color: var(--text); font-family: var(--ios-font); font-size: 13.5px; line-height: 1.35; cursor: pointer; }
+  .role-job.active { border-color: color-mix(in srgb, var(--gold-tint) 58%, transparent); background: color-mix(in srgb, var(--gold-tint) 11%, transparent); }
+  .role-job .rj-when { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dim); }
+  .role-job .rj-watch { color: var(--text-dim); }
+  .role-job .rj-arrow { color: var(--gold-dim); }
+  .role-job .rj-did { color: var(--gold-bright); font-weight: 700; }
+  .role-job .rj-scale { color: var(--blue-info); font-size: 12px; font-weight: 650; }
+  .role-scope { display: flex; margin: 0 2px 16px; }
+  .role-tag { margin: 4px 7px 0; min-height: 2.6em; font-size: 11px; line-height: 1.3; font-weight: 650; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .role-overlay .synergy-section-head { flex-wrap: wrap; row-gap: 1px; }
+  .role-overlay .synergy-section-sub { order: 3; flex: 1 1 100%; white-space: normal; }
+  .dl-btn.dl-role { color: #cfe6fb; }
+  .dl-btn.dl-role svg { width: 15px; height: 15px; }
 </style>
 <style id="press-overrides">
 /* press:state {"tokens":{"--base":"#2a1a0c","--bg":"linear-gradient(180deg, rgba(20, 12, 4, 0) 0%, rgba(12, 7, 2, 0.42) 100%), url(\"data:image/webp;base64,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\") 0 0 / 256px 256px #2a2010","--bg2":"#2f1d0e","--ink":"#160d06","--surface":"#3b2512","--surface2":"#47301a","--panel":"#2c1b0d","--panel-hi":"#3a2513","--glass":"rgba(255, 225, 180, 0.055)","--glass2":"rgba(255, 225, 180, 0.085)","--hair":"rgba(110, 200, 236, 0.3)","--hair2":"rgba(214, 172, 122, 0.3)","--gold-tint":"#3fbbe2","--gold":"#55c8ec","--gold-hi":"#b5e9f9","--gold-lo":"#1b8db3","--gold-bright":"#8fd8f2","--gold-dim":"rgba(160, 222, 242, 0.95)","--gold-ink":"#08202a","--grad-gold":"linear-gradient(180deg, #a3e3f6 0%, #2aa6cf 100%)","--text":"#f1e4c8","--text-dim":"rgba(241, 228, 200, 0.86)","--parch":"#efe2c6","--muted":"color-mix(in srgb, var(--parch) 84%, transparent)","--muted2":"color-mix(in srgb, var(--parch) 74%, transparent)","--white":"#fff8ea","--red-bad":"#ffb2a3","--green-ok":"#6fd197","--blue-info":"#8cc8f2","--purple-syn":"#b9a8f0","--ios-font":"'Crimson Pro', Georgia, 'Times New Roman', serif","--gold-glow":"color-mix(in srgb, var(--gold-tint) 18%, transparent)","--raised":"#4a3019","--display-fill":"linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 40%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.14) 100%), linear-gradient(rgba(200, 240, 248, 0.22), rgba(200, 240, 248, 0.22)), url(\"data:image/webp;base64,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\") 0 0 / 64px 64px #6fb0c2","--display-ink":"transparent","--display-edge":"drop-shadow(0 0 0.5px #b0602c) drop-shadow(0 1px 0 #120a03) drop-shadow(0 0 1px #120a03) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5))"},"fonts":[],"layout":{},"options":{},"quick":{}} */
@@ -2240,7 +2259,7 @@
 <body>
 <div id="root"><div class="boot-state">Loading Oracle…</div></div>
 <script>
-console.info('%cORACLE%c v8.80 \u00B7 2026-11-24', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
+console.info('%cORACLE%c v8.81 \u00B7 2026-12-22', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
 window.__oracleShowBootFailure = function (msg) {
   var r = document.getElementById('root');
   if (r && !window.__oracleMounted) r.innerHTML = '<div class="boot-state">' + msg + '<br>Pull down to refresh and try again.</div>';
@@ -18812,6 +18831,7 @@ function Skeletons({ n, wrap, lines }) {
 // Newest first. One entry per improvement run. The badge in the topbar shows
 // CHANGELOG[0].build and must always match <meta name="oracle-build">.
 const CHANGELOG = [
+    { build: 'v8.81', date: '2026-12-22', focus: 'ui', commander: '—', summary: "NEW — CARDS THAT DO THIS. Every card's dossier, and every line in a deck, can now find cards that do the same job. ORACLE reads the card's text into what it watches for and what it does (Talrand watches your instants and sorceries and makes a 2/2 Drake) and lays out up to four shelves: cards that do the same thing (Young Pyromancer, Murmuring Mystic, and Kykar, which sees every noncreature spell), payoffs that scale with the spell (Namor the Sub-Mariner makes a Merfolk per blue mana symbol, Shark Typhoon an X/X), the same payoff from other spells (Sigil of the Empty Throne on enchantments, Sai on artifacts) and the same trigger with other payoffs (Guttersnipe, Archmage Emeritus). A card with several jobs lets you pick which one to match. With a deck open it keeps to your commander's colors unless you choose Any colors. Removal, mana rocks, doublers and other cards without a trigger get the same effect, the same effect in another form, and close cousins. Shelves are decided by what the cards say; EDHREC rank only orders them." },
     { build: 'v8.80', date: '2026-11-24', focus: 'ui', commander: '—', summary: "FIX — the new Every Token Counts shelf listed Get Lost, whose Map tokens go to the OPPONENT whose creature you removed. Cards where the other player's controller creates the tokens are now left out." },
     { build: 'v8.79', date: '2026-11-24', focus: 'ui', commander: '—', summary: "COMMANDER STUDY — MONDRAK, GLORY DOMINUS and CHATTERFANG, SQUIRREL GENERAL, from the rulings, r/EDH threads, EDHREC's Chatterfang article and Commander Spellbook. Both replace token creation; the difference is the sacrifice. Mondrak's sacrifice only buys itself an indestructible counter, so it no longer reads as an Aristocrats or mana-sink deck and leads with tokens — and the same fix reaches the other Dominuses and self-regenerators (Zopandrel gets its Extra Combats shelf back). A sacrifice that costs no mana (Yahenni, Varolz) is still a free outlet and stays Aristocrats. New shelves: Every Token Counts (Treasure, Food and Clue makers count for token replacers like Mondrak and Chatterfang) and Deaths Into Tokens (Pitiless Plunderer's loop for Chatterfang and Quina). Notes for both commanders cover the shield timing, cast triggers that aren't doubled, the two-card Plunderer loop, +X/-X as removal and the bracket warning." },
     { build: 'v8.78', date: '2026-11-24', focus: 'ui', commander: '—', summary: "COMMANDER STUDY — ANZRAG, THE QUAKE-MOLE, from r/EDH threads, the rulings and Draftsim's guide, and every commander paid when its creature becomes blocked (Anzrag, Grazilaxx, General Marhault, Norin, She-Hulk, Ib Halfheart, Bill Ferny, Nivea). New 'Get Blocked' read: Lures & Forced Blocks (nobody blocks voluntarily), Survive the Block for commanders whose creature stays in combat (Darksteel Plate, Mithril Coat, Dolmen Gate, Zilortha), and Give Them Blockers (Hunted Troll, Akroan Horse, Forbidden Orchard — no blocker means no trigger). Anzrag's notes cover the blocker loop and the deck's missing card draw." },
@@ -19305,6 +19325,7 @@ function App() {
     const [upgrades, setUpgrades] = useState({}); // oracle_id -> {found, ...}
     const [synergyOn, setSynergyOn] = useState(false);
     const [similarFor, setSimilarFor] = useState(null);
+    const [roleFor, setRoleFor] = useState(null); // v8.81: Cards That Do This
     const [scoutFor, setScoutFor] = useState(null); // Scouting Report: read-only workshop for any commander
     const [scoutFocus, setScoutFocus] = useState(null); // v4.96: rail key to scroll to when the report is opened from a dossier "Wants" chip
     const [randomOn, setRandomOn] = useState(false);
@@ -19808,7 +19829,7 @@ function App() {
                 React.createElement("div", { className: 'tab ' + (tab === 'news' ? 'active' : ''), onClick: () => { setTab('news'); haptic(); } }, "News")),
             React.createElement("button", { className: "build-badge", "aria-label": "What's new in Oracle", onClick: () => { setWhatsNewOn(true); haptic(); } }, BUILD)),
         tab === 'search' && (React.createElement(SearchScreen, { decks: decks, onGoTab: (t) => setTab(t), injectQuery: searchInject, onInjectConsumed: () => setSearchInject(null), forgeIntent: forgeIntent, onForgeIntentConsumed: () => setForgeIntent(null), activeDeck: activeDeck, onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onAdd: addCard, ciViolation: ciViolation, commanderCI: commanderCI, upgrades: upgrades, onOpenRandom: () => { setRandomOn(true); haptic(); }, onGoDeck: () => { setTab('deck'); haptic(); }, onOpenSynergy: () => { setSynergyOn(true); haptic(); } })),
-        tab === 'deck' && (React.createElement(DeckScreen, { onOpenLists: () => { setDecksView('lists'); setTab('decks'); haptic(); }, deck: activeDeck, deckList: deckList, deckTotal: deckTotal, onChangeQty: changeQty, onRemove: removeCard, onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onClearCommander: clearCommander, onDrawHand: startPlaytest, onGoSearch: () => setTab('search'), onFillGap: (q) => { setSearchInject({ q: q, t: Date.now(), sort: 'edhrec' }); setTab('search'); haptic(); }, onOpenSynergy: () => { setSynergyOn(true); haptic(); }, onOpenSimilar: () => { if (activeDeck && activeDeck.commander) { setSimilarFor(activeDeck.commander); haptic(); } }, onOpenBasics: () => { setBasicsOn(true); haptic(); }, onOpenRandom: () => { setRandomOn(true); haptic(); }, onToggleOwned: toggleOwned, onSetOwnedAll: setOwnedAll, ciViolation: ciViolation, showToast: showToast, upgrades: upgrades, decksAll: decks, onCrossDeck: crossDeck })),
+        tab === 'deck' && (React.createElement(DeckScreen, { onOpenLists: () => { setDecksView('lists'); setTab('decks'); haptic(); }, deck: activeDeck, deckList: deckList, deckTotal: deckTotal, onChangeQty: changeQty, onRemove: removeCard, onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onClearCommander: clearCommander, onDrawHand: startPlaytest, onGoSearch: () => setTab('search'), onFillGap: (q) => { setSearchInject({ q: q, t: Date.now(), sort: 'edhrec' }); setTab('search'); haptic(); }, onOpenSynergy: () => { setSynergyOn(true); haptic(); }, onOpenSimilar: () => { if (activeDeck && activeDeck.commander) { setSimilarFor(activeDeck.commander); haptic(); } }, onOpenBasics: () => { setBasicsOn(true); haptic(); }, onOpenRandom: () => { setRandomOn(true); haptic(); }, onToggleOwned: toggleOwned, onSetOwnedAll: setOwnedAll, ciViolation: ciViolation, showToast: showToast, upgrades: upgrades, decksAll: decks, onCrossDeck: crossDeck, onOpenRole: (c) => { setRoleFor(c); haptic(); } })),
         tab === 'market' && React.createElement(MarketScreen, { decks: decks, activeDeck: activeDeck, onOpenDetail: setDetailCard, onSearch: (q, sort) => { setSearchInject({ q: q, t: Date.now(), sort: sort }); setTab('search'); } }),
         tab === 'news' && React.createElement(NewsScreen, null),
         tab === 'decks' && (React.createElement(DecksScreen, { view: decksView, onView: setDecksView, lists: lists, activeDeck: activeDeck, onAddToDeck: (c) => addCard(c, false), onOpenDetail: setDetailCard, onCreateList: createList, onRenameList: renameList, onDeleteList: deleteList, onToggleList: toggleInList, decks: decks, activeDeckId: activeDeckId, onSelect: (id) => { setActiveDeckId(id); setTab('deck'); haptic(); }, onCreate: createDeck, onDelete: deleteDeck, onImport: importDeckList, onRandom: () => { setRandomOn(true); haptic(); } })),
@@ -19829,8 +19850,9 @@ function App() {
         synergyOn && activeDeck && activeDeck.commander && React.createElement(SynergyOverlay, { key: 'shop-' + (activeDeck.commander.oracle_id || activeDeck.commander.id || activeDeck.commander.name), onViewAll: (q, sort) => { setSearchInject({ q: q, t: Date.now(), sort: sort }); setSynergyOn(false); setTab('search'); haptic(); }, commander: activeDeck.commander, deck: activeDeck, deckList: deckList, onClose: () => setSynergyOn(false), onAdd: (c) => addCard(c, false), onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onOpenSimilar: (c) => { setSimilarFor(c); haptic(); }, onOpenRandom: () => { setRandomOn(true); haptic(); } }),
         scoutFor && React.createElement(SynergyOverlay, { key: 'scout-' + (scoutFor.oracle_id || scoutFor.id || scoutFor.name), scout: true, focusRail: scoutFocus, commander: scoutFor, deck: activeDeck, deckList: deckList, onViewAll: (q, sort) => { setSearchInject({ q: q, t: Date.now(), sort: sort }); setScoutFor(null); setScoutFocus(null); setTab('search'); haptic(); }, onClose: () => { setScoutFor(null); setScoutFocus(null); }, onAdd: (c) => addCard(c, false), onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onOpenSimilar: (c) => { setSimilarFor(c); haptic(); }, onOpenRandom: () => { setRandomOn(true); haptic(); }, onBuild: buildFromCommander }),
         similarFor && React.createElement(SimilarOverlay, { source: similarFor, onClose: () => setSimilarFor(null), onOpenDetail: setDetailCard, onBuild: buildFromCommander }),
+        roleFor && React.createElement(RoleOverlay, { key: 'role-' + (roleFor.oracle_id || roleFor.id || roleFor.name), source: roleFor, deck: activeDeck, onClose: () => setRoleFor(null), onAdd: (c) => addCard(c, false), onOpenDetail: setDetailCard, onViewAll: (q) => { setSearchInject({ q: q, t: Date.now(), sort: 'edhrec' }); setRoleFor(null); setTab('search'); haptic(); } }),
         randomOn && React.createElement(RandomOverlay, { onClose: () => setRandomOn(false), commanderCI: commanderCI, onOpenDetail: setDetailCard, onBuild: buildFromCommander, onSetCommander: (c) => { setCommander(c); setRandomOn(false); } }),
-        detailCard && (React.createElement(DetailOverlay, { card: detailCard, onClose: () => setDetailCard(null), onAdd: (c) => addCard(c, false), onSetCommander: (c) => { setCommander(c); }, onClearCommander: clearCommander, lists: lists, onToggleList: toggleInList, onCreateList: createList, onBuild: buildFromCommander, onViewPrintings: (card) => setPrintingsCard(card), onSimilar: (c) => { setDetailCard(null); setSimilarFor(c); haptic(); }, onConsult: (c, railKey) => { setDetailCard(null); setScoutFor(c); setScoutFocus(railKey || null); haptic(); }, onOpenSchool: (id) => { setDetailCard(null); setForgeIntent({ id: id, t: Date.now() }); setTab('search'); haptic(); }, inDeck: activeDeck && activeDeck.cards[cardKey(detailCard)], isCommander: activeDeck && activeDeck.commander && cardKey(activeDeck.commander) === cardKey(detailCard), ciViolation: ciViolation, upgrade: detailCard && upgrades[detailCard.oracle_id] })),
+        detailCard && (React.createElement(DetailOverlay, { card: detailCard, onClose: () => setDetailCard(null), onAdd: (c) => addCard(c, false), onSetCommander: (c) => { setCommander(c); }, onClearCommander: clearCommander, lists: lists, onToggleList: toggleInList, onCreateList: createList, onBuild: buildFromCommander, onViewPrintings: (card) => setPrintingsCard(card), onSimilar: (c) => { setDetailCard(null); setSimilarFor(c); haptic(); }, onRole: (c) => { setDetailCard(null); setRoleFor(c); haptic(); }, onConsult: (c, railKey) => { setDetailCard(null); setScoutFor(c); setScoutFocus(railKey || null); haptic(); }, onOpenSchool: (id) => { setDetailCard(null); setForgeIntent({ id: id, t: Date.now() }); setTab('search'); haptic(); }, inDeck: activeDeck && activeDeck.cards[cardKey(detailCard)], isCommander: activeDeck && activeDeck.commander && cardKey(activeDeck.commander) === cardKey(detailCard), ciViolation: ciViolation, upgrade: detailCard && upgrades[detailCard.oracle_id] })),
         printingsCard && (React.createElement(PrintingsSheet, { card: printingsCard, deck: activeDeck, onClose: () => setPrintingsCard(null), onChoose: choosePrinting })),
         basicsOn && activeDeck && React.createElement(BasicsSheet, { deck: activeDeck, commanderCI: commanderCI, onAddQty: addCardQty, onClose: () => setBasicsOn(false), showToast: showToast }),
         playtesting && React.createElement(PlaytestBoard, { deck: activeDeck, deckList: deckList, onClose: () => setPlaytesting(false) }),
@@ -21869,7 +21891,7 @@ function DeckScreen(props) {
     }
     return React.createElement(DeckScreenContent, Object.assign({}, props));
 }
-function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty, onRemove, onOpenDetail, onOpenPrintings, onClearCommander, onDrawHand, onGoSearch, onFillGap, onOpenSynergy, onOpenSimilar, onOpenBasics, onOpenRandom, onToggleOwned, onSetOwnedAll, ciViolation, showToast, upgrades, decksAll, onCrossDeck }) {
+function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty, onRemove, onOpenDetail, onOpenPrintings, onClearCommander, onDrawHand, onGoSearch, onFillGap, onOpenSynergy, onOpenSimilar, onOpenBasics, onOpenRandom, onToggleOwned, onSetOwnedAll, ciViolation, showToast, upgrades, decksAll, onCrossDeck, onOpenRole }) {
     const [showExport, setShowExport] = useState(false);
     const [showMore, setShowMore] = useState(false);
     const [mode, setMode] = useState('cards'); // cards | stats | shop
@@ -22322,7 +22344,7 @@ function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty
                         React.createElement("div", { className: "deck-section-head" },
                             React.createElement("span", null, "Commander"),
                             React.createElement("span", null, "1")),
-                        React.createElement(DeckLine, { entry: { card: deck.commander, qty: 1 }, isCommander: true, onOpenDetail: onOpenDetail, onChangeQty: () => { }, onRemove: () => onClearCommander(), ciViolation: ciViolation, upgrade: upgrades && deck.commander.oracle_id ? upgrades[deck.commander.oracle_id] : null, onViewPrintings: onOpenPrintings }))),
+                        React.createElement(DeckLine, { entry: { card: deck.commander, qty: 1 }, isCommander: true, onRole: onOpenRole, onOpenDetail: onOpenDetail, onChangeQty: () => { }, onRemove: () => onClearCommander(), ciViolation: ciViolation, upgrade: upgrades && deck.commander.oracle_id ? upgrades[deck.commander.oracle_id] : null, onViewPrintings: onOpenPrintings }))),
                     groups.order.filter(o => o !== 'Commander' && groups.g[o].length).map(cat => {
                         const arr = groups.g[cat];
                         const subtotal = arr.reduce((s, e) => s + e.qty, 0);
@@ -22330,7 +22352,7 @@ function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty
                             React.createElement("div", { className: "deck-section-head" },
                                 React.createElement("span", null, pluralType(cat, subtotal)),
                                 React.createElement("span", null, subtotal)),
-                            arr.map(e => (React.createElement(DeckLine, { key: cardKey(e.card), entry: e, onOpenDetail: onOpenDetail, onChangeQty: onChangeQty, onRemove: onRemove, ciViolation: ciViolation, upgrade: upgrades && e.card.oracle_id ? upgrades[e.card.oracle_id] : null, onViewPrintings: onOpenPrintings, onXfer: (decksAll && decksAll.length > 1 && onCrossDeck) ? ((k) => { setXferKey(k); setXferMode('add'); setXferConfirm(null); }) : null })))));
+                            arr.map(e => (React.createElement(DeckLine, { key: cardKey(e.card), entry: e, onRole: onOpenRole, onOpenDetail: onOpenDetail, onChangeQty: onChangeQty, onRemove: onRemove, ciViolation: ciViolation, upgrade: upgrades && e.card.oracle_id ? upgrades[e.card.oracle_id] : null, onViewPrintings: onOpenPrintings, onXfer: (decksAll && decksAll.length > 1 && onCrossDeck) ? ((k) => { setXferKey(k); setXferMode('add'); setXferConfirm(null); }) : null })))));
                     }),
                     React.createElement("button", { className: "new-deck-btn", style: { marginTop: '14px' }, onClick: () => { onOpenBasics && onOpenBasics(); } },
                         React.createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "2" },
@@ -22388,7 +22410,7 @@ function DeckMoreSheet({ deck, onOpenLists, onExport, onSimilar, onRandom, onClo
             React.createElement("button", { className: "pt-menu-opt cancel", onClick: onClose }, "Cancel")));
 }
 
-function DeckLine({ entry, isCommander, onOpenDetail, onChangeQty, onRemove, ciViolation, upgrade, onViewPrintings, onXfer }) {
+function DeckLine({ entry, isCommander, onOpenDetail, onChangeQty, onRemove, ciViolation, upgrade, onViewPrintings, onXfer, onRole }) {
     const { card, qty } = entry;
     const multi = allowsMultiples(card);
     const violation = !isCommander && ciViolation(card);
@@ -22404,10 +22426,12 @@ function DeckLine({ entry, isCommander, onOpenDetail, onChangeQty, onRemove, ciV
         upgrade && upgrade.found && onViewPrintings && React.createElement("button", { className: "dl-upgrade", title: 'Cooler art available (' + upgrade.kind + ', +$' + upgrade.delta.toFixed(2) + ')', "aria-label": 'Cooler art available for ' + card.name, onClick: (e) => { e.stopPropagation(); onViewPrintings(card); } },
             React.createElement(PixelSpark, { size: 13 })),
         !isCommander ? (React.createElement("div", { className: "dl-controls" },
+            onRole && React.createElement("button", { className: "dl-btn dl-role", title: "Cards that do this job", "aria-label": 'Find cards that do what ' + card.name + ' does', onClick: () => { CardPeek.hide(); onRole(card); } }, RoleIcon()),
             onXfer && React.createElement("button", { className: "dl-btn", title: "Add or move to another deck", "aria-label": 'Add or move ' + card.name + ' to another deck', onClick: () => { onXfer(cardKey(card)); haptic(); } }, "\u21C4"),
             multi && React.createElement("button", { className: "dl-btn", onClick: () => onChangeQty(cardKey(card), -1) }, "\u2212"),
             multi && React.createElement("button", { className: "dl-btn", onClick: () => onChangeQty(cardKey(card), +1) }, "+"),
             React.createElement("button", { className: "dl-btn", onClick: () => onRemove(cardKey(card)), style: { color: 'var(--red-bad)' } }, "\u00D7"))) : (React.createElement("div", { className: "dl-controls" },
+            onRole && React.createElement("button", { className: "dl-btn dl-role", title: "Cards that do this job", "aria-label": 'Find cards that do what ' + card.name + ' does', onClick: () => { CardPeek.hide(); onRole(card); } }, RoleIcon()),
             React.createElement("button", { className: "dl-btn", onClick: () => onRemove(cardKey(card)), style: { color: 'var(--red-bad)' } }, "\u00D7")))));
 }
 const CI_TINT = { W:'rgba(244,233,193,.16)', U:'rgba(75,143,214,.20)', B:'rgba(154,127,176,.19)', R:'rgba(216,82,63,.18)', G:'rgba(79,168,110,.18)', C:'rgba(176,169,154,.13)' };
@@ -23545,9 +23569,10 @@ function MarketScreen({ decks, activeDeck, onOpenDetail, onSearch }) {
                     counts[k] ? React.createElement("span", { className: "mk-tab-n" }, counts[k]) : null))),
                 body)));
 }
-function DetailOverlay({ card, onClose, onAdd, onSetCommander, onClearCommander, lists, onToggleList, onCreateList, onBuild, onViewPrintings, onSimilar, onConsult, onOpenSchool, inDeck, isCommander, ciViolation, upgrade }) {
+function DetailOverlay({ card, onClose, onAdd, onSetCommander, onClearCommander, lists, onToggleList, onCreateList, onBuild, onViewPrintings, onSimilar, onRole, onConsult, onOpenSchool, inDeck, isCommander, ciViolation, upgrade }) {
     useEscape(onClose);
     const [faceIdx, setFaceIdx] = useState(0);
+    const roleJobs = useMemo(() => readRoles(card).abilities.length, [card && card.oracle_id]); // v8.81
     // v5.45: roster-driven Forge Schools row (silent when absent/not loaded).
     const [schools, setSchools] = useState(null);
     useEffect(() => {
@@ -23671,6 +23696,9 @@ function DetailOverlay({ card, onClose, onAdd, onSetCommander, onClearCommander,
             canBeCommander && onSimilar && React.createElement("button", { className: "view-printings-btn", style: { borderColor: 'rgba(167,148,224,.45)', background: 'rgba(167,148,224,.10)', color: '#d9ccff' }, onClick: () => onSimilar(card) },
                 TwinIcon(),
                 "Find similar commanders"),
+            onRole && roleJobs > 0 && React.createElement("button", { className: "view-printings-btn role-btn", onClick: () => onRole(card) },
+                RoleIcon(),
+                "Find cards that do this"),
             React.createElement("button", { className: "view-printings-btn", onClick: () => onViewPrintings(card) },
                 React.createElement("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2" },
                     React.createElement("rect", { x: "6", y: "3", width: "12", height: "14", rx: "2" }),
@@ -24337,6 +24365,661 @@ function ImportModal({ onImport, onClose }) {
             React.createElement("div", { className: "modal-btns" },
                 React.createElement("button", { className: "modal-btn secondary", onClick: () => !busy && onClose() }, "Cancel"),
                 React.createElement("button", { className: "modal-btn primary", onClick: run, style: busy ? { opacity: .6 } : {} }, busy ? 'Importing...' : 'Import')))));
+}
+// ============ SAME ROLE: "cards that do this" (v8.81) ============
+// Reads a card's rules text into the JOBS it does (what it WATCHES for, what it DOES, and how that
+// SCALES) and finds other cards that do the same job. It answers the deck-building question "what
+// else fills this slot?". Talrand (an instant or sorcery is cast -> a 2/2 Drake) finds the cards
+// that also make tokens off those spells (Young Pyromancer, Murmuring Mystic; Kykar and Namor see
+// every noncreature spell, so they see Talrand's too), the token makers whose count or size comes
+// from the spell (Namor the Sub-Mariner: a Merfolk per blue mana symbol; Metallurgic Summonings:
+// X/X for its mana value), the token makers that watch OTHER spells (Sigil of the Empty Throne on
+// enchantments, Sai on artifacts), and the cards that watch the same spells but pay off another
+// way (Guttersnipe, Archmage Emeritus, Storm-Kiln Artist).
+// Text-driven like the rest of the engine: a shelf is decided by what the cards SAY; EDHREC rank
+// only orders cards inside a shelf, after how closely they match.
+// Every query below is a Scryfall regex (o:/.../). The client re-reads each card it gets back with
+// the same reader, so a loose query can't put a wrong card on a shelf; a query only decides what
+// comes back to be read.
+const ROLE_SELF_RE = /\bthis (?:creature|artifact|enchantment|land|permanent|card|spell|vehicle|planeswalker|saga|class|aura|equipment|token|battle|siege|room|case|attraction|contraption|mount|spacecraft|planet)\b/g;
+function roleEscRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function roleFaceTexts(card) {
+    const faces = (card && card.card_faces && card.card_faces.length > 1 && card.card_faces[0].oracle_text != null) ? card.card_faces : [card];
+    return faces.map(f => ({ name: f.name || card.name || '', type: f.type_line || card.type_line || '', text: f.oracle_text || '' }));
+}
+// Lowercase; the card's own name (and the short name its text uses: "Talrand", "Namor") and "this
+// creature" become "~"; reminder text goes, except the reminders that ARE an ability (prowess,
+// afterlife, exploit...), which become a line of their own; ability words ("Landfall —") go.
+function roleNormalize(text, name) {
+    let t = String(text || '').toLowerCase().replace(/\u2212/g, '-');
+    const nm = String(name || '').toLowerCase();
+    const names = [nm];
+    if (nm.indexOf(',') > 0) names.push(nm.split(',')[0]);
+    if (nm.indexOf(' the ') > 0) names.push(nm.split(' the ')[0]);
+    if (nm.indexOf(' of ') > 0) names.push(nm.split(' of ')[0]);
+    names.filter(n => n && n.length > 2).sort((a, b) => b.length - a.length).forEach(n => {
+        t = t.replace(new RegExp('(^|[^a-z])' + roleEscRe(n) + '(?![a-z])', 'g'), '$1~');
+    });
+    t = t.replace(ROLE_SELF_RE, '~');
+    t = t.replace(/\(([^)]*)\)/g, (m, inner) => {
+        const s = inner.trim();
+        return /^(?:whenever|when|at the beginning)\b/.test(s) && !/becomes the target of a spell or ability an opponent controls/.test(s) ? '\n' + s + '\n' : ' ';
+    });
+    t = t.replace(/(^|\n)\s*[a-z][a-z' -]{2,30} \u2014 (?=\S)/g, '$1');
+    return t;
+}
+const ROLE_TRIG_OPEN = /^(?:whenever|when|at the beginning of|at the end of)\b/;
+// "Whenever a Merfolk, Wizard, or Drake you control enters, ..." splits after "enters", not "Merfolk".
+function roleSplitTrigger(line) {
+    let from = 0, i;
+    while ((i = line.indexOf(', ', from)) !== -1) {
+        const rest = line.slice(i + 2);
+        if (/^(?:or|and)\b/.test(rest) || /^[a-z'-]+(?: [a-z'-]+)?, (?:or|and) /.test(rest)) { from = i + 2; continue; }
+        return [line.slice(0, i), rest];
+    }
+    return [line, ''];
+}
+function roleCostSplit(line) {
+    const i = line.indexOf(': ');
+    if (i <= 0 || i > 140) return null;
+    const cost = line.slice(0, i);
+    if (/[."]/.test(cost)) return null;
+    if (!/\{|^(?:[+-]?(?:\d+|x)|sacrifice|discard|exile|pay|remove|tap|untap|put|return|reveal|collect|forage)\b/.test(cost)) return null;
+    return [cost, line.slice(i + 2)];
+}
+function roleAbilities(card) {
+    const out = [];
+    roleFaceTexts(card).forEach(f => {
+        const spell = /\b(?:instant|sorcery)\b/i.test(f.type);
+        let parent = null;
+        roleNormalize(f.text, f.name).split('\n').forEach(raw => {
+            const line = raw.trim();
+            if (!line) return;
+            if (/^\u2022/.test(line)) {           // a mode: the ability above it, with this mode as its effect
+                const eff = line.replace(/^\u2022\s*/, '');
+                out.push(parent ? Object.assign({}, parent, { eff: eff, src: line }) : { kind: spell ? 'spell' : 'static', eff: eff, src: line, face: f });
+                return;
+            }
+            let ab;
+            if (ROLE_TRIG_OPEN.test(line)) { const tt = roleSplitTrigger(line); ab = { kind: 'trig', trigText: tt[0], eff: tt[1], src: line }; }
+            else {
+                const cs = roleCostSplit(line);
+                ab = cs ? { kind: 'act', cost: cs[0], eff: cs[1], src: line } : { kind: spell ? 'spell' : 'static', eff: line, src: line };
+            }
+            ab.face = f;
+            out.push(ab); parent = ab;
+        });
+    });
+    return out;
+}
+// ---- what a card WATCHES for. First match wins; the order puts specific wordings before general ones.
+// g = family ("spells" are the cast triggers); one = a one-shot about the card itself (its ETB, its death).
+const ROLE_NOT_TRIBE = /^(?:instant|sorcery|noncreature|creature|artifact|enchantment|aura|historic|legendary|multicolored|colorless|white|blue|black|red|green|kicked|planeswalker|permanent|nonland|land|token|card|spell|other|nontoken|another|equipment|vehicle|basic|nonbasic|outlaw|adventure)$/;
+const ROLE_TRIGGERS = [
+    { k: 'cast-opp', g: 'opponents', label: 'an opponent casts a spell', short: 'their spells', re: /\b(?:an opponent|each opponent|your opponents?|another player|a player other than you) casts?\b/, q: '(?:an opponent|each opponent) casts' },
+    { k: 'draw-opp', g: 'opponents', label: 'an opponent draws a card', short: 'their draws', re: /\b(?:an opponent|each opponent|a player|another player) draws? (?:a|one or more|their (?:first|second)) cards?/, q: '(?:an opponent|a player) draws' },
+    { k: 'etb-opp', g: 'opponents', label: 'a permanent enters under an opponent\'s control', short: 'their permanents', re: /\b(?:creatures?|permanents?|lands?|artifacts?) (?:an opponent controls|your opponents control|you don't control)\b[^,]{0,30} enters?\b|\benters?(?: the battlefield)? under an opponent's control/, q: '(?:an opponent controls|you don\'t control) (?:enters|enter)' },
+    { k: 'dies-opp', g: 'opponents', label: 'an opponent\'s creature dies', short: 'their creatures dying', re: /\b(?:creatures?|permanents?) (?:an opponent controls|your opponents control|you don't control) (?:dies|die|is put into)\b/, q: '(?:an opponent controls|you don\'t control) dies' },
+    { k: 'lifeloss-opp', g: 'opponents', label: 'an opponent loses life', short: 'their life loss', re: /\b(?:an opponent|each opponent|a player) loses life\b/, q: 'an opponent loses life' },
+    { k: 'discard-opp', g: 'opponents', label: 'an opponent discards', short: 'their discards', re: /\b(?:an opponent|a player) discards\b/, q: 'an opponent discards' },
+    { k: 'cast-player', g: 'spells', part: 1, label: 'any player casts a spell', short: 'any spell cast', re: /\b(?:a|any|each) player casts?\b/, q: 'a player casts' },
+    { k: 'heroic', g: 'spells', part: 1, label: 'you target it with a spell', short: 'targeting it', re: /\byou cast a spell that targets ~|~ becomes the target of a spell(?: or ability)? you control/, q: '(?:you cast a spell that targets ~|becomes the target of a spell)' },
+    { k: 'cast-arcane', g: 'spells', part: 1, label: 'you cast a Spirit or Arcane spell', short: 'Spirit/Arcane', re: /\byou cast a spirit or arcane spell/, q: 'you cast a spirit or arcane spell' },
+    { k: 'cast-is', g: 'spells', sees: 'IS', label: 'you cast an instant or sorcery', short: 'instant/sorcery', re: /\byou cast (?:or copy )?(?:an? |your (?:first|second|next) )?(?:instant or sorcery|instant|sorcery)(?: spell)?\b/, q: 'you cast (?:or copy )?(?:an? |your (?:first|second|next) )?(?:instant or sorcery|instant|sorcery) spell' },
+    { k: 'cast-noncreature', g: 'spells', sees: 'ISAEPB', label: 'you cast a noncreature spell', short: 'noncreature spell', re: /\byou cast (?:or copy )?an? noncreature spell/, q: 'you cast (?:or copy )?a noncreature spell' },
+    { k: 'cast-enchantment', g: 'spells', sees: 'E', label: 'you cast an enchantment', short: 'enchantment spell', re: /\byou cast an? (?:[a-z]+ )?(?:aura|enchantment)(?: or [a-z]+)? spell/, q: 'you cast an? (?:aura|enchantment)(?: or [a-z]+)? spell' },
+    { k: 'cast-artifact', g: 'spells', sees: 'A', label: 'you cast an artifact', short: 'artifact spell', re: /\byou cast an? (?:[a-z]+ )?(?:artifact|equipment|vehicle)(?: or [a-z]+)? spell/, q: 'you cast an? (?:artifact|equipment|vehicle)(?: or [a-z]+)? spell' },
+    { k: 'cast-creature', g: 'spells', sees: 'C', label: 'you cast a creature spell', short: 'creature spell', re: /\byou cast an? (?:[a-z]+ )?creature spell/, q: 'you cast an? (?:[a-z]+ )?creature spell' },
+    { k: 'cast-historic', g: 'spells', part: 1, label: 'you cast a historic or legendary spell', short: 'historic spell', re: /\byou cast an? (?:historic|legendary)(?: [a-z]+)? spell/, q: 'you cast an? (?:historic|legendary) spell' },
+    { k: 'cast-multicolor', g: 'spells', part: 1, label: 'you cast a multicolored spell', short: 'multicolored spell', re: /\byou cast a multicolored spell|\byou cast a spell that's (?:two or more colors|both)/, q: 'you cast a multicolored spell' },
+    { k: 'cast-color', g: 'spells', part: 1, label: 'you cast a spell of a color', short: 'colored spell', re: /\byou cast an? (?:white|blue|black|red|green|colorless)(?: or (?:white|blue|black|red|green))? (?:[a-z]+ )?spell|\byou cast a spell that's (?:white|blue|black|red|green)|\byou cast a spell of the chosen color/, q: 'you cast an? (?:white|blue|black|red|green|colorless) spell' },
+    { k: 'cast-big', g: 'spells', part: 1, label: 'you cast a big spell', short: 'big spell', re: /\byou cast an? (?:[a-z]+ )?spell with (?:mana value|converted mana cost|power) \d+ or greater/, q: 'you cast an? (?:[a-z]+ )?spell with (?:mana value|power) \\d+ or greater' },
+    { k: 'cast-from', g: 'spells', part: 1, label: 'you cast a spell from somewhere other than your hand', short: 'spell not from hand', re: /\byou cast an? (?:[a-z]+ )?spell from (?:anywhere other than your hand|exile|your graveyard|the top of your library|your library)/, q: 'you cast an? (?:[a-z]+ )?spell from (?:anywhere other than your hand|exile|your graveyard)' },
+    { k: 'cast-opp-turn', g: 'spells', part: 1, label: 'you cast a spell on an opponent\'s turn', short: 'spell on their turn', re: /\byou cast (?:a|your first) spell during (?:an|each) opponent's turn/, q: 'you cast (?:a|your first) spell during (?:an|each) opponent\'s turn' },
+    { k: 'cast-nth', g: 'spells', part: 1, label: 'you cast your second spell each turn', short: 'Nth spell a turn', re: /\byou cast your (?:first|second|third|fourth) spell each turn/, q: 'you cast your (?:first|second|third) spell each turn' },
+    { k: 'cast-kicked', g: 'spells', part: 1, label: 'you cast a kicked spell', short: 'kicked spell', re: /\byou cast a kicked spell/, q: 'you cast a kicked spell' },
+    { k: 'cast-commander', g: 'spells', part: 1, label: 'you cast your commander', short: 'commander cast', re: /\byou cast (?:your commander|a commander)/, q: 'you cast (?:your commander|a commander)' },
+    { k: 'cast-tribe', g: 'spells', part: 1, label: 'you cast a spell of a creature type', short: 'tribal spell', re: /\byou cast an? ([a-z]+) spell\b/, tribe: 1, q: 'you cast an? [a-z]+ spell' },
+    { k: 'cast-any', g: 'spells', sees: 'ISAEPBC', label: 'you cast a spell', short: 'any spell', re: /\byou cast (?:or copy )?(?:a|another|your next)(?: [a-z]+)? spell\b|\byou cast a spell\b/, q: 'you cast (?:or copy )?(?:a|another) spell' },
+    // the card itself: one-shots, then the repeatable self triggers
+    { k: 'etb-self', g: 'self', one: 1, label: 'it enters', short: 'it enters', re: /^(?:when|whenever) ~ (?:enters|is turned face up|is put onto the battlefield)\b|^(?:when|whenever) ~ (?:or another [^,]+ )?enters\b/, q: '(?:when|whenever) (?:~|this (?:creature|artifact|enchantment|permanent)) enters' },
+    { k: 'dies-self', g: 'self', one: 1, label: 'it dies', short: 'it dies', re: /^(?:when|whenever) ~ (?:dies|is put into (?:a|your) graveyard from the battlefield)\b/, q: '(?:when|whenever) (?:~|this creature) dies' },
+    { k: 'ltb-self', g: 'self', one: 1, label: 'it leaves the battlefield', short: 'it leaves', re: /^(?:when|whenever) ~ leaves the battlefield/, q: '(?:when|whenever) (?:~|this [a-z]+) leaves the battlefield' },
+    { k: 'cast-self', g: 'self', one: 1, label: 'you cast it', short: 'cast it', re: /^(?:when|whenever) you cast ~/, q: 'when you cast (?:~|this spell)' },
+    { k: 'dealt-damage', g: 'combat', label: 'it is dealt damage', short: 'it is hurt', re: /~ is dealt damage/, q: '(?:~|this creature) is dealt damage' },
+    { k: 'attack-self', g: 'combat', label: 'it attacks', short: 'it attacks', re: /~ (?:attacks|enters or attacks|attacks or blocks|and at least (?:one|two) other creatures attack)\b/, q: '(?:~|this creature) attacks' },
+    { k: 'combat-dmg-self', g: 'combat', label: 'it deals combat damage to a player', short: 'it connects', re: /~ deals (?:combat )?damage to (?:a player|an opponent|one or more players|a player or (?:planeswalker|battle))/, q: '(?:~|this creature) deals combat damage to a player' },
+    { k: 'block', g: 'combat', label: 'it blocks or is blocked', short: 'blocks', re: /~ (?:blocks|becomes blocked)\b/, q: '(?:~|this creature) (?:blocks|becomes blocked)' },
+    // the board
+    { k: 'etb-land', g: 'lands', label: 'a land enters (landfall)', short: 'landfall', re: /\b(?:a|one or more|another) (?:nontoken |basic |nonbasic )?lands?(?: you control)? enters?\b|\byou play a land\b|\bland enters the battlefield under your control/, q: '(?:a|one or more) lands? (?:you control )?enters?' },
+    { k: 'etb-token', g: 'board', label: 'tokens enter or are created', short: 'tokens', re: /\b(?:a|one or more|another)(?: nontoken)?(?: [a-z]+)? tokens?(?: you control)? enters?\b|\byou create (?:a|one or more|your first)(?: [a-z]+)? tokens?\b/, q: '(?:tokens? (?:you control )?enters?|you create (?:a|one or more) (?:[a-z]+ )?tokens?)' },
+    { k: 'etb-artifact', g: 'board', label: 'an artifact enters', short: 'artifact enters', re: /\b(?:~ or )?(?:a|an|another|one or more(?: other)?) (?:nontoken )?(?:[a-z]+ )?artifacts?(?: creatures?)?(?: you control)? enters?\b|\bartifact enters the battlefield under your control/, q: '(?:an|another|one or more) (?:nontoken )?artifacts? (?:you control )?enters?' },
+    { k: 'etb-enchantment', g: 'board', label: 'an enchantment enters', short: 'enchantment enters', re: /\b(?:~ or )?(?:a|an|another|one or more(?: other)?) (?:nontoken )?enchantments?(?: you control)? enters?\b|\benchantment enters the battlefield under your control/, q: '(?:an|another|one or more) (?:nontoken )?enchantments? (?:you control )?enters?' },
+    { k: 'etb-creature', g: 'board', label: 'a creature enters', short: 'creature enters', re: /\b(?:~ or )?(?:a|an|another|one or more(?: other)?|each(?: other)?) (?:nontoken |non-[a-z]+ |[a-z]+ ){0,2}creatures?(?: you control)?(?: with [^,]{1,40}?)? enters?\b|\bcreature enters the battlefield under your control/, q: '(?:a|another|one or more(?: other)?) (?:nontoken )?(?:[a-z]+ )?creatures? (?:you control )?(?:with [^,.]+ )?enters?' },
+    { k: 'etb-permanent', g: 'board', label: 'a permanent enters', short: 'permanent enters', re: /\b(?:a|another|one or more(?: other)?) (?:nontoken |nonland )?permanents?(?: you control)? enters?\b/, q: '(?:a|another|one or more) (?:nontoken |nonland )?permanents? (?:you control )?enters?' },
+    { k: 'etb-tribe', g: 'board', label: 'a creature of a type enters', short: 'type enters', re: /\b(?:~ or )?(?:a|an|another|one or more(?: other)?) (?:nontoken )?([a-z]+?)s?(?: you control)? enters?\b/, tribe: 1, q: '(?:another|one or more other) [a-z]+s? you control enters?' },
+    { k: 'dies-creature', g: 'board', label: 'a creature dies', short: 'creature dies', re: /\b(?:~ or )?(?:a|an|another|one or more(?: other)?|each(?: other)?) (?:nontoken |non-[a-z]+ |[a-z]+ ){0,2}creatures?(?: you control| you own)?(?: with [^,]{1,40}?)? (?:dies|die)\b|\bcreature (?:card )?is put into (?:a|your) graveyard from the battlefield|\b(?:another|one or more other) [a-z]+s? you control (?:dies|die)\b/, q: '(?:a|another|one or more(?: other)?) (?:nontoken )?(?:[a-z]+ )?creatures? (?:you control )?(?:dies|die)' },
+    { k: 'ltb-other', g: 'board', label: 'something leaves the battlefield', short: 'leaves play', re: /\b(?:a|another|one or more)\b[^,]{0,40} leaves? the battlefield/, q: '(?:a|another|one or more) [^,.]* leaves? the battlefield' },
+    { k: 'sac', g: 'board', label: 'you sacrifice a permanent', short: 'sacrifice', re: /\byou sacrifice (?:a|an|another|one or more|x|two)\b|\b(?:a|one or more|another)\b[^,]{0,30}(?:is|are) sacrificed\b|\ba player sacrifices\b/, q: '(?:you sacrifice (?:a|an|another|one or more)|(?:is|are) sacrificed)' },
+    // combat by the team
+    { k: 'attack-any', g: 'combat', label: 'your creatures attack', short: 'attacks', re: /\b(?:a|another|one or more(?: other)?|each) (?:[a-z]+ )?creatures?(?: you control)? attacks?\b|\bwhenever you attack\b|\byou attack with (?:one or more|two or more|three or more)|\b(?:a|another|one or more(?: other)?) [a-z]+s? you control attacks?\b/, q: '(?:(?:a|another|one or more) (?:[a-z]+ )?creatures? (?:you control )?attacks?|whenever you attack)' },
+    { k: 'combat-dmg-any', g: 'combat', label: 'your creatures deal combat damage to a player', short: 'creatures connect', re: /\b(?:a|another|one or more(?: other)?) (?:[a-z]+ )?creatures?(?: you control)? deals? combat damage to (?:a player|an opponent|one or more players)/, q: '(?:a|one or more) (?:[a-z]+ )?creatures? (?:you control )?deals? combat damage to (?:a player|an opponent|one or more players)' },
+    // cards, life, counters, mana
+    { k: 'draw', g: 'cards', label: 'you draw a card', short: 'your draws', re: /\byou draw (?:a |your (?:first|second|third) |one or more |two or more )?cards?\b/, q: 'you draw (?:a|your (?:first|second|third)|one or more) cards?' },
+    { k: 'discard', g: 'cards', label: 'you discard a card', short: 'discard', re: /\byou (?:discard|cycle or discard) (?:a|one or more|your first)(?: [a-z]+)? cards?\b/, q: 'you (?:discard|cycle or discard) (?:a|one or more) (?:[a-z]+ )?cards?' },
+    { k: 'cycle', g: 'cards', label: 'you cycle a card', short: 'cycling', re: /\byou cycle\b|\b(?:a player )?cycles? (?:a|another|one or more) cards?/, q: 'you cycle' },
+    { k: 'graveyard', g: 'cards', label: 'cards go to or leave your graveyard', short: 'graveyard', re: /\bcards? (?:are|is) put into your graveyard from (?:anywhere|your library)|\b(?:one or more )?(?:creature )?cards? leaves? your graveyard|\byou mill\b|\bcreature cards? (?:are|is) put into your graveyard/, q: '(?:put into your graveyard from (?:anywhere|your library)|cards? leaves? your graveyard|you mill)' },
+    { k: 'scry', g: 'cards', label: 'you scry or surveil', short: 'scry', re: /\byou (?:scry|surveil)\b/, q: 'you (?:scry|surveil)' },
+    { k: 'lifegain', g: 'life', label: 'you gain life', short: 'lifegain', re: /\byou gain life\b/, q: 'you gain life' },
+    { k: 'counters', g: 'counters', label: '+1/+1 counters are put on your creatures', short: 'counters placed', re: /\+1\/\+1 counters? (?:is|are) put on|\byou put one or more (?:\+1\/\+1 )?counters on|\bone or more counters are put on/, q: '(?:\\+1\\/\\+1 counters? (?:is|are) put on|you put one or more (?:\\+1\\/\\+1 )?counters on)' },
+    { k: 'tap-mana', g: 'mana', label: 'you tap a permanent for mana', short: 'tapping for mana', re: /\btaps? (?:a|an|another)? ?(?:[a-z]+ )?(?:lands?|permanents?|creatures?) for mana|\b(?:enchanted|a|an) (?:[a-z]+ )?(?:land|permanent|forest|creature) is tapped for mana/, q: 'taps? (?:a|an)? ?(?:[a-z]+ )?(?:land|permanent|creature)s? for mana' },
+    { k: 'dice', g: 'misc', label: 'you roll a die', short: 'dice', re: /\byou roll (?:a|one or more) d(?:ie|ice)|\byou roll\b/, q: 'you roll' },
+    // the turn
+    { k: 'upkeep', g: 'turn', label: 'your upkeep begins', short: 'upkeep', re: /\bat the beginning of (?:your|each)(?: player's| opponent's)? upkeep/, q: 'at the beginning of (?:your|each) upkeep' },
+    { k: 'draw-step', g: 'turn', label: 'your draw step begins', short: 'draw step', re: /\bat the beginning of (?:your|each(?: player's)?) draw step/, q: 'at the beginning of (?:your|each) draw step' },
+    { k: 'main', g: 'turn', label: 'your main phase begins', short: 'main phase', re: /\bat the beginning of (?:your |each )?(?:precombat |first |second |postcombat )?main phase/, q: 'at the beginning of (?:your )?(?:precombat |first )?main phase' },
+    { k: 'combat-begin', g: 'turn', label: 'combat on your turn begins', short: 'combat begins', re: /\bat the beginning of (?:combat on your turn|each combat|combat)\b/, q: 'at the beginning of (?:combat on your turn|each combat)' },
+    { k: 'end-step', g: 'turn', label: 'your end step begins', short: 'end step', re: /\bat the beginning of (?:your|each(?: player's| opponent's)?|the next|the) end step/, q: 'at the beginning of (?:your|each) end step' }
+];
+const ROLE_TRIG_BY_K = {};
+ROLE_TRIGGERS.forEach(t => { ROLE_TRIG_BY_K[t.k] = t; });
+function roleTriggersOf(trigText) {
+    const t = String(trigText || '').replace(/\b(?:equipped|enchanted) creature\b/g, '~');
+    const out = [];
+    for (const d of ROLE_TRIGGERS) {
+        const m = t.match(d.re);
+        if (!m) continue;
+        if (d.tribe && m[1] && ROLE_NOT_TRIBE.test(m[1])) continue;
+        if (out.some(o => o.g === d.g && d.g === 'spells')) continue;   // one cast reading per clause
+        let x = d;
+        if (d.tribe && m[1]) {
+            const w = m[1].charAt(0).toUpperCase() + m[1].slice(1);
+            x = Object.assign({}, d, d.k === 'cast-tribe' ? { short: w + ' spell', label: 'you cast a ' + w + ' spell' } : { short: w + ' enters', label: 'a ' + w + ' enters' });
+        } else if (d.k === 'cast-color') {
+            const cm = t.match(/\b(white|blue|black|red|green|colorless)\b/);
+            if (cm) x = Object.assign({}, d, { short: cm[1] + ' spell', label: 'you cast a ' + cm[1] + ' spell' });
+        } else if (d.k === 'cast-nth') {
+            const nm = t.match(/\byour (first|second|third|fourth) spell/);
+            if (nm) x = Object.assign({}, d, { short: { first: '1st', second: '2nd', third: '3rd', fourth: '4th' }[nm[1]] + ' spell a turn', label: 'you cast your ' + nm[1] + ' spell each turn' });
+        }
+        out.push(x);
+    }
+    return out;
+}
+// The triggers that see EVERY spell the source's trigger sees: an instant-or-sorcery deck casts
+// noncreature spells and spells, so Kykar ("noncreature") and "any spell" cards do Talrand's job too.
+function roleSameWatch(k) {
+    const d = ROLE_TRIG_BY_K[k];
+    if (!d || d.g !== 'spells' || !d.sees) return [k];
+    return ROLE_TRIGGERS.filter(x => x.g === 'spells' && x.sees && d.sees.split('').every(c => x.sees.indexOf(c) !== -1)).map(x => x.k);
+}
+// ---- what a card DOES. f = family (cousins for the "close cousins" shelf). Effects are listed by where
+// they appear in the text, so the first one is the ability's main job.
+const ROLE_RAMP_RE = { test: e => (/\bsearch your library for [^.]*?\blands?\b/.test(e) && /\bonto the battlefield\b/.test(e)) || /\bput (?:a|up to (?:one|two)|that|any number of) (?:basic )?land cards? from your (?:hand|graveyard) onto the battlefield/.test(e) };
+const ROLE_EFFECTS = [
+    { k: 'token-copy', f: 'bodies', label: 'makes token copies', short: 'token copies', re: /\bcreates? (?:a|x|that many|[a-z]+) tokens? that(?:'s| are) (?:a )?cop(?:y|ies) of\b|\bpopulate\b|\bcreate (?:a|x|that many) token copies\b/, q: '(?:tokens? that\'s a copy|populate)' },
+    { k: 'tokens', f: 'bodies', label: 'makes creature tokens', short: 'creature tokens', re: /\bcreates? [^.]*?creature tokens?\b|\bamass\b|\bincubate\b/, q: 'creates? [^.]*creature tokens?' },
+    { k: 'treasure', f: 'mana', label: 'makes Treasure', short: 'Treasure', re: /\bcreates? [^.]*?treasure tokens?\b/, q: 'creates? [^.]*treasure tokens?' },
+    { k: 'clue', f: 'cards', label: 'makes Clues', short: 'Clues', re: /\bcreates? [^.]*?clue tokens?\b|\binvestigates?\b/, q: '(?:creates? [^.]*clue tokens?|investigates?)' },
+    { k: 'food', f: 'life', label: 'makes Food', short: 'Food', re: /\bcreates? [^.]*?food tokens?\b/, q: 'creates? [^.]*food tokens?' },
+    { k: 'thing-token', f: 'bodies', label: 'makes noncreature tokens', short: 'tokens', re: /\bcreates? [^.]*?\b(?:blood|map|powerstone|gold|junk|shard|lander|mutagen|role) tokens?\b/, q: 'creates? [^.]*(?:blood|map|powerstone|junk|lander) tokens?' },
+    { k: 'loot', f: 'cards', label: 'loots (draws, then discards)', short: 'loot', re: /\bdraws? (?:a|one|two|three|x|that many) cards?,? then discards?|\bdiscards? (?:a|one|two|x|that many|any number of) cards?,? (?:then|and) draws?|\bconnives?\b/, q: '(?:draws? (?:a|one|two|x|that many) cards?, then discards?|connives?)' },
+    { k: 'draw', f: 'cards', label: 'draws cards', short: 'draws', re: /\bdraws? (?:a|an|one|two|three|four|five|six|seven|x|that many|an additional|additional) (?:additional )?cards?\b|\bdraws? cards equal to\b|\bdraws? a card for each\b/, q: 'draws? (?:(?:a|one|two|three|four|x|that many) cards?|cards equal)' },
+    { k: 'impulse', f: 'cards', label: 'exiles cards to play them', short: 'impulse draw', test: e => /\bexile the top (?:card|[a-z]+ cards|x cards) of (?:your|each player's|target player's|each opponent's) library\b/.test(e) && /\byou may (?:play|cast)\b|\buntil (?:the )?end of (?:your next|this|the next) turn\b/.test(e), q: 'exile the top [^.]*of your library' },
+    { k: 'burn', f: 'damage', label: 'deals damage to opponents', short: 'damage', re: /\bdeals? (?:\d+|x|that much|[a-z]+) damage to (?:each opponent|target opponent|target player|any target|each player|that player|defending player|the defending player|target player or planeswalker|any other target|each of up to)|\bdeals? damage equal to [^.]*? to (?:each opponent|any target|target player|target opponent|each player)/, q: 'deals? (?:\\d+|x|that much) damage to (?:each opponent|target opponent|target player|any target|each player|defending player)' },
+    { k: 'drain', f: 'damage', label: 'drains life', short: 'drain', re: /\b(?:each opponent|target opponent|target player|that player|defending player|each player|the chosen player|each other player) loses (?:\d+|x|that much|[a-z]+) life\b|\bloses life equal to\b/, q: '(?:each opponent|target opponent|target player|that player|defending player|each player) loses (?:\\d+|x|that much) life' },
+    { k: 'lifegain', f: 'life', label: 'gains life', short: 'life', re: /\byou gain (?:\d+|x|that much|[a-z]+) life\b|\byou gain life equal to\b/, q: 'you gain (?:\\d+|x|that much) life' },
+    { k: 'counters', f: 'grow', label: 'puts +1/+1 counters', short: '+1/+1 counters', re: /\bputs? (?:a|an|one|two|three|four|x|that many|[a-z]+) \+1\/\+1 counters? on\b|\+1\/\+1 counters? on (?:each|it|~|target|that)\b|\b(?:adapt|bolster|support) (?:\d+|x)\b/, q: '\\+1\\/\\+1 counters? on' },
+    { k: 'pump', f: 'grow', label: 'pumps creatures', short: 'pump', re: /\bgets? \+(?:\d+|x)\/\+(?:\d+|x) until end of turn\b|\bget \+(?:\d+|x)\/\+(?:\d+|x) until end of turn\b/, q: 'gets? \\+(?:\\d+|x)\\/\\+(?:\\d+|x) until end of turn' },
+    { k: 'anthem', f: 'grow', label: 'pumps the team for good', short: 'anthem', test: e => /\b(?:other )?(?:[a-z]+ )*creatures you control get \+\d+\/\+\d+/.test(e) && !/until end of turn/.test(e), q: 'creatures you control get \\+\\d+\\/\\+\\d+' },
+    { k: 'mana', f: 'mana', label: 'makes mana', short: 'mana', re: /\badds? (?:an additional |one additional )?(?:\{[wubrgcs0-9x]\}|one mana|two mana|three mana|x mana|an amount of|mana)|\badds? (?:one|two|three) mana\b/, q: 'add (?:\\{|one mana|two mana|three mana|x mana)' },
+    { k: 'ramp', f: 'mana', label: 'puts lands onto the battlefield', short: 'land ramp', test: e => ROLE_RAMP_RE.test(e), q: 'search your library for [^.]*land[^.]*onto the battlefield' },
+    { k: 'cost', f: 'mana', label: 'makes spells cheaper', short: 'cost cut', test: e => /\b(?:spells?|abilities)\b[^.]{0,50}?\bcosts? \{\d+\} less\b/.test(e) && !/~ costs? \{/.test(e), q: 'costs? \\{\\d\\} less' },
+    { k: 'untap', f: 'mana', label: 'untaps permanents', short: 'untap', re: /\buntap (?:target|all|each|it|~|up to (?:one|two|three|x)|that|those|another|two|x|one)\b/, q: 'untap (?:target|all|each|up to|another|two)' },
+    { k: 'dig', f: 'cards', label: 'digs cards into your hand', short: 'dig', test: e => /\b(?:look at|reveal|exile) the top (?:card|[a-z]+ cards|x cards) of your library\b/.test(e) && /\binto your hand\b/.test(e), q: '(?:look at|reveal) the top [^.]*of your library' },
+    { k: 'tuck', f: 'removal', label: 'tucks a target into its library', short: 'tuck', re: /\bowner of target [^.]*? shuffles it into\b|\bput target [^.]*? (?:on the bottom of|on top of|into) its owner's library\b/, q: '(?:owner of target [^.]*shuffles it into|put target [^.]*into its owner\'s library)' },
+    { k: 'clone', f: 'bodies', label: 'copies a permanent', short: 'clone', re: /\benters?(?: the battlefield)? as a copy of\b|\bbecomes? a copy of\b/, q: '(?:enter(?: the battlefield)? as a copy of|becomes? a copy of)' },
+    { k: 'equip-protect', f: 'protection', label: 'protects the creature it\'s on', short: 'protective gear', re: /\b(?:equipped|enchanted) creature (?:has|gains|gets [^.]*? and has) [^.]{0,30}?\b(?:hexproof|shroud|indestructible|protection from)\b/, q: 'equipped creature (?:has|gets [^.]* and has) [^.]*(?:hexproof|shroud|indestructible|protection)' },
+    { k: 'equip-boost', f: 'grow', label: 'boosts the creature it\'s on', short: 'boost', re: /\b(?:equipped|enchanted) creature gets \+|\b(?:equipped|enchanted) creature has (?:double strike|trample|lifelink|deathtouch|flying|haste|first strike|menace|vigilance)\b/, q: '(?:equipped|enchanted) creature (?:gets \\+|has)' },
+    { k: 'evasion', f: 'combat', label: 'gives the team evasion', short: 'evasion', re: /\bcreatures you control (?:gain|have|get [^.]*? and gain) [^.]{0,30}?\b(?:flying|trample|double strike|menace|shadow|can't be blocked)\b/, q: 'creatures you control (?:gain|have) [^.]*(?:flying|trample|double strike|menace|can\'t be blocked)' },
+    { k: 'pillow', f: 'protection', label: 'taxes attacks against you', short: 'attack tax', re: /\bcan't attack you(?: or (?:a )?planeswalkers? you control)? unless\b/, q: 'can\'t attack you[^.]*unless' },
+    { k: 'land-recursion', f: 'graveyard', label: 'plays lands from the graveyard', short: 'lands from graveyard', re: /\byou may play lands? from your graveyard\b/, q: 'play lands? from your graveyard' },
+    { k: 'copy', f: 'spells', label: 'copies spells', short: 'copies spells', re: /\bcopy (?:that spell|it|target (?:instant|sorcery|activated|triggered|spell|instant or sorcery)|the next|each|that (?:instant|sorcery|ability))\b(?! of)/, q: 'copy (?:that spell|target (?:instant|sorcery|spell)|it)' },
+    { k: 'scry', f: 'dig', label: 'scries or surveils', short: 'scry', re: /\b(?:scry|surveil) (?:\d+|x)\b/, q: '(?:scry|surveil) \\d' },
+    { k: 'mill', f: 'dig', label: 'mills', short: 'mill', re: /\bmills? (?:a|one|two|three|four|five|\d+|x|that many|half) cards?\b|\bmills? cards equal\b/, q: 'mills? (?:a|one|two|three|\\d|x|that many) cards?' },
+    { k: 'tutor', f: 'dig', label: 'searches the library', short: 'tutor', test: e => /\bsearch your library\b/.test(e) && !ROLE_RAMP_RE.test(e), q: 'search your library (?:and/or your graveyard )?for' },
+    { k: 'recur', f: 'graveyard', label: 'returns cards to hand', short: 'recursion', re: /\breturn (?:target|a|an|up to (?:one|two|x)|another|that|each|it|the|all|x target)\b[^.]*?\bfrom (?:your|a|their) graveyard to (?:your|its owner's|their owners?'?) hands?\b/, q: 'return [^.]*from your graveyard to your hand' },
+    { k: 'reanimate', f: 'graveyard', label: 'reanimates', short: 'reanimation', test: e => /\b(?:return|put) [^.]*?\bfrom (?:your|a|an opponent's|their|all) graveyards? (?:on)?to the battlefield\b/.test(e) || (/\bgraveyards?\b/.test(e) && /\b(?:return|puts?) (?:enchanted creature card|the chosen cards?|all cards they exiled this way|those cards|that card)\b[^.]*?(?:on)?to the battlefield\b/.test(e)), q: '(?:return|put) [^.]*from (?:your|a) graveyard (?:on)?to the battlefield' },
+    { k: 'wipe', f: 'wipe', label: 'wipes the board', short: 'board wipe', re: /\b(?:destroy|exile) (?:all|each) (?:other )?(?:nonland |non[a-z]+ |[a-z]+ )*(?:creatures?|permanents?|artifacts?|enchantments?|planeswalkers?)\b|\breturn all [^.]*? to (?:their|its) owner'?s?'? hands?\b|\ball (?:other )?creatures get -(?:\d|x)|\beach (?:other )?creature gets -|\bdeals? (?:\d+|x) damage to each creature\b/, q: '(?:destroy|exile) all (?:other )?(?:nonland )?(?:creatures|permanents|artifacts|enchantments)' },
+    { k: 'destroy', f: 'removal', mine: 1, label: 'destroys a target', short: 'destroy', re: /\bdestroy (?:target|up to (?:one|two|three|x) target|another target|two target|x target)\b/, q: 'destroy (?:target|up to one target|another target)' },
+    { k: 'exile', f: 'removal', mine: 1, label: 'exiles a target', short: 'exile', re: /\bexile (?:target|up to (?:one|two) target|another target|x target) (?!cards?\b|[^.]{0,20}cards? from)[^.]{0,40}?\b(?:creature|permanent|artifact|enchantment|planeswalker|land|spell)s?\b/, q: 'exile (?:target|up to one target|another target) (?:[a-z]+ )*(?:creature|permanent|artifact|enchantment|planeswalker)' },
+    { k: 'burn-creature', f: 'removal', mine: 1, label: 'damages a creature', short: 'burn', re: /\bdeals? (?:\d+|x|that much|[a-z]+|damage equal to [^.]*?) (?:damage )?to (?:target|up to one target|another target) (?:attacking |blocking |tapped )?(?:creature|planeswalker|creature or planeswalker)\b/, q: 'deals? [^.]*damage to target (?:creature|creature or planeswalker)' },
+    { k: 'bounce', f: 'removal', mine: 1, label: 'bounces a target', short: 'bounce', re: /\breturn (?:target|up to (?:one|two) target|another target|x target) (?!cards?\b)[^.]*?\bto (?:its|their) owner'?s?'? hands?\b/, q: 'return (?:target|up to one target|another target) [^.]*to (?:its|their) owner' },
+    { k: 'shrink', f: 'removal', mine: 1, label: 'gives -N/-N', short: '-N/-N', re: /\b(?:target|up to one target|another target) (?:[a-z]+ )?creature[^.]*?gets? -(?:\d+|x)\/-(?:\d+|x)\b/, q: 'target [^.]*creature [^.]*gets? -(?:\\d|x)' },
+    { k: 'fight', f: 'removal', label: 'fights', short: 'fight', re: /\bfights? (?:up to one )?(?:another )?target\b|\bdeals damage equal to its power to (?:target|up to one target|another target) creature/, q: 'fights? (?:up to one )?(?:another )?target' },
+    { k: 'steal', f: 'removal', label: 'steals permanents', short: 'steal', re: /\bgain control of (?:target|up to one target|another target|all)\b/, q: 'gain control of (?:target|up to one target)' },
+    { k: 'counter', f: 'interaction', label: 'counters spells', short: 'counter', re: /\bcounter (?:target|that|up to one target|each|all|the next|it)\b(?! on)[^.]{0,40}?\b(?:spell|ability|activated|triggered)\b/, q: 'counter (?:target|that) (?:[a-z]+ )?(?:spell|ability)' },
+    { k: 'edict', f: 'removal', label: 'makes opponents sacrifice', short: 'edict', re: /\b(?:each opponent|target player|target opponent|each player|that player|defending player|each other player) sacrifices (?:a|an|two|x|that many|one|three|half)\b/, q: '(?:each opponent|target player|target opponent|each player) sacrifices' },
+    { k: 'discard', f: 'opp', label: 'makes opponents discard', short: 'discard', re: /\b(?:each opponent|target opponent|target player|each player|that player|defending player) discards\b/, q: '(?:each opponent|target opponent|target player|each player) discards' },
+    { k: 'blink', f: 'bodies', label: 'flickers permanents', short: 'blink', re: /\bexile [^.]*?(?:, then|\. then|then) return (?:it|that card|them|those cards|that creature|the exiled card)s? to the battlefield\b|\bexile (?:another )?target [^.]*?\. return (?:it|that card) to the battlefield/, q: 'exile [^.]*then return (?:it|that card|them|those cards) to the battlefield' },
+    { k: 'proliferate', f: 'grow', label: 'proliferates', short: 'proliferate', re: /\bproliferate\b/, q: 'proliferate' },
+    { k: 'extra-combat', f: 'combat', label: 'adds combat phases', short: 'extra combat', re: /\badditional combat phase\b/, q: 'additional combat phase' },
+    { k: 'double-tokens', f: 'doubling', label: 'doubles tokens', short: 'token doubler', re: /\b(?:create|creates) twice that many\b|\btwice that many of (?:those|each of those) tokens\b|\bthose tokens plus\b|\bthat many plus one (?!\+)/, q: '(?:twice that many|that many plus one) (?:of those )?tokens' },
+    { k: 'double-counters', f: 'doubling', label: 'doubles counters', short: 'counter doubler', re: /\btwice that many (?:\+1\/\+1 )?counters\b|\bthat many plus one \+1\/\+1 counters\b/, q: '(?:twice that many [^.]*counters|plus one \\+1\\/\\+1 counters)' },
+    { k: 'retrigger', f: 'doubling', label: 'makes abilities trigger twice', short: 'trigger doubler', re: /\btriggers an additional time\b/, q: 'triggers an additional time' },
+    { k: 'extra-land', f: 'mana', label: 'plays extra lands', short: 'extra land', re: /\bplay (?:an|two|x) additional lands?\b/, q: 'play (?:an|two) additional lands?' },
+    { k: 'goad', f: 'combat', label: 'goads', short: 'goad', re: /\bgoads?\b/, q: 'goads?' },
+    { k: 'protect', f: 'protection', label: 'protects your permanents', short: 'protection', re: /\b(?:gain|gains|have|has) [^.]{0,40}?\b(?:hexproof|indestructible|shroud|protection from)\b/, q: '(?:gains?|have|has) (?:hexproof|indestructible)' }
+];
+const ROLE_EFF_BY_K = {};
+const ROLE_EFF_NOUN = {'token-copy': 'Token copies', 'tokens': 'Creature tokens', 'treasure': 'Treasure', 'clue': 'Clues', 'food': 'Food', 'thing-token': 'Tokens', 'loot': 'Looting', 'draw': 'Card draw', 'impulse': 'Impulse draw', 'dig': 'Card selection', 'burn': 'Damage', 'drain': 'Life drain', 'lifegain': 'Lifegain', 'counters': '+1/+1 counters', 'pump': 'Pump', 'anthem': 'Anthems', 'mana': 'Mana', 'ramp': 'Land ramp', 'cost': 'Cost reduction', 'untap': 'Untapping', 'copy': 'Spell copies', 'scry': 'Scry', 'mill': 'Mill', 'tutor': 'Tutors', 'recur': 'Recursion', 'reanimate': 'Reanimation', 'wipe': 'Board wipes', 'destroy': 'Destroy removal', 'exile': 'Exile removal', 'burn-creature': 'Burn removal', 'bounce': 'Bounce', 'shrink': '-N/-N removal', 'fight': 'Fight removal', 'steal': 'Theft', 'counter': 'Counterspells', 'edict': 'Edicts', 'discard': 'Discard', 'blink': 'Flicker', 'proliferate': 'Proliferate', 'extra-combat': 'Extra combats', 'double-tokens': 'Token doublers', 'double-counters': 'Counter doublers', 'retrigger': 'Trigger doublers', 'extra-land': 'Extra land drops', 'goad': 'Goad', 'protect': 'Protection', 'tuck': 'Tuck removal', 'clone': 'Clones', 'equip-protect': 'Protective gear', 'equip-boost': 'Boosting gear', 'evasion': 'Team evasion', 'pillow': 'Attack taxes', 'land-recursion': 'Land recursion'};
+ROLE_EFFECTS.forEach(e => { ROLE_EFF_BY_K[e.k] = e; e.noun = ROLE_EFF_NOUN[e.k] || e.label; });
+const ROLE_EXCLUSIVE = { tokens: 'token-copy', draw: 'loot', exile: 'blink' };    // the plain one yields to the specific one
+function roleEffectsOf(eff) {
+    const e = String(eff || '');
+    const found = [];
+    ROLE_EFFECTS.forEach(d => {
+        let at = -1;
+        if (d.test) { if (d.test(e)) { const m = e.match(/\b(?:exile|search|creatures you control|put)\b/); at = m ? m.index : 0; } }
+        else { const m = e.match(d.re); if (m && !(d.mine && /^[^.]{0,24}?\byou (?:control|own)\b/.test(e.slice(m.index + m[0].length)))) at = m.index; }
+        if (at >= 0) found.push({ d: d, at: at });
+    });
+    const keys = new Set(found.map(x => x.d.k));
+    return found.filter(x => !(ROLE_EXCLUSIVE[x.d.k] && keys.has(ROLE_EXCLUSIVE[x.d.k])))
+        .sort((a, b) => ((ROLE_EFF_WEIGHT[b.d.k] || 5) - (ROLE_EFF_WEIGHT[a.d.k] || 5)) || a.at - b.at).map(x => x.d);
+}
+// How the payoff SCALES, read only in the sentence that carries the main effect and only for effects
+// that have an amount (a removal spell's "gains life equal to its power" is the victim's consolation,
+// not a scale). Namor the Sub-Mariner's "that many" counts blue mana symbols; Metallurgic Summonings'
+// X is the spell's mana value; "for each" / "equal to" count something on the board.
+const ROLE_AMOUNT_EFFECTS = { tokens: 1, treasure: 1, clue: 1, food: 1, 'thing-token': 1, draw: 1, loot: 1, burn: 1, drain: 1, lifegain: 1, counters: 1, pump: 1, mana: 1, mill: 1, scry: 1, dig: 1 };
+const ROLE_VAR_QTY_RE = /\b(?:creates?|draws?|deals?|puts?|gains?|loses?|adds?|mills?|scry|surveil)\b (?:that many|x\b|an? x\/x|a number of|an amount of|cards equal|damage equal|life equal|[^.]{0,50}?\bfor each\b|[^.]{0,50}?\bequal to\b)/;
+function roleScale(trigText, eff, mainKey) {
+    if (!ROLE_AMOUNT_EFFECTS[mainKey]) return { k: 'one', label: '' };
+    const d = ROLE_EFF_BY_K[mainKey];
+    const e = String(eff || '');
+    let at = 0;
+    if (d && d.re) { const m = e.match(d.re); if (m) at = m.index; }
+    const from = e.lastIndexOf('. ', at) + 1;
+    const to = e.indexOf('. ', at);
+    const sent = e.slice(from, to === -1 ? e.length : to + 1);
+    if (!ROLE_VAR_QTY_RE.test(sent) && !/\bx\/x\b/.test(sent)) return { k: 'one', label: '' };
+    if (/\bmana symbols?\b|\{[wubrg]\} symbols?|\bdevotion\b/.test((trigText || '') + ' ' + sent)) {
+        const both = (trigText || '') + ' ' + sent;
+        const cm = both.match(/\b(white|blue|black|red|green)\b(?= mana symbols?)|\{([wubrg])\} symbols?|\bdevotion to (white|blue|black|red|green)\b/);
+        const col = cm ? (cm[1] || cm[3] || { w: 'white', u: 'blue', b: 'black', r: 'red', g: 'green' }[cm[2]]) : '';
+        return { k: 'pips', pip: col, label: 'one per ' + (col ? col + ' ' : 'colored ') + 'mana symbol' };
+    }
+    if (/\b(?:that spell's|its|the spell's|that card's|the exiled card's) (?:mana value|converted mana cost)\b|\bx is (?:that|the) spell's mana value\b/.test(sent)) return { k: 'mv', label: 'grows with the spell\'s mana value' };
+    if (/\bthat many\b/.test(sent)) return { k: 'many', label: 'grows with the trigger' };
+    return { k: 'count', label: 'grows with your board' };
+}
+// How much an effect is the point of an ability when it shares a line with others: Sythis's "gain 1
+// life and draw a card" is a draw engine, Blood Artist's drain outranks its lifegain.
+const ROLE_EFF_WEIGHT = { lifegain: 2, scry: 2, pump: 3, mill: 3, untap: 3, protect: 3, food: 3, 'equip-boost': 4 };
+const ROLE_COLORS_RE = /\b(?:white|blue|black|red|green|colorless|and|multicolored)\b/g;
+function roleTokenBody(eff) {
+    const m = String(eff || '').match(/\b(\d+|x)\/(\d+|x) ([a-z ]+?) (?:artifact |enchantment )*creature tokens?(?: with ([a-z]+))?/);
+    if (!m) return '';
+    const kind = m[3].replace(ROLE_COLORS_RE, ' ').replace(/\s+/g, ' ').trim().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    return (m[1].toUpperCase() + '/' + m[2].toUpperCase() + ' ' + kind + (m[4] && /^(?:flying|haste|trample|deathtouch|lifelink|vigilance|menace)$/.test(m[4]) ? ' (' + m[4] + ')' : '')).trim();
+}
+const ROLE_CACHE = new Map();
+function readRoles(card) {
+    if (!card) return { abilities: [], primary: -1 };
+    const key = card.oracle_id || card.id || card.name;
+    if (ROLE_CACHE.has(key)) return ROLE_CACHE.get(key);
+    const abilities = [];
+    const seen = new Set();
+    roleAbilities(card).forEach(ab => {
+        const effs = roleEffectsOf(ab.eff);
+        if (!effs.length) return;
+        let trig = null;
+        if (ab.kind === 'trig') {
+            const ts = roleTriggersOf(ab.trigText);
+            trig = ts[0] || { k: 'other', g: 'other', label: ab.trigText.replace(/^(?:whenever|when|at the beginning of) /, ''), short: 'its trigger' };
+        }
+        const sig = (trig ? trig.k : ab.kind) + '|' + effs.map(e => e.k).join(',');
+        if (seen.has(sig)) return;
+        seen.add(sig);
+        abilities.push({
+            kind: ab.kind, trig: trig, effs: effs, scale: roleScale(ab.trigText, ab.eff, effs[0].k), body: roleTokenBody(ab.eff),
+            cost: ab.cost || '', src: ab.src, faceType: ab.face ? ab.face.type : '',
+            once: !!(trig && trig.one)
+        });
+    });
+    // The job the shelves open on: a repeatable trigger first (that is an engine), then a spell's
+    // effect, an activated ability, a static one, a one-shot trigger, a plain mana ability.
+    const weight = a => a.kind === 'trig' ? (a.trig.k === 'other' ? 4 : (a.once ? 5 : 9)) : a.kind === 'spell' ? 8 : a.kind === 'act' ? (a.effs[0].k === 'mana' ? 3 : 7) : 6;
+    let primary = -1, best = -1;
+    abilities.forEach((a, i) => { const w = weight(a) * 10 + (ROLE_EFF_WEIGHT[a.effs[0].k] || 5); if (w > best) { best = w; primary = i; } });
+    const out = { abilities: abilities, primary: primary };
+    ROLE_CACHE.set(key, out);
+    return out;
+}
+// One job as words: { when: 'When', watch: 'you cast an instant or sorcery', did: 'makes a 2/2 Drake (flying) token' }.
+function roleJobLine(a) {
+    const e = a.effs[0];
+    const many = a.scale.k !== 'one';
+    const did = e.k === 'tokens' && a.body ? 'makes ' + (many ? a.body + ' tokens' : 'a ' + a.body + ' token') : e.label;
+    let cost = a.cost ? a.cost.replace(/\{t\}/g, 'tap').replace(/\{q\}/g, 'untap').replace(/~/g, 'it') : '';
+    cost = cost.charAt(0).toUpperCase() + cost.slice(1);
+    return {
+        when: a.trig ? 'When' : (a.kind === 'act' ? '' : a.kind === 'spell' ? 'Cast' : 'While out'),
+        watch: a.trig ? a.trig.label : (a.kind === 'act' ? cost : ''),
+        did: did, scale: many ? a.scale.label : ''
+    };
+}
+// The line under a card on a shelf: what it does, and its trigger when that differs from the source's.
+function rolePayoff(y) {
+    const e = y.effs[0];
+    let p = e.k === 'tokens' && y.body ? y.body : e.short;
+    if (y.scale.k === 'pips') p += ' per ' + (y.scale.pip ? y.scale.pip + ' ' : '') + 'pip';
+    else if (y.scale.k === 'mv') p += /\bX\/X\b/.test(p) ? ', X = its MV' : ' by its MV';
+    else if (y.scale.k !== 'one') p += ' (scales)';
+    return p;
+}
+function roleTag(y, shelfKey, src) {
+    const pay = rolePayoff(y);
+    if (!y.trig || shelfKey === 'watch') return pay;
+    if ((shelfKey === 'same' || shelfKey === 'scales') && src && src.trig && y.trig.k === src.trig.k) return pay;
+    return y.trig.short + ' \u2192 ' + pay;
+}
+// What a removal effect can hit (C creature, P any permanent, A artifact, E enchantment, W planeswalker,
+// L land, S spell) and how much mana a mana ability makes; both order cards inside a shelf.
+function roleTargets(eff) {
+    const m = String(eff || '').match(/\btarget ([^.,;]{0,60})/);
+    if (!m) return '';
+    const t = m[1];
+    let out = '';
+    if (/\bcreature/.test(t)) out += 'C';
+    if (/\bpermanent/.test(t)) out += 'P';
+    if (/\bartifact/.test(t)) out += 'A';
+    if (/\benchantment/.test(t)) out += 'E';
+    if (/\bplaneswalker/.test(t)) out += 'W';
+    if (/\bland\b/.test(t)) out += 'L';
+    if (/\bspell/.test(t)) out += 'S';
+    return out;
+}
+function roleManaAmt(eff) {
+    const m = String(eff || '').match(/\badds? ([^.]*)/);
+    if (!m) return 0;
+    const sym = (m[1].match(/\{[wubrgcs]\}/g) || []).length;
+    const word = /\b(three|two|one) mana\b/.exec(m[1]);
+    return Math.min(4, sym || (word ? { one: 1, two: 2, three: 3 }[word[1]] : 1));
+}
+// Scryfall refuses a regex nested more than two groups deep ("Too many nested groups") and then drops
+// the whole term, so a shelf would fill with every card. Alternatives are sent as separate o:/.../
+// terms joined by OR instead of one wrapping group.
+// Scryfall also takes at most six regex terms in one search ("Too many regular expression operators
+// used"), so a shelf with more alternatives (removal has eight cousins) becomes several searches.
+function roleQs(base, frags, tail, extra) {
+    const per = 6 - (extra ? 1 : 0);
+    const out = [];
+    for (let i = 0; i < frags.length; i += per) {
+        const t = frags.slice(i, i + per).map(f => 'o:/' + f + (tail || '') + '/');
+        out.push(base + ' ' + (t.length === 1 ? t[0] : '(' + t.join(' OR ') + ')') + (extra ? ' ' + extra : ''));
+    }
+    return out;
+}
+// ---- the shelves for one job of one card. ci = the deck's colour identity, or null for any colours.
+// Each shelf has a Scryfall query (what to fetch), keep() (does a fetched card belong) and close()
+// (how near it is, lower first; EDHREC rank breaks ties). roleAssign() puts every fetched card on the
+// FIRST shelf that keeps it, whichever query found it, so a card one query misses still lands right.
+function roleShelves(src, a, ci) {
+    const srcIsLand = /\bLand\b/.test(String(src.type_line || '').split('//')[0]);
+    const base = 'legal:commander -oracleid:' + src.oracle_id + (ci != null ? (ci ? ' id<=' + ci : ' id:c') : '') + (srcIsLand ? '' : ' -t:land');
+    const E = a.effs[0];
+    const fam = E.f;
+    const has = (x, k) => x.effs.some(e => e.k === k);
+    const noun = E.noun, nounLc = noun.charAt(0).toLowerCase() + noun.slice(1);
+    const nm = roleShort(src);
+    const shelves = [];
+    if (a.trig && a.trig.k !== 'other') {
+        const T = a.trig;
+        const same = roleSameWatch(T.k);
+        const sameF = same.map(k => ROLE_TRIG_BY_K[k].q);
+        const spells = T.g === 'spells';
+        const groupQ = spells ? 'whenever you cast' : (T.one ? '(?:when|whenever) (?:~|this [a-z]+) (?:enters|dies|leaves)' : '(?:whenever|at the beginning of)');
+        const repeatable = x => x.trig && x.trig.k !== 'other' && (T.one ? !!x.trig.one : !x.trig.one);
+        const sameGroup = x => x.trig && x.trig.g === T.g && (T.one ? !!x.trig.one : !x.trig.one);
+        const srcScales = a.scale.k !== 'one';
+        shelves.push({
+            key: 'same', title: 'Does the same thing',
+            sub: noun + ' when ' + T.label,
+            why: spells && same.length > 1
+                ? 'These watch the spells ' + nm + ' watches and answer with ' + nounLc + '. Cards that see every noncreature spell, or every spell, see your ' + (T.sees === 'IS' ? 'instants and sorceries' : 'spells') + ' too.'
+                : 'These watch for the same thing as ' + nm + ' (' + T.label + ') and answer with ' + nounLc + '.',
+            qs: roleQs(base, sameF, '[^.]*' + E.q),
+            keep: x => x.abilities.find(y => y.trig && same.indexOf(y.trig.k) !== -1 && has(y, E.k) && (srcScales || y.scale.k === 'one')),
+            close: y => (y.trig.k === T.k ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2) + (a.body && y.body === a.body ? -0.5 : 0)
+        });
+        if (ROLE_AMOUNT_EFFECTS[E.k]) shelves.push({
+            key: 'scales', title: srcScales ? 'Also scales' : (spells ? 'Scales with the spell' : 'Scales up'),
+            sub: noun + ', scaled up',
+            why: spells ? 'The count or size comes from the spell itself: its mana value, its colored mana symbols, or X. Bigger spells pay more.' : 'The same payoff, multiplied: "that many", "for each", "equal to". A wider board or a bigger trigger pays more.',
+            qs: roleQs(base, spells ? [groupQ] : sameF, '[^.]*' + E.q, 'o:/(?:that many|equal to|for each|where x is|x\\/x|mana value|mana symbols)/'),
+            keep: x => x.abilities.find(y => (spells ? sameGroup(y) : (y.trig && same.indexOf(y.trig.k) !== -1)) && has(y, E.k) && y.scale.k !== 'one'),
+            close: y => (same.indexOf(y.trig.k) !== -1 ? 0 : 1) + (y.scale.k === 'pips' || y.scale.k === 'mv' ? -0.5 : 0)
+        });
+        shelves.push({
+            key: 'elsewhere', title: spells ? 'Same payoff, other spells' : (T.one ? 'Same payoff, other moments' : 'Same payoff, other triggers'),
+            sub: noun + (spells ? ' from other spells' : (T.one ? ' at other moments' : ' from other triggers')),
+            why: spells ? 'The same ' + nounLc + ', watching other kinds of spells: enchantments, artifacts, creatures, big spells, a second spell a turn. They suit a deck that casts those, or sit beside ' + nm + ' in one that casts both.' : 'The same ' + nounLc + ' from a different trigger. A deck that makes that happen gets the same payoff' + (T.g !== 'self' ? '; the closest triggers come first.' : '.'),
+            qs: roleQs(base, [groupQ], '[^.]*' + E.q),
+            keep: x => x.abilities.find(y => (spells ? sameGroup(y) : repeatable(y)) && has(y, E.k)),
+            close: y => (y.trig.g === T.g ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2)
+        });
+        if (!T.one) shelves.push({
+            key: 'watch', title: 'Same trigger, other payoffs',
+            sub: 'Other payoffs when ' + T.label,
+            why: 'These watch the same thing as ' + nm + ' but pay off another way: cards, damage, mana, counters. Same deck, a different reward.',
+            qs: roleQs(base, sameF, ''),
+            keep: x => x.abilities.find(y => y.trig && same.indexOf(y.trig.k) !== -1 && !has(y, E.k)),
+            close: y => (y.trig.k === T.k ? 0 : 1)
+        });
+    } else {
+        // A spell's effect, an activated or a static ability: the same effect in the same form, in the
+        // other form, then its cousins (destroy / exile / bounce / tuck are one family; Treasure, rocks
+        // and land ramp another). Removal is ordered by what it can hit, mana by how much it makes.
+        const isSpell = a.kind === 'spell';
+        const typeQ = isSpell ? ' (t:instant OR t:sorcery)' : ' -t:instant -t:sorcery';
+        const otherQ = isSpell ? ' -t:instant -t:sorcery' : ' (t:instant OR t:sorcery)';
+        const srcType = String(a.faceType || src.type_line || '').toLowerCase();
+        const mainType = ['instant', 'sorcery', 'creature', 'artifact', 'enchantment', 'planeswalker', 'land'].find(t => srcType.indexOf(t) !== -1) || '';
+        const formOf = x => x.kind === 'spell' ? 'spell' : 'permanent';
+        const cousins = ROLE_EFFECTS.filter(d => d.f === fam && d.k !== E.k);
+        const srcTg = roleTargets(a.eff || a.src), srcAmt = E.k === 'mana' ? roleManaAmt(a.src) : 0;
+        // whole tiers: a card of the same type that hits what the source hits (or makes as much mana)
+        // is tier 0; each mismatch drops it a tier; inside a tier, EDHREC orders.
+        const near = (y, c) => (y.effs[0].k === E.k || y.effs[0].f === fam ? 0 : 2) + (mainType && String(c.type_line || '').toLowerCase().indexOf(mainType) !== -1 ? 0 : 1)
+            + (srcTg ? (roleTargets(y.src).split('').some(ch => srcTg.indexOf(ch) !== -1 || ch === 'P') ? 0 : 1) : 0)
+            + (srcAmt ? Math.min(2, Math.abs(roleManaAmt(y.src) - srcAmt)) : 0);
+        const how = isSpell ? ', as a spell' : (a.kind === 'act' ? ' you can activate' : '');
+        shelves.push({
+            key: 'same', title: 'Does the same thing',
+            sub: noun + how,
+            why: 'Same effect, same form: ' + E.label + (isSpell ? ', cast as a spell.' : (a.kind === 'act' ? ', from an ability you activate.' : ', from a permanent.')),
+            qs: roleQs(base + typeQ, [E.q], ''),
+            keep: x => x.abilities.find(y => has(y, E.k) && formOf(y) === formOf(a)),
+            close: near
+        });
+        shelves.push({
+            key: 'forms', title: isSpell ? 'Same job on a permanent' : 'Same job as a spell',
+            sub: isSpell ? 'On creatures and other permanents' : 'As instants and sorceries',
+            why: isSpell ? 'The same effect on a permanent: an enters trigger or an ability. It stays around, but it is slower and easier to answer.' : 'The same effect as a one-shot spell, for when you want it now.',
+            qs: roleQs(base + otherQ, [E.q], ''),
+            keep: x => x.abilities.find(y => has(y, E.k)),
+            close: near
+        });
+        if (cousins.length) shelves.push({
+            key: 'cousins', title: 'Close cousins',
+            sub: cousins.slice(0, 4).map(d => d.noun).join(', '),
+            why: 'Different wording, the same slot in a deck: ' + cousins.slice(0, 5).map(d => d.label).join('; ') + '.',
+            qs: roleQs(base + (isSpell ? typeQ : ''), cousins.map(d => d.q), ''),
+            keep: x => x.abilities.find(y => y.effs.some(e => e.f === fam && e.k !== E.k)),
+            close: near
+        });
+    }
+    shelves.forEach(sh => { sh.q = sh.qs[0]; });
+    return shelves;
+}
+// Puts each card on the first shelf that keeps it, then orders every shelf by closeness, then EDHREC.
+function roleAssign(shelves, cards) {
+    const out = shelves.map(() => []);
+    const seen = new Set();
+    (cards || []).forEach(c => {
+        const id = c && (c.oracle_id || c.id);
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        const r = readRoles(c);
+        for (let i = 0; i < shelves.length; i++) {
+            const m = shelves[i].keep(r);
+            if (m) { out[i].push({ card: c, match: m, close: shelves[i].close(m, c) }); break; }
+        }
+    });
+    out.forEach(list => list.sort((x, y) => (x.close - y.close) || ((x.card.edhrec_rank || 1e9) - (y.card.edhrec_rank || 1e9))));
+    return out;
+}
+function roleShort(card) { return String((card && card.name) || '').split(',')[0].split(' //')[0]; }
+
+// ============ CARDS THAT DO THIS (v8.81) ============
+// The Same Role overlay: a card's jobs as readRoles reads them, and up to four shelves of cards that do
+// the same job (roleShelves). Opened from the dossier ("Find cards that do this") and from every deck
+// line. With a commander in the open deck it keeps to the commander's colours unless "Any colors" is
+// picked. It uses the Workshop's shelf markup, so it reads and handles the same on a phone, a desk and
+// the Odin's controller. Results are cached per query for the session.
+const ROLE_FETCHED = new Map();
+function roleFetch(q) {
+    if (!ROLE_FETCHED.has(q)) {
+        ROLE_FETCHED.set(q, fetch(API + '/cards/search?q=' + encodeURIComponent(q) + '&order=edhrec&dir=asc&unique=cards', { headers: HEADERS })
+            // 404 = nothing matched. 400 = Scryfall refused the search's shape (a regex limit): no cards,
+            // and a warning for whoever reads the console, not "Scryfall didn't answer" for the user.
+            .then(r => r.ok ? r.json() : (r.status === 404 ? { data: [] } : r.status === 400 ? r.json().then(d => { console.warn('[oracle] Same Role search refused:', (d && d.details) || '', q); return { data: [] }; }, () => ({ data: [] })) : Promise.reject(new Error('HTTP ' + r.status))))
+            .then(d => (d && d.data) || [])
+            .catch(e => { ROLE_FETCHED.delete(q); throw e; }));
+    }
+    return ROLE_FETCHED.get(q);
+}
+function RoleIcon() {
+    return svgIcon([
+        React.createElement('path', { key: 'a', d: 'M16 3h5v5' }),
+        React.createElement('path', { key: 'b', d: 'M4 20 21 3' }),
+        React.createElement('path', { key: 'c', d: 'M21 16v5h-5' }),
+        React.createElement('path', { key: 'd', d: 'm15 15 6 6' }),
+        React.createElement('path', { key: 'e', d: 'm4 4 5 5' })
+    ]);
+}
+function RoleOverlay({ source, deck, onClose, onAdd, onOpenDetail, onViewAll }) {
+    useEscape(onClose);
+    const read = useMemo(() => readRoles(source), [source && source.oracle_id]);
+    const [pick, setPick] = useState(read.primary);
+    const cmd = deck && deck.commander;
+    const [scope, setScope] = useState(cmd ? 'deck' : 'any');
+    const ci = scope === 'deck' && cmd ? (cmd.color_identity || []).join('') : null;
+    const job = read.abilities[pick] || null;
+    const shelves = useMemo(() => job ? roleShelves(source, job, ci) : [], [source && source.oracle_id, pick, ci]);
+    const [state, setState] = useState({ lists: [], done: 0, failed: 0 });
+    const [justAdded, setJustAdded] = useState(() => new Set());
+    const guard = useEdgeGuard();
+    const startX = useRef(0), startY = useRef(0);
+    useEffect(() => {
+        let alive = true;
+        setState({ lists: shelves.map(() => []), done: 0, failed: 0 });
+        (async () => {
+            const got = [];
+            let done = 0, failed = 0;
+            for (let i = 0; i < shelves.length; i++) {
+                if (!alive) return;
+                for (const q of shelves[i].qs) {
+                    try { (await roleFetch(q)).forEach(c => got.push(c)); } catch (e) { failed++; }
+                }
+                done++;
+                if (!alive) return;
+                setState({ lists: roleAssign(shelves, got), done: done, failed: failed });
+                await new Promise(r => setTimeout(r, 110));
+            }
+        })();
+        return () => { alive = false; };
+    }, [shelves]);
+    const isInDeck = c => !!(deck && ((deck.cards && deck.cards[cardKey(c)]) || (deck.commander && cardKey(deck.commander) === cardKey(c))));
+    function touchEnd(e) {
+        const dx = e.changedTouches[0].clientX - startX.current;
+        const dy = e.changedTouches[0].clientY - startY.current;
+        if (startX.current < 50 && dx > 90 && Math.abs(dy) < 60) onClose();
+    }
+    const srcImg = cardImage(source, 'art_crop') || cardImage(source, 'small');
+    const loading = state.done < shelves.length;
+    const anyCards = state.lists.some(l => l && l.length);
+    const cmdShort = cmd ? roleShort(cmd) : '';
+    return (React.createElement("div", { className: "detail-overlay synergy-overlay role-overlay", onTouchStart: e => { startX.current = e.touches[0].clientX; startY.current = e.touches[0].clientY; }, onTouchEnd: touchEnd },
+        React.createElement("div", { className: "detail-header" },
+            React.createElement("button", { className: "back-btn", onClick: onClose },
+                React.createElement("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5" },
+                    React.createElement("path", { d: "m15 18-6-6 6-6" })),
+                " Back"),
+            React.createElement("div", { className: "detail-title" }, "Cards that do this")),
+        React.createElement("div", Object.assign({ className: "synergy-scroll" }, guard),
+            React.createElement("div", { className: "synergy-head-card" },
+                srcImg && React.createElement("img", { src: srcImg, alt: source.name }),
+                React.createElement("div", { className: "synergy-head-copy" },
+                    React.createElement("div", { className: "shc-label" }, "Cards that do what this does"),
+                    React.createElement("div", { className: "shc-name" }, source.name))),
+            read.abilities.length > 0 && React.createElement("div", { className: "role-jobs" },
+                React.createElement("div", { className: "role-jobs-label" }, read.abilities.length > 1 ? "Its jobs \u2014 pick the one to match" : "Its job"),
+                read.abilities.slice(0, 6).map((a, i) => {
+                    const j = roleJobLine(a);
+                    return React.createElement("button", { key: i, type: "button", className: "role-job" + (i === pick ? " active" : ""), "aria-pressed": i === pick ? "true" : "false", onClick: () => { if (i !== pick) { setPick(i); haptic(); } } },
+                        j.when && React.createElement("span", { className: "rj-when" }, j.when),
+                        j.watch && React.createElement("span", { className: "rj-watch" }, j.watch),
+                        React.createElement("span", { className: "rj-arrow", "aria-hidden": true }, "\u2192"),
+                        React.createElement("span", { className: "rj-did" }, j.did),
+                        j.scale && React.createElement("span", { className: "rj-scale" }, j.scale));
+                })),
+            cmd && job && React.createElement("div", { className: "role-scope" },
+                React.createElement("div", { className: "ios-segment", role: "group", "aria-label": "Colors to search" },
+                    React.createElement("button", { type: "button", className: scope === 'deck' ? 'active' : '', onClick: () => { setScope('deck'); haptic(); } }, "In " + cmdShort + "'s colors"),
+                    React.createElement("button", { type: "button", className: scope === 'any' ? 'active' : '', onClick: () => { setScope('any'); haptic(); } }, "Any colors"))),
+            !job && React.createElement("div", { className: "state-msg" },
+                React.createElement("div", { className: "symbol" }, "\u2726"),
+                React.createElement("div", null, "ORACLE can't read a job from this card's text yet.")),
+            shelves.map((sh, si) => {
+                const list = (state.lists[si] || []).slice(0, 16);
+                if (!list.length) {
+                    if (!loading || si < state.done) return null;
+                    return React.createElement("div", { key: sh.key, className: "synergy-section rail-in" },
+                        React.createElement("div", { className: "synergy-section-head" },
+                            React.createElement("span", { className: "synergy-section-title" }, sh.title),
+                            React.createElement("span", { className: "synergy-section-sub" }, sh.sub)),
+                        React.createElement(Skeletons, { n: 6, wrap: "synergy-rail", lines: 1 }));
+                }
+                return React.createElement("div", { key: sh.key, id: 'role-sec-' + sh.key, className: "synergy-section rail-in", style: { animationDelay: Math.min(si, 6) * 45 + 'ms' } },
+                    React.createElement("div", { className: "synergy-section-head" },
+                        React.createElement("span", { className: "synergy-section-title" }, sh.title),
+                        React.createElement("span", { className: "synergy-section-sub" }, sh.sub),
+                        onViewAll && React.createElement("button", { className: "view-all", onClick: () => onViewAll(sh.q) }, "View all \u203a")),
+                    sh.why && React.createElement("div", { className: "ws-why" }, sh.why),
+                    React.createElement("div", { className: "synergy-rail" }, list.map(({ card: c, match: m }) => {
+                        const inDeck = isInDeck(c);
+                        const img = cardImage(c, 'normal');
+                        const rc = forgeRankChip(c.edhrec_rank);
+                        const tag = roleTag(m, sh.key, job);
+                        return React.createElement("div", { key: c.id, className: 'syn-card ' + (inDeck ? 'in' : '') },
+                            React.createElement("div", { className: "syn-img", onClick: () => onOpenDetail(c) },
+                                img ? React.createElement(CardImg, { src: img, alt: c.name }) : null),
+                            React.createElement("div", { className: "syn-strip", "aria-hidden": true },
+                                React.createElement("span", { className: "ss-left" },
+                                    rc ? React.createElement("span", { className: 'ss-rank' + (rc.gem ? ' gem' : (rc.staple ? ' staple' : '')), title: 'EDHREC #' + Number(c.edhrec_rank).toLocaleString() + ' \u00b7 ' + rc.tier }, (rc.gem ? '\u2726 #' : '#') + rc.label) : null,
+                                    mvBadge(c)),
+                                Number.isFinite(priceValue(c)) && React.createElement("span", { className: "ss-price" }, priceLabel(c))),
+                            React.createElement("div", { className: "role-tag", title: tag }, tag),
+                            React.createElement("div", { className: "syn-foot" },
+                                React.createElement("span", { className: "syn-name" }, c.name),
+                                onAdd && React.createElement("button", { className: 'syn-add ' + (inDeck ? 'in' : ''), "aria-label": (inDeck ? 'Already in deck: ' : 'Add ') + c.name, onClick: (e) => { e.stopPropagation(); onAdd(c); const k = cardKey(c); setJustAdded(prev => { if (prev.has(k)) return prev; const n = new Set(prev); n.add(k); return n; }); } }, (inDeck || justAdded.has(cardKey(c))) ? '\u2713' : '+')));
+                    })));
+            }),
+            job && !loading && !anyCards && React.createElement("div", { className: "syn-rail-msg" }, state.failed ? "Scryfall didn't answer. Close this and try again in a moment." : (scope === 'deck' ? "Nothing else in " + cmdShort + "'s colors does this job. Try Any colors." : "Nothing else does this job \u2014 this one is unusual.")),
+            job && !loading && anyCards && state.failed > 0 && React.createElement("div", { className: "syn-rail-msg" }, "Some shelves didn't load (Scryfall didn't answer). Reopen to try again."))));
 }
 // ============ SIMILAR COMMANDERS ============
 // Finds legends that share the source commander's mechanical atoms,
