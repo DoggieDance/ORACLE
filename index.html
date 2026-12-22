@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Oracle">
 <meta name="theme-color" content="#0a0b12">
 <title>Oracle — Commander Deck Builder</title>
-<meta name="oracle-build" content="v8.83 · 2026-12-22">
+<meta name="oracle-build" content="v8.84 · 2026-12-22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0c46a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f0da89'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2247,6 +2247,11 @@
   .role-tag { margin: 4px 7px 0; min-height: 2.6em; font-size: 11px; line-height: 1.3; font-weight: 650; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .role-overlay .synergy-section-head { flex-wrap: wrap; row-gap: 1px; }
   .role-overlay .synergy-section-sub { order: 3; flex: 1 1 100%; white-space: normal; }
+  /* Show all: the whole shelf as a grid on every screen (beats the Odin's sideways rows by specificity) */
+  .detail-overlay.role-overlay .synergy-rail.role-all { display: grid !important; grid-auto-flow: row !important; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)) !important; grid-auto-columns: auto !important; overflow: visible !important; scroll-snap-type: none !important; gap: 12px !important; }
+  .detail-overlay.role-overlay .synergy-rail.role-all .syn-card { width: auto !important; min-width: 0 !important; }
+  .role-more { display: flex; align-items: center; gap: 10px; margin: 4px 2px 18px; color: var(--muted); font-size: 13px; }
+  .role-more .spinner { width: 16px; height: 16px; }
   .dl-role { color: #cfe6fb; }
   .dl-role svg { width: 15px; height: 15px; }
 </style>
@@ -2259,7 +2264,7 @@
 <body>
 <div id="root"><div class="boot-state">Loading Oracle…</div></div>
 <script>
-console.info('%cORACLE%c v8.83 \u00B7 2026-12-22', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
+console.info('%cORACLE%c v8.84 \u00B7 2026-12-22', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
 window.__oracleShowBootFailure = function (msg) {
   var r = document.getElementById('root');
   if (r && !window.__oracleMounted) r.innerHTML = '<div class="boot-state">' + msg + '<br>Pull down to refresh and try again.</div>';
@@ -18831,6 +18836,7 @@ function Skeletons({ n, wrap, lines }) {
 // Newest first. One entry per improvement run. The badge in the topbar shows
 // CHANGELOG[0].build and must always match <meta name="oracle-build">.
 const CHANGELOG = [
+    { build: 'v8.84', date: '2026-12-22', focus: 'ui', commander: '—', summary: "CARDS THAT DO THIS, built the way a deckbuilder works. Complete lists: every shelf loads the whole pool in your commander's colors and Show all opens it in place, so a Loki deck can see every Talrand-style body engine in blue. New jobs: wheels (Wheel of Fortune, Windfall, Timetwister), double strike and damage doublers, haste, and sac outlets (free ones first). An instant or sorcery that targets a permanent also offers the job a deckbuilder sees in it: fuel for Orvar, heroic and copy effects, with shelves for spells that target your own permanents, any permanent type, or creatures, cheapest and cantrips first. Engines get a Feeds It shelf: Talrand the cheap instants and sorceries, Orvar the cheap spells that target your own permanents, Blood Artist the sac outlets." },
     { build: 'v8.83', date: '2026-12-22', focus: 'ui', commander: '—', summary: "CARDS THAT DO THIS, sharper for deck building. A card whose main job is the same now comes before one that only does it on the side (Opt finds Brainstorm, Consider and Thought Scour, not Arcane Denial's delayed draw). Cheap and expensive card draw, mana and token cards are told apart (cantrips vs Blue Sun's Zenith; 2-mana vs 4-mana rocks), while counterspells and removal are not, so Force of Will stays with Counterspell. Tokens, cards or life handed to an OPPONENT no longer count as yours (Beast Within's Beast, Varchild's Survivors), abilities granted in quotes no longer count as the card's own (an Eldrazi Scion's mana), and a rock's tap-for-mana is its main job even when it can be cashed in for a card (Mind Stone). Cards already in your deck move to the back of each shelf." },
     { build: 'v8.82', date: '2026-12-22', focus: 'ui', commander: '—', summary: "FIX — the new Cards That Do This button on deck lines no longer takes the place of Take Out on the Odin's controller (X), for the Odin app as it is installed now. Looks and works the same everywhere else." },
     { build: 'v8.81', date: '2026-12-22', focus: 'ui', commander: '—', summary: "NEW — CARDS THAT DO THIS. Every card's dossier, and every line in a deck, can now find cards that do the same job. ORACLE reads the card's text into what it watches for and what it does (Talrand watches your instants and sorceries and makes a 2/2 Drake) and lays out up to four shelves: cards that do the same thing (Young Pyromancer, Murmuring Mystic, and Kykar, which sees every noncreature spell), payoffs that scale with the spell (Namor the Sub-Mariner makes a Merfolk per blue mana symbol, Shark Typhoon an X/X), the same payoff from other spells (Sigil of the Empty Throne on enchantments, Sai on artifacts) and the same trigger with other payoffs (Guttersnipe, Archmage Emeritus). A card with several jobs lets you pick which one to match. With a deck open it keeps to your commander's colors unless you choose Any colors. Removal, mana rocks, doublers and other cards without a trigger get the same effect, the same effect in another form, and close cousins. Shelves are decided by what the cards say; EDHREC rank only orders them." },
@@ -24586,6 +24592,10 @@ const ROLE_EFFECTS = [
     { k: 'evasion', f: 'combat', label: 'gives the team evasion', short: 'evasion', re: /\bcreatures you control (?:gain|have|get [^.]*? and gain) [^.]{0,30}?\b(?:flying|trample|double strike|menace|shadow|can't be blocked)\b/, q: 'creatures you control (?:gain|have) [^.]*(?:flying|trample|double strike|menace|can\'t be blocked)' },
     { k: 'pillow', f: 'protection', label: 'taxes attacks against you', short: 'attack tax', re: /\bcan't attack you(?: or (?:a )?planeswalkers? you control)? unless\b/, q: 'can\'t attack you[^.]*unless' },
     { k: 'land-recursion', f: 'graveyard', label: 'plays lands from the graveyard', short: 'lands from graveyard', re: /\byou may play lands? from your graveyard\b/, q: 'play lands? from your graveyard' },
+    { k: 'wheel', f: 'cards', label: 'wheels: every hand is replaced', short: 'wheel', re: /\b(?:each player|you) (?:discards? (?:all the cards in )?(?:their|your) hand|shuffles? (?:the cards from )?(?:their|your) hand(?: and graveyard)? into (?:their|your) library|puts? the cards in (?:their|your) hand on the bottom of (?:their|your) library(?: in any order)?)[^.]{0,24}?,? then draws? (?:seven|that many|x|cards equal|a card for each)/, q: '(?:discards? (?:their|your) hand|shuffles? (?:their|your) hand|hand on the bottom of)[^.]*then draws?' },
+    { k: 'double-strike', f: 'combat', label: 'gives double strike', short: 'double strike', re: /\b(?:target|another target|each|all|other|equipped|enchanted|attacking|blocking|creatures you control|creature you control|creatures)\b[^.]{0,40}?\b(?:gains?|has|have)\b[^.]{0,30}?\bdouble strike\b/, q: '(?:gains?|has|have)[^.]*double strike' },
+    { k: 'double-damage', f: 'combat', label: 'doubles damage', short: 'damage doubler', re: /\bdeals? (?:double|triple|twice) that (?:much )?damage\b|\b(?:double|triple) (?:that|the|all) damage\b|\bdeals? that much damage plus\b/, q: '(?:(?:double|triple|twice) that (?:much )?damage|that much damage plus)' },
+    { k: 'haste', f: 'combat', label: 'gives haste', short: 'haste', re: /\b(?:target|another target|each|other|creatures you control|creature you control|creatures|equipped|enchanted)\b[^.]{0,40}?\b(?:gains?|has|have)\b[^.]{0,30}?\bhaste\b/, q: '(?:creatures you control|target creature|equipped creature)[^.]*(?:gains?|has|have)[^.]*haste' },
     { k: 'copy', f: 'spells', label: 'copies spells', short: 'copies spells', re: /\bcopy (?:that spell|it|target (?:instant|sorcery|activated|triggered|spell|instant or sorcery)|the next|each|that (?:instant|sorcery|ability))\b(?! of)/, q: 'copy (?:that spell|target (?:instant|sorcery|spell)|it)' },
     { k: 'scry', f: 'dig', label: 'scries or surveils', short: 'scry', re: /\b(?:scry|surveil) (?:\d+|x)\b/, q: '(?:scry|surveil) \\d' },
     { k: 'mill', f: 'dig', label: 'mills', short: 'mill', re: /\bmills? (?:a|one|two|three|four|five|\d+|x|that many|half) cards?\b|\bmills? cards equal\b/, q: 'mills? (?:a|one|two|three|\\d|x|that many) cards?' },
@@ -24613,10 +24623,17 @@ const ROLE_EFFECTS = [
     { k: 'goad', f: 'combat', label: 'goads', short: 'goad', re: /\bgoads?\b/, q: 'goads?' },
     { k: 'protect', f: 'protection', label: 'protects your permanents', short: 'protection', re: /\b(?:gain|gains|have|has) [^.]{0,40}?\b(?:hexproof|indestructible|shroud|protection from)\b/, q: '(?:gains?|have|has) (?:hexproof|indestructible)' }
 ];
+ROLE_EFFECTS.push(
+    { k: 'sac-outlet', f: 'board', label: 'is a sac outlet', short: 'sac outlet', derived: 1, q: 'sacrifice (?:a|another) (?:[a-z]+ )?(?:creature|permanent|artifact)[^.:]*:' },
+    { k: 'targets', f: 'fuel', label: 'is a cheap spell that targets a permanent', short: 'targets a permanent', derived: 1, q: 'target [^.]*(?:creature|permanent|artifact|enchantment|land)' });
+const ROLE_SAC_COST_RE = /\bsacrifice (?:a|an|another|two|x)? ?(?:nontoken |other )?(?:[a-z]+ )?(?:creature|permanent|artifact|token|land|enchantment)s?\b/;
+// What a spell can target among permanents: '' for none. P any permanent / nonland permanent, else letters per type.
+const ROLE_TARGET_PERM_RE = { test: t => (t.match(/\btarget [^.,;:]{0,60}/g) || []).some(ph => /\b(?:permanent|creature|artifact|enchantment|land|planeswalker)s?\b/.test(ph) && !/\b(?:spells?|cards?)\b/.test(ph)) };
 const ROLE_EFF_BY_K = {};
-const ROLE_EFF_NOUN = {'token-copy': 'Token copies', 'tokens': 'Creature tokens', 'treasure': 'Treasure', 'clue': 'Clues', 'food': 'Food', 'thing-token': 'Tokens', 'loot': 'Looting', 'draw': 'Card draw', 'impulse': 'Impulse draw', 'dig': 'Card selection', 'burn': 'Damage', 'drain': 'Life drain', 'lifegain': 'Lifegain', 'counters': '+1/+1 counters', 'pump': 'Pump', 'anthem': 'Anthems', 'mana': 'Mana', 'ramp': 'Land ramp', 'cost': 'Cost reduction', 'untap': 'Untapping', 'copy': 'Spell copies', 'scry': 'Scry', 'mill': 'Mill', 'tutor': 'Tutors', 'recur': 'Recursion', 'reanimate': 'Reanimation', 'wipe': 'Board wipes', 'destroy': 'Destroy removal', 'exile': 'Exile removal', 'burn-creature': 'Burn removal', 'bounce': 'Bounce', 'shrink': '-N/-N removal', 'fight': 'Fight removal', 'steal': 'Theft', 'counter': 'Counterspells', 'edict': 'Edicts', 'discard': 'Discard', 'blink': 'Flicker', 'proliferate': 'Proliferate', 'extra-combat': 'Extra combats', 'double-tokens': 'Token doublers', 'double-counters': 'Counter doublers', 'retrigger': 'Trigger doublers', 'extra-land': 'Extra land drops', 'goad': 'Goad', 'protect': 'Protection', 'tuck': 'Tuck removal', 'clone': 'Clones', 'equip-protect': 'Protective gear', 'equip-boost': 'Boosting gear', 'evasion': 'Team evasion', 'pillow': 'Attack taxes', 'land-recursion': 'Land recursion'};
+const ROLE_EFF_NOUN = { 'wheel': 'Wheels', 'double-strike': 'Double strike', 'double-damage': 'Damage doublers', 'haste': 'Haste enablers', 'sac-outlet': 'Sac outlets', 'targets': 'Cheap spells that target a permanent', 'token-copy': 'Token copies', 'tokens': 'Creature tokens', 'treasure': 'Treasure', 'clue': 'Clues', 'food': 'Food', 'thing-token': 'Tokens', 'loot': 'Looting', 'draw': 'Card draw', 'impulse': 'Impulse draw', 'dig': 'Card selection', 'burn': 'Damage', 'drain': 'Life drain', 'lifegain': 'Lifegain', 'counters': '+1/+1 counters', 'pump': 'Pump', 'anthem': 'Anthems', 'mana': 'Mana', 'ramp': 'Land ramp', 'cost': 'Cost reduction', 'untap': 'Untapping', 'copy': 'Spell copies', 'scry': 'Scry', 'mill': 'Mill', 'tutor': 'Tutors', 'recur': 'Recursion', 'reanimate': 'Reanimation', 'wipe': 'Board wipes', 'destroy': 'Destroy removal', 'exile': 'Exile removal', 'burn-creature': 'Burn removal', 'bounce': 'Bounce', 'shrink': '-N/-N removal', 'fight': 'Fight removal', 'steal': 'Theft', 'counter': 'Counterspells', 'edict': 'Edicts', 'discard': 'Discard', 'blink': 'Flicker', 'proliferate': 'Proliferate', 'extra-combat': 'Extra combats', 'double-tokens': 'Token doublers', 'double-counters': 'Counter doublers', 'retrigger': 'Trigger doublers', 'extra-land': 'Extra land drops', 'goad': 'Goad', 'protect': 'Protection', 'tuck': 'Tuck removal', 'clone': 'Clones', 'equip-protect': 'Protective gear', 'equip-boost': 'Boosting gear', 'evasion': 'Team evasion', 'pillow': 'Attack taxes', 'land-recursion': 'Land recursion'};
 ROLE_EFFECTS.forEach(e => { ROLE_EFF_BY_K[e.k] = e; e.noun = ROLE_EFF_NOUN[e.k] || e.label; });
-const ROLE_EXCLUSIVE = { tokens: 'token-copy', draw: 'loot', exile: 'blink' };
+const ROLE_EXCLUSIVE = { tokens: 'token-copy', draw: 'loot', exile: 'blink', discard: 'wheel' };
+const ROLE_EXCLUSIVE2 = { draw: 'wheel', loot: 'wheel' };
 // Effects that can be handed to another player: "its controller creates a 3/3 Beast" (Beast Within), "each opponent draws a
 // card", "that player creates that many Survivors" (Varchild). Only a match whose subject is you (or no one) counts.
 const ROLE_GIFTABLE = { tokens: 1, treasure: 1, clue: 1, food: 1, 'thing-token': 1, draw: 1, loot: 1, lifegain: 1, 'token-copy': 1 };
@@ -24631,6 +24648,7 @@ function roleEffectsOf(eff, trigText) {
     const oppTrig = ROLE_OPP_TRIGGER_RE.test(String(trigText || ''));
     const found = [];
     ROLE_EFFECTS.forEach(d => {
+        if (d.derived) return;
         let at = -1;
         if (d.test) { if (d.test(e)) { const m = e.match(/\b(?:exile|search|creatures you control|put)\b/); at = m ? m.index : 0; } }
         else {
@@ -24649,7 +24667,7 @@ function roleEffectsOf(eff, trigText) {
         if (at >= 0) found.push({ d: d, at: at });
     });
     const keys = new Set(found.map(x => x.d.k));
-    return found.filter(x => !(ROLE_EXCLUSIVE[x.d.k] && keys.has(ROLE_EXCLUSIVE[x.d.k])))
+    return found.filter(x => !(ROLE_EXCLUSIVE[x.d.k] && keys.has(ROLE_EXCLUSIVE[x.d.k])) && !(ROLE_EXCLUSIVE2[x.d.k] && keys.has(ROLE_EXCLUSIVE2[x.d.k])))
         .sort((a, b) => ((ROLE_EFF_WEIGHT[b.d.k] || 5) - (ROLE_EFF_WEIGHT[a.d.k] || 5)) || a.at - b.at).map(x => x.d);
 }
 // How the payoff SCALES, read only in the sentence that carries the main effect and only for effects
@@ -24680,7 +24698,7 @@ function roleScale(trigText, eff, mainKey) {
 }
 // How much an effect is the point of an ability when it shares a line with others: Sythis's "gain 1
 // life and draw a card" is a draw engine, Blood Artist's drain outranks its lifegain.
-const ROLE_EFF_WEIGHT = { lifegain: 2, scry: 2, pump: 3, mill: 3, untap: 3, protect: 3, food: 3, 'equip-boost': 4 };
+const ROLE_EFF_WEIGHT = { lifegain: 2, scry: 2, pump: 3, mill: 3, untap: 3, protect: 3, food: 3, haste: 3, 'equip-boost': 4, wheel: 7, 'double-strike': 6, 'double-damage': 6, 'sac-outlet': 6 };
 const ROLE_COLORS_RE = /\b(?:white|blue|black|red|green|colorless|and|multicolored)\b/g;
 function roleTokenBody(eff) {
     const m = String(eff || '').match(/\b(\d+|x)\/(\d+|x) ([a-z ]+?) (?:artifact |enchantment )*creature tokens?(?: with ([a-z]+))?/);
@@ -24698,6 +24716,7 @@ function readRoles(card) {
     roleAbilities(card).forEach(ab => {
         ab.eff = String(ab.eff || '').replace(/"[^"]*"/g, ' ');
         const effs = roleEffectsOf(ab.eff, ab.trigText);
+        if (ab.kind === 'act' && ROLE_SAC_COST_RE.test(ab.cost || '') && !/\bsacrifice (?:~|it)\b/.test(ab.cost || '')) effs.unshift(ROLE_EFF_BY_K['sac-outlet']);
         if (!effs.length) return;
         let trig = null, trigs = [];
         if (ab.kind === 'trig') {
@@ -24710,13 +24729,20 @@ function readRoles(card) {
         seen.add(sig);
         abilities.push({
             kind: ab.kind, trig: trig, trigs: trigs, effs: effs, scale: roleScale(ab.trigText, ab.eff, effs[0].k), body: roleTokenBody(ab.eff),
-            cost: ab.cost || '', src: ab.src, faceType: ab.face ? ab.face.type : '',
+            cost: ab.cost || '', src: ab.src, faceType: ab.face ? ab.face.type : '', targetsOwn: ab.kind === 'trig' && /\bif it targets (?:one or more )?(?:other )?(?:[a-z]+ )*?(?:permanents?|creatures?) you control\b/.test(ab.eff || ''),
             once: !!(trig && trig.one)
         });
     });
+    // A deckbuilder's extra reading of an instant or sorcery that targets a permanent: fuel for Orvar,
+    // heroic, magecraft-with-targets and copy effects. Offered as a job of its own, never the main one.
+    const isSpellCard = /\b(?:Instant|Sorcery)\b/.test(String(card.type_line || '').split('//')[0]);
+    if (isSpellCard) {
+        const txt = roleNormalize(roleFaceTexts(card)[0].text, card.name).replace(/"[^"]*"/g, ' ');
+        if (ROLE_TARGET_PERM_RE.test(txt)) abilities.push({ kind: 'facet', trig: null, trigs: [], effs: [ROLE_EFF_BY_K['targets']], scale: { k: 'one', label: '' }, body: '', cost: '', src: txt, faceType: card.type_line || '', once: false, facet: roleTargetFacet(txt) });
+    }
     // The job the shelves open on: a repeatable trigger first (that is an engine), then a spell's
     // effect, an activated ability, a static one, a one-shot trigger, a plain mana ability.
-    const weight = a => a.kind === 'trig' ? (a.trig.k === 'other' ? 4 : (a.once ? 5 : 9)) : a.kind === 'spell' ? 8 : a.kind === 'act' ? (a.effs[0].k === 'mana' && !/\{t\}/.test(a.cost) ? 3 : 7) : 6;
+    const weight = a => a.kind === 'facet' ? 0 : a.kind === 'trig' ? (a.trig.k === 'other' ? 4 : (a.once ? 5 : 9)) : a.kind === 'spell' ? 8 : a.kind === 'act' ? (a.effs[0].k === 'mana' && !/\{t\}/.test(a.cost) ? 3 : 7) : 6;
     let primary = -1, best = -1;
     abilities.forEach((a, i) => { const w = weight(a) * 10 + (ROLE_EFF_WEIGHT[a.effs[0].k] || 5); if (w > best) { best = w; primary = i; } });
     const out = { abilities: abilities, primary: primary };
@@ -24731,7 +24757,7 @@ function roleJobLine(a) {
     let cost = a.cost ? a.cost.replace(/\{t\}/g, 'tap').replace(/\{q\}/g, 'untap').replace(/~/g, 'it') : '';
     cost = cost.charAt(0).toUpperCase() + cost.slice(1);
     return {
-        when: a.trig ? 'When' : (a.kind === 'act' ? '' : a.kind === 'spell' ? 'Cast' : 'While out'),
+        when: a.kind === 'facet' ? 'Fuel' : a.trig ? 'When' : (a.kind === 'act' ? '' : a.kind === 'spell' ? 'Cast' : 'While out'),
         watch: a.trig ? a.trig.label : (a.kind === 'act' ? cost : ''),
         did: did, scale: many ? a.scale.label : ''
     };
@@ -24744,6 +24770,11 @@ function rolePayoff(y) {
     else if (y.scale.k === 'mv') p += /\bX\/X\b/.test(p) ? ', X = its MV' : ' by its MV';
     else if (y.scale.k !== 'one') p += ' (scales)';
     return p;
+}
+// Fuel shelves describe the card by what it does to the target, plus "cantrip".
+function roleFuelTag(entry) {
+    const p = entry.primary && entry.primary.kind !== 'facet' ? rolePayoff(entry.primary) : 'targets a permanent';
+    return p + (roleIsCantrip(entry.card) ? ' \u00b7 cantrip' : '');
 }
 function roleTag(y, shelfKey, src) {
     const pay = rolePayoff(y);
@@ -24793,6 +24824,15 @@ function roleQs(base, frags, tail, extra) {
 // (how near it is, lower first; EDHREC rank breaks ties). roleAssign() puts every fetched card on the
 // FIRST shelf that keeps it, whichever query found it, so a card one query misses still lands right.
 // Does this job watch one of these triggers (any of a compound clause's: "enters or attacks")?
+// For the targeting facet: does it target your own permanents (blink, protect, pump, untap: what Orvar wants), any
+// permanent type, or only creatures? Broad and friendly comes first for a deckbuilder.
+function roleTargetFacet(txt) {
+    const phrases = (txt.match(/\btarget [^.;:]{0,70}/g) || []).filter(ph => !/\b(?:spells?|cards?)\b/.test(ph.split(/[,.]/)[0] + ph.slice(0, 40)));
+    const own = phrases.some(ph => /^target (?:[a-z]+ )*?(?:permanent|creature|artifact|enchantment|land)s?(?:, [a-z]+s?)*(?:,? (?:and\/or|or) [a-z]+s?)? you (?:control|own)\b/.test(ph)) || /\btarget [^.]*?\b(?:gains?|gets? \+|untap|phases? out)\b/.test(txt) || /\bexile [^.]*?target [^.]*?then return\b/.test(txt);
+    const any = phrases.some(ph => /^target (?:nonland |non[a-z]+ )?permanents?\b/.test(ph) || /^target (?:artifact|creature|enchantment|land)s?(?:,| or| and\/or) (?:[a-z]+s?,? )*?(?:and\/or |or )?(?:artifact|creature|enchantment|land|planeswalker)s?\b/.test(ph));
+    return { own: own, any: any, creatureOnly: !any && phrases.some(ph => /^target (?:[a-z]+ )*?creatures?\b/.test(ph)) };
+}
+function roleIsCantrip(c) { return /\bdraw a card\b/i.test(String(c.oracle_text || (c.card_faces || []).map(f => f.oracle_text || '').join(' '))); }
 function roleWatches(y, keys) { return !!(y && y.trig && ((y.trigs && y.trigs.length ? y.trigs : [y.trig]).some(t => keys.indexOf(t.k) !== -1))); }
 // Closeness tiers shared by every shelf: the matched job should be the card's MAIN job (Arcane Denial's delayed draw
 // is not what it is for), cost about the same (cheap cantrips vs refuel spells; 2-mana vs 4-mana rocks), and scale
@@ -24813,6 +24853,27 @@ function roleShelves(src, a, ci) {
     const noun = E.noun, nounLc = noun.charAt(0).toLowerCase() + noun.slice(1);
     const nm = roleShort(src);
     const shelves = [];
+    const spellQ = ' (t:instant OR t:sorcery)';
+    const fuelOwn = 'target (?:[a-z]+ )*(?:permanent|creature|artifact|enchantment|land)s? you (?:control|own)';
+    const fuelKeep = (want) => x => x.abilities.find(y => y.kind === 'facet' && want(y.facet));
+    const fuelClose = (y, c) => (y.facet.any ? 0 : 20) + Math.min(3, Math.max(0, Math.round(c.cmc || 0) - 1)) * 4 + (roleIsCantrip(c) ? 0 : 2) + (/\bSorcery\b/.test(c.type_line || '') ? 1 : 0);
+    if (a.kind === 'facet') {
+        // Orvar, heroic and copy-on-target decks: the cheaper, the broader (any permanent type), the better; cantrips first.
+        shelves.push({ key: 'own', fuel: 1, title: 'Targets your own permanents', sub: 'Cheap instants and sorceries you aim at your own board',
+            why: 'Blink, protection, pumps and untaps: spells that target permanents you control. Cheap and able to hit any permanent type is best for Orvar and heroic; a cantrip pays for itself.',
+            qs: roleQs(base + spellQ + ' mv<=3', [fuelOwn, 'target [^.]*(?:gains?|gets? \\+\\d|untap)', 'exile [^.]*target [^.]*then return'], ''),
+            keep: fuelKeep(f => f.own), close: fuelClose });
+        shelves.push({ key: 'any', fuel: 1, title: 'Targets any permanent type', sub: 'Cheap spells that can hit artifacts, enchantments and lands too',
+            why: 'Spells that can target any permanent, yours included. Orvar copies whatever you point them at, not only creatures.',
+            qs: roleQs(base + spellQ + ' mv<=3', ['target (?:nonland |non[a-z]+ )?permanents?', 'target (?:artifact|creature|enchantment|land)(?:,| or) (?:artifact|creature|enchantment|land|planeswalker)'], ''),
+            keep: fuelKeep(f => f.any), close: fuelClose });
+        shelves.push({ key: 'creature', fuel: 1, title: 'Cheap spells that target a creature', sub: 'One and two mana, creatures only',
+            why: 'The widest pool: anything aimed at a creature, which can be your own.',
+            qs: roleQs(base + spellQ + ' mv<=2', ['target (?:[a-z]+ )*creatures?'], ''),
+            keep: fuelKeep(f => f.creatureOnly), close: fuelClose });
+        shelves.forEach(sh => { sh.q = sh.qs[0]; });
+        return shelves;
+    }
     if (a.trig && a.trig.k !== 'other') {
         const T = a.trig;
         const same = roleSameWatch(T.k);
@@ -24848,6 +24909,22 @@ function roleShelves(src, a, ci) {
             keep: x => x.abilities.find(y => (spells ? sameGroup(y) : repeatable(y)) && has(y, E.k)),
             close: (y, c, r) => (y.trig.g === T.g ? 0 : 1) + (y.effs[0].k === E.k ? 0 : 2) + (r && r.abilities[r.primary] !== y ? 1 : 0)
         });
+        const FEED_TYPE = { 'cast-is': spellQ, 'cast-noncreature': ' -t:creature -t:land', 'cast-any': ' -t:land', 'cast-enchantment': ' t:enchantment', 'cast-artifact': ' t:artifact', 'cast-creature': ' t:creature' };
+        const isType = { 'cast-is': c => /\b(?:Instant|Sorcery)\b/.test(c.type_line || ''), 'cast-noncreature': c => !/\b(?:Creature|Land)\b/.test(String(c.type_line || '').split('//')[0]), 'cast-any': c => !/\bLand\b/.test(String(c.type_line || '').split('//')[0]), 'cast-enchantment': c => /\bEnchantment\b/.test(c.type_line || ''), 'cast-artifact': c => /\bArtifact\b/.test(c.type_line || ''), 'cast-creature': c => /\bCreature\b/.test(c.type_line || '') };
+        if (a.targetsOwn) shelves.push({ key: 'feeds', fuel: 1, title: 'Feeds it', sub: 'Cheap spells that target your own permanents',
+            why: nm + ' only fires when the spell targets your own permanents. The best fuel is cheap, can hit any permanent type, and replaces itself.',
+            qs: roleQs(base + spellQ + ' mv<=3', [fuelOwn, 'target [^.]*(?:gains?|gets? \\+\\d|untap)', 'exile [^.]*target [^.]*then return'], ''),
+            keep: fuelKeep(f => f.own), close: fuelClose });
+        else if (spells && FEED_TYPE[T.k]) shelves.push({ key: 'feeds', fuel: 1, title: 'Feeds it', sub: 'Cheap spells that trigger it',
+            why: 'What makes ' + nm + ' go off: one- and two-mana spells of the kind it watches. Cantrips first, since they replace themselves.',
+            qs: [base + FEED_TYPE[T.k] + ' mv<=2'],
+            keep: x => { const c = x._card; return c && isType[T.k](c) && (c.cmc || 0) <= 2 ? (x.abilities[x.primary] || x.abilities[0] || { kind: 'spell', trig: null, trigs: [], effs: [{ k: 'cast', short: 'spell', noun: 'Spells', f: 'fuel' }], scale: { k: 'one' }, body: '' }) : null; },
+            close: (y, c) => ((c.cmc || 0) <= 1 ? 0 : 1) * 2 + (roleIsCantrip(c) ? 0 : 1) });
+        else if (T.k === 'dies-creature' || T.k === 'sac') shelves.push({ key: 'feeds', title: 'Feeds it', sub: 'Sac outlets, free ones first',
+            why: 'Deaths on demand: an outlet that costs no mana lets ' + nm + ' fire at instant speed, as often as you have bodies.',
+            qs: roleQs(base + ' -t:instant -t:sorcery', [ROLE_EFF_BY_K['sac-outlet'].q], ''),
+            keep: x => x.abilities.find(y => y.effs.some(e => e.k === 'sac-outlet')),
+            close: y => (/\{[^}]*\}/.test(y.cost) ? 1 : 0) });
         if (!T.one) shelves.push({
             key: 'watch', title: 'Same trigger, other payoffs',
             sub: 'Other payoffs when ' + T.label,
@@ -24870,7 +24947,7 @@ function roleShelves(src, a, ci) {
         const srcTg = roleTargets(a.eff || a.src), srcAmt = E.k === 'mana' ? roleManaAmt(a.src) : 0;
         // whole tiers: a card of the same type that hits what the source hits (or makes as much mana)
         // is tier 0; each mismatch drops it a tier; inside a tier, EDHREC orders.
-        const near = (y, c, r) => roleShapeTier(a, src, y, c, r) + (y.effs[0].k === E.k || y.effs[0].f === fam ? 0 : 2) + (mainType && String(c.type_line || '').toLowerCase().indexOf(mainType) !== -1 ? 0 : 1)
+        const near = (y, c, r) => (E.k === 'sac-outlet' && (/\{[^}]*\}/.test(y.cost || '') !== /\{[^}]*\}/.test(a.cost || '')) ? 1 : 0) + roleShapeTier(a, src, y, c, r) + (y.effs[0].k === E.k || y.effs[0].f === fam ? 0 : 2) + (mainType && String(c.type_line || '').toLowerCase().indexOf(mainType) !== -1 ? 0 : 1)
             + (srcTg ? (roleTargets(y.src).split('').some(ch => srcTg.indexOf(ch) !== -1 || ch === 'P') ? 0 : 1) : 0)
             + (srcAmt ? Math.min(2, Math.abs(roleManaAmt(y.src) - srcAmt)) : 0);
         const how = isSpell ? ', as a spell' : (a.kind === 'act' ? ' you can activate' : '');
@@ -24910,10 +24987,10 @@ function roleAssign(shelves, cards) {
         const id = c && (c.oracle_id || c.id);
         if (!id || seen.has(id)) return;
         seen.add(id);
-        const r = readRoles(c);
+        const r = Object.assign({ _card: c }, readRoles(c));
         for (let i = 0; i < shelves.length; i++) {
             const m = shelves[i].keep(r);
-            if (m) { out[i].push({ card: c, match: m, close: shelves[i].close(m, c, r) }); break; }
+            if (m) { out[i].push({ card: c, match: m, close: shelves[i].close(m, c, r), primary: r.abilities[r.primary] || null }); break; }
         }
     });
     out.forEach(list => list.sort((x, y) => (x.close - y.close) || ((x.card.edhrec_rank || 1e9) - (y.card.edhrec_rank || 1e9))));
@@ -24927,17 +25004,21 @@ function roleShort(card) { return String((card && card.name) || '').split(',')[0
 // line. With a commander in the open deck it keeps to the commander's colours unless "Any colors" is
 // picked. It uses the Workshop's shelf markup, so it reads and handles the same on a phone, a desk and
 // the Odin's controller. Results are cached per query for the session.
-const ROLE_FETCHED = new Map();
-function roleFetch(q) {
-    if (!ROLE_FETCHED.has(q)) {
-        ROLE_FETCHED.set(q, fetch(API + '/cards/search?q=' + encodeURIComponent(q) + '&order=edhrec&dir=asc&unique=cards', { headers: HEADERS })
-            // 404 = nothing matched. 400 = Scryfall refused the search's shape (a regex limit): no cards,
-            // and a warning for whoever reads the console, not "Scryfall didn't answer" for the user.
-            .then(r => r.ok ? r.json() : (r.status === 404 ? { data: [] } : r.status === 400 ? r.json().then(d => { console.warn('[oracle] Same Role search refused:', (d && d.details) || '', q); return { data: [] }; }, () => ({ data: [] })) : Promise.reject(new Error('HTTP ' + r.status))))
-            .then(d => (d && d.data) || [])
-            .catch(e => { ROLE_FETCHED.delete(q); throw e; }));
+const ROLE_FETCHED = new Map();   // query|page -> Promise<{ cards, next }>
+// One page of a shelf's search. 404 = nothing matched. 400 = Scryfall refused the search's shape (a regex limit):
+// no cards, and a warning for whoever reads the console, not "Scryfall didn't answer" for the user.
+function rolePage(q, page, url) {
+    const key = q + '|' + page;
+    if (!ROLE_FETCHED.has(key)) {
+        const u = url || (API + '/cards/search?q=' + encodeURIComponent(q) + '&order=edhrec&dir=asc&unique=cards');
+        ROLE_FETCHED.set(key, fetch(u, { headers: HEADERS }).then(r => {
+            if (r.ok) return r.json().then(d => ({ cards: (d && d.data) || [], next: d && d.has_more ? d.next_page : null }));
+            if (r.status === 404) return { cards: [], next: null };
+            if (r.status === 400) return r.json().then(d => { console.warn('[oracle] Same Role search refused:', (d && d.details) || '', q); return { cards: [], next: null }; }, () => ({ cards: [], next: null }));
+            return Promise.reject(new Error('HTTP ' + r.status));
+        }).catch(e => { ROLE_FETCHED.delete(key); throw e; }));
     }
-    return ROLE_FETCHED.get(q);
+    return ROLE_FETCHED.get(key);
 }
 function RoleIcon() {
     return svgIcon([
@@ -24963,23 +25044,37 @@ function RoleOverlay({ source, deck, onClose, onAdd, onOpenDetail, onViewAll }) 
     const startX = useRef(0), startY = useRef(0);
     useEffect(() => {
         let alive = true;
-        setState({ lists: shelves.map(() => []), done: 0, failed: 0 });
+        setState({ lists: shelves.map(() => []), done: 0, failed: 0, more: true });
         (async () => {
             const got = [];
-            let done = 0, failed = 0;
+            let failed = 0;
+            const pause = () => new Promise(r => setTimeout(r, 110));
+            // every shelf's first page first, so the whole screen fills quickly; then the rest, for complete lists
+            const nexts = [];
             for (let i = 0; i < shelves.length; i++) {
-                if (!alive) return;
                 for (const q of shelves[i].qs) {
-                    try { (await roleFetch(q)).forEach(c => got.push(c)); } catch (e) { failed++; }
+                    if (!alive) return;
+                    try { const p = await rolePage(q, 0); p.cards.forEach(c => got.push(c)); if (p.next) nexts.push({ q: q, page: 1, url: p.next }); } catch (e) { failed++; }
+                    await pause();
                 }
-                done++;
                 if (!alive) return;
-                setState({ lists: roleAssign(shelves, got), done: done, failed: failed });
-                await new Promise(r => setTimeout(r, 110));
+                setState({ lists: roleAssign(shelves, got), done: i + 1, failed: failed, more: true });
             }
+            for (let round = 0; round < 2 && nexts.length; round++) {
+                const todo = nexts.splice(0, nexts.length);
+                for (const n of todo) {
+                    if (!alive) return;
+                    try { const p = await rolePage(n.q, n.page, n.url); p.cards.forEach(c => got.push(c)); if (p.next && n.page < 2) nexts.push({ q: n.q, page: n.page + 1, url: p.next }); } catch (e) { }
+                    await pause();
+                }
+                if (!alive) return;
+                setState({ lists: roleAssign(shelves, got), done: shelves.length, failed: failed, more: nexts.length > 0 });
+            }
+            if (alive) setState(s => Object.assign({}, s, { more: false }));
         })();
         return () => { alive = false; };
     }, [shelves]);
+    const [openAll, setOpenAll] = useState(() => new Set());
     const isInDeck = c => !!(deck && ((deck.cards && deck.cards[cardKey(c)]) || (deck.commander && cardKey(deck.commander) === cardKey(c))));
     function touchEnd(e) {
         const dx = e.changedTouches[0].clientX - startX.current;
@@ -25023,7 +25118,9 @@ function RoleOverlay({ source, deck, onClose, onAdd, onOpenDetail, onViewAll }) 
                 React.createElement("div", null, "ORACLE can't read a job from this card's text yet.")),
             shelves.map((sh, si) => {
                 // building a deck, the cards you don't have yet come first; ones already in it keep their ✓ at the back
-                const list = (state.lists[si] || []).map((x, k) => [x, k]).sort((p, q) => (isInDeck(p[0].card) - isInDeck(q[0].card)) || (p[1] - q[1])).map(p => p[0]).slice(0, 16);
+                const full = (state.lists[si] || []).map((x, k) => [x, k]).sort((p, q) => (isInDeck(p[0].card) - isInDeck(q[0].card)) || (p[1] - q[1])).map(p => p[0]);
+                const expanded = openAll.has(sh.key);
+                const list = expanded ? full : full.slice(0, 16);
                 if (!list.length) {
                     if (!loading || si < state.done) return null;
                     return React.createElement("div", { key: sh.key, className: "synergy-section rail-in" },
@@ -25036,13 +25133,14 @@ function RoleOverlay({ source, deck, onClose, onAdd, onOpenDetail, onViewAll }) 
                     React.createElement("div", { className: "synergy-section-head" },
                         React.createElement("span", { className: "synergy-section-title" }, sh.title),
                         React.createElement("span", { className: "synergy-section-sub" }, sh.sub),
-                        onViewAll && React.createElement("button", { className: "view-all", onClick: () => onViewAll(sh.q) }, "View all \u203a")),
+                        full.length > 16 && React.createElement("button", { className: "view-all", "aria-expanded": expanded ? "true" : "false", onClick: () => { setOpenAll(prev => { const n = new Set(prev); if (n.has(sh.key)) n.delete(sh.key); else n.add(sh.key); return n; }); haptic(); } }, expanded ? "Show fewer" : "Show all " + full.length + " \u203a")),
                     sh.why && React.createElement("div", { className: "ws-why" }, sh.why),
-                    React.createElement("div", { className: "synergy-rail" }, list.map(({ card: c, match: m }) => {
+                    React.createElement("div", { className: "synergy-rail" + (expanded ? " role-all" : "") }, list.map((entry) => {
+                        const c = entry.card, m = entry.match;
                         const inDeck = isInDeck(c);
                         const img = cardImage(c, 'normal');
                         const rc = forgeRankChip(c.edhrec_rank);
-                        const tag = roleTag(m, sh.key, job);
+                        const tag = sh.fuel ? roleFuelTag(entry) : roleTag(m, sh.key, job);
                         return React.createElement("div", { key: c.id, className: 'syn-card ' + (inDeck ? 'in' : '') },
                             React.createElement("div", { className: "syn-img", onClick: () => onOpenDetail(c) },
                                 img ? React.createElement(CardImg, { src: img, alt: c.name }) : null),
@@ -25057,6 +25155,7 @@ function RoleOverlay({ source, deck, onClose, onAdd, onOpenDetail, onViewAll }) 
                                 onAdd && React.createElement("button", { className: 'syn-add ' + (inDeck ? 'in' : ''), "aria-label": (inDeck ? 'Already in deck: ' : 'Add ') + c.name, onClick: (e) => { e.stopPropagation(); onAdd(c); const k = cardKey(c); setJustAdded(prev => { if (prev.has(k)) return prev; const n = new Set(prev); n.add(k); return n; }); } }, (inDeck || justAdded.has(cardKey(c))) ? '\u2713' : '+')));
                     })));
             }),
+            job && !loading && state.more && React.createElement("div", { className: "role-more" }, React.createElement("span", { className: "spinner" }), "Finding the rest of the cards in these shelves\u2026"),
             job && !loading && !anyCards && React.createElement("div", { className: "syn-rail-msg" }, state.failed ? "Scryfall didn't answer. Close this and try again in a moment." : (scope === 'deck' ? "Nothing else in " + cmdShort + "'s colors does this job. Try Any colors." : "Nothing else does this job \u2014 this one is unusual.")),
             job && !loading && anyCards && state.failed > 0 && React.createElement("div", { className: "syn-rail-msg" }, "Some shelves didn't load (Scryfall didn't answer). Reopen to try again."))));
 }

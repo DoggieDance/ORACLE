@@ -6620,3 +6620,20 @@ Pongify, Archmage Emeritus) through it in U. Good: counters, rocks, bounce, Rhys
 - Mana search now includes "add an amount of" (Mana Drain) and "adds an additional" (High Tide, Wild Growth).
 - In the overlay, cards already in the deck sort to the back of each shelf.
 Coverage 67.3% (was 68.6%: cards whose only "job" was an opponent's gift or a quoted grant are no longer read).
+
+## v8.84 — 2026-12-22 — Cards That Do This, a deckbuilder's pass
+The user: "think like a human deckbuilder … if I'm building a deck, I want to find all the cards that do something very well
+within the colors of my commander. For Loki I want to find all the cards that work like Talrand so I have a consistent play
+option", plus Orvar (cheap spells that target any permanent type), wheels and double-strike enablers.
+- Complete pools: each shelf search pages up to 3 × 175 (first pages of every shelf first, then the rest); Show all N expands a
+  shelf in place as a grid (beats the Odin's sideways-rail CSS by specificity); a note shows while pages are still coming.
+- New jobs: wheel (each player / you discard or shuffle the hand, then draw seven / that many; draw and discard yield to it),
+  double strike (a non-self subject gains/has it), damage doublers (double/triple that damage), haste, sac outlet (read from the
+  COST of an activated ability; a free outlet ranks above a paid one).
+- Facet job "Fuel": an instant or sorcery that targets a PERMANENT (not a spell or a card) offers it beside its main job.
+  Shelves: targets your own permanents (you control / gains / gets + / untap / blink) · targets any permanent type · cheap
+  spells that target a creature. Order: any type, then mana value, then cantrip, then instant; EDHREC last. Fuel cards are
+  tagged by what they do ("blink · cantrip").
+- Feeds It shelf on engines: cast triggers get cheap spells of the kind they watch (cantrips first; 0-cost suspend cards count
+  as 1); Orvar's "if it targets one or more other permanents you control" gets the own-target fuel; death and sacrifice
+  triggers get sac outlets.
