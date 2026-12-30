@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Oracle">
 <meta name="theme-color" content="#0a0b12">
 <title>Oracle — Commander Deck Builder</title>
-<meta name="oracle-build" content="v8.90 · 2026-12-30">
+<meta name="oracle-build" content="v8.91 · 2026-12-30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0c46a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f0da89'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2465,6 +2465,18 @@
   .vg-pic { position: relative; display: block; } .vg-pic img { width: 92px; aspect-ratio: 5 / 7; border-radius: 6px; display: block; background: rgba(0,0,0,.25); } .vg-pic em { position: absolute; right: 5px; bottom: 6px; padding: 1px 7px; border-radius: 99px; background: rgba(8,10,12,.82); color: var(--gold-bright); font-style: normal; font-size: 12px; font-weight: 750; }
   .en-ver { font-size: 13px; font-weight: 650; color: var(--gold-bright); line-height: 1.3; } .en-art { font-size: 13px; color: var(--muted); line-height: 1.3; }
   /* <<< CARD SCANNER */
+
+  /* Picks for this deck */
+  .pk { transition: opacity .2s ease; } .pk.busy { opacity: .55; }
+  .pk-why { padding: 0 8px 8px; font-size: 11.5px; line-height: 1.32; color: var(--muted); }
+  .pk-why b { display: block; color: color-mix(in srgb, var(--gold-bright) 88%, transparent); font-weight: 700; }
+  .pk-why span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pk-wishes { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px 11px; padding: 2px; } .pk-wishes::-webkit-scrollbar { display: none; }
+  .pk-wishes .chip { flex: none; padding: 6px 12px; font-size: 12.5px; } .pk-wishes .chip i { font-style: normal; font-weight: 750; opacity: .62; margin-left: 6px; }
+  .pk-more { display: block; width: 100%; min-height: 42px; margin-top: 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--glass2); color: var(--text-dim); font: 700 13px var(--ios-font); cursor: pointer; }
+  .pk-new { color: var(--gold-ink); background: var(--grad-gold); border-radius: 10px; padding: 5px 11px; }
+  .pk-next { margin: 4px 0 18px; } .pk-next .synergy-rail { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 118px; overflow-x: auto; }
+  @media (min-width: 900px) { .pk-next .synergy-rail { grid-auto-columns: 150px; } .pk-wishes { flex-wrap: wrap; } }
 </style>
 <style id="press-overrides">
 /* press:state {"tokens":{"--base":"#2a1a0c","--bg":"linear-gradient(180deg, rgba(20, 12, 4, 0) 0%, rgba(12, 7, 2, 0.42) 100%), url(\"data:image/webp;base64,UklGRqYpAABXRUJQVlA4WAoAAAAgAAAA/wAA/wAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgguCcAALCnAJ0BKgABAAE+YS6SRyQioaEmsrtogAwJZzuHoCrDGywQ1mLWUVv8RfZLxQfRutP9Y9/b/B9ou2f8Z4Ff3n/G5++y/98/4/3x9YX/qeHXti+n/+/mDf7PQ4nE/e/+vpV8LE9V/++br+o//Xp7hmF7g4phGbDR9vTk/1oIH+WA9z37ov9VscL2bubDjXtnY98vKVPXUt7Y934eGQZZqb3+hkuR840fXFgCFfnXWbY+Zns50uv7oJyqa16egYbPHsWL1+0XCE0XgYqkz2QTBdB2MiCGUijJ4Hln4ylaOegNrv6CS7Tco7/4ti4pFKGP553/I/kl1IZTGLEb4MkREVHtZRVwFYdUi4eKjVzBLpllbTG3dB3bjjkpIC4AXhMQbz4MSZLsTDwJYoozDHPnSlX9xsyKpUp58w43XHBYKtuUDtuHiUxoKwir4rZMpW2b5D86Hyym8LKJOSsSE1eDL9Kz1z9IQ/ObEpuA8Tn8A95xZ1LhgISVw5vgVUuGMynj5K76x+fOPLgyRqdjyKx/MGnNVnUvmq3Xsdl1l8Jwj2DkOUim2Tk+wXUms09THxo2X6+j3CGODFYzTAz6N8jEZ2uo6v3GAe/UwPU8E7q/88axk0W4NXVhE4R0MZguDNoTT+d36qVDxgRkDg8I7r1YfDvvnmo8FicyEUfVyBPmFGOtjd8FTz3BPIlucggJn2A5wKJCyF0qfJ44wyzs1abR3nWFfxCqUYDKLxOP7nPz1Uk11T7UpMGMZ3x9Zqvegz58SVq+x4JsqwdDxB/SZvUT6zvZUrmk5oNxeXvlojJlLt5KeD5IRoH7clqh+tiPqzjecNBYcHs+U0ic/MSjsfGua3qkkMcpDfIK04bKjVg0EWt4AwxjCgp+Jh7f0cQ0efQlybq2K6cdnvGOajz5RWeXurzoy4D61AN4AX/7azku8zjGzHlEUQv7qDI0QvWwdRi5vIo+k+d2CWAnLWIbzASX58avONhqqE8zXy2M823ddXs+iGmCGZ6QOLR7SWfSzCfwVdChaOg2EGpkDggNUrmr0/hhpu4f/eLIW6shTPdgoAjrhEnbq+qy///zik7/uSTM1wkEtcT48p7Z3R1hrRDGwxpjl1nTz3O2Qz52LOt2f7p4menC5NWKTLwO6v4bPq0izDQ7NiZnSU0yEoT+rG59VpZWoiSs/G7vSFg5tN/edE1N+jArCNDTRh7aRzOPQlHr0LSAjIUnJQLOnBUf6jzocoRx4qfoX6IeRnz7tqzR+gmX0XWWoUX35DERmQfSEigRnmvF+JJpCo86sa4AD7Xn7TKSgWo/zYWkmDaV7Gs2rMLQG8QlNr9ByWaW7gYw3StsB17RSth5V0B4DB+98Tm72bdc7Fi3gbvuE/V7eu1eJfprFBiFiAqmhFvQDEuGmpodgFPGOwS0l0ALeIVJOy5Lezq/HUdC0hDqIBm1eryiEJqsK264rNXIqYh/GvVAYrOVL+rDVb3zoiLysn3f+RmFvBW/ldfxBewtAKbbjKsOm4l7T5JrlzAan43QqchdlPSsoTMY5/i+RLu2lEQk9OdpluxDDvZNHEfaPRCRFXPLlbvjf6oShXmoANP4RoVPU+Gd+V3BVkShxUevshryd5sg4+ra7Y5kq55okyZZQBGKz+5uhEOmGGLsC1+ryOoOAsnq8l61daW/hQJU6s5dKuFkxVXcukQ/Jxkij8nJKFooF9h9eNXcbvqhATEKHhddIWKLGg8Wv2Cc5Js/KxpD5ywRiHarNSuQC7Fwzj6N9LeP158ZjYv3JjCVI9WPtwy6AN9ZOD4HEC4dAAD+/hOoiA1duEecLOhettH8g2dnEwABSFPe5apZE665FUcW+dglInh+Aa49QxSVIEEtQpSLbxQ+4yhSBhQ0wAdOvVaUuXnSSQ+0MIIrL4/z9cJcOeIGJsKDqjRbky5Vueu+4u7CSwrOrNOP1jAMpoM4nEhbX68Tk+iL0h4EMMELsD6eHxlLBxL5XgV4U6rjiR6w3pbxDbT9Mxj9wx2Roa7fa4w4R2faT8KFFayZabVsQipIvnjVlOWNHwKYZHdUW0hx/lPNpbb2QlWSCjtL/NMl2tQq31r+f2/t09nNLFQTedh0giT0DwNzldSxq/dkRURLnxEhYuR8EN0pqjGe1XDaG4gjG8IHb9yVtT2CfAjoGCPt+a2AHLVkC/hrn2u3C21z2LiYrJg9g5TMloqCAXRlHfEqCy8yvxtfen8ea0qcNRdCMYlWZIPJamwttL46fB2e5nYC6wMrAGNZj3TcPdI1kSnpUtUnDmOn7hD4HAYNSwwYyORqrHJk6M3s25gX1EWtOBdJ2AwgcDifMFFW3snbiDyZ+MZwf/b4AHcDqd0U5mgXzyX/m1IUmPubbG/ZM9+WBOsuDuvrrYaTH9F8MJ0MhD5PxxDQLze3PSkqSnZSYwWv6I7g20PDhScOoKXwTUeOR2iVfQunpoV1650CbDt7g+E1Ww2Y0p7+Svk4dnNT8ItpC4aZmFBdYtOG480MMDUOb16TZ62k7eCR5s31wsCGooV5YLAskMCzDMu+Y6djpgECzHP2wWLraZ/TzqotxVVgFmAKkT8Yck8gD93FzDaG2qomyeEYqslxaaclYOpz5+zemKkl+HOuNi+ZXal8WI4KVXoERTuyiObmFksmpWYPkpTtxdpjsWuN0H91FJtSTvHGKehDJE9AT1jbRtGlBOTq/qnQzQw5FcCiFOObfRJJ8NYvahQdd+8CLrS7kzCz7yn4SRdZqXasZEggl5JN+rVvMubFGPooEIBf3lfq32pHZQr6sJxUj+3jTpV4yG5wiA7fKvJQVC5Zt9JASMMBbawIVoAfHfj4hULXFFrGige6F6UHpF/UwoCbMIWKdqFeB0kgnSJozehiJgcTlO7LwanR3vmvQL1fL0+Q1UDs1UMdOCodmxYqNBOK5dNIwc1MSX8mMZI0g00OL5tRVe+LYXRoiTbt+qo0FEt9szFEzCa82FBuo0hTKvXpnKYnby3pIGjFncn/UfkmZL7AYt9jHGq8Yhq8XDMOW0ndrT/2Y/tcCoa8FI4xgjlJZtecYsNjyELbdTKjsToOFKvROPUk2f7zN/a+/3U/ZTI8XOFTl/waOwWXNb0XdqZCfpD+dv9n71sQ2qlzYNHCVug0xxhyjysbuV6eXSPZ3SpLLO0/vPh2IcZh9gfTgNAJeAnxUhAHRkrmHZR71EFHQXSePQlYbTSt4V4DwvYrfRlr4/3TaX8StXs6zkc1OY/SQTgsiPy+lUwfqZUy61lWHrk9JaO9kl1spukbzozj77xXAnptebKUmnEh6CSuVDOdDf741fX2aLC9iVp8oH+W/xKiERhqS7F4PT/g7SSbfORDB2T5BXLHfJBPouw3qnorHfWL0Fu2WFn19148mIvJlCFKAQNSqJcOSP0fflhbbalP4RF3ECb7IxHzK6M2XD+5nzhTlmlVCBKBmMbV6H2JNVIDp6XZohL7iicplCEJInu6wbYkHxUV0YSxLj/ooA/ar42wgCJmhHtGBT7XkFWZ4HRFaNTgqwHHH5XeM4cjiroLshhb9Ts7oreavwMzIQooXlqKHGU3wssfxTKa5ySL09xswFnp0EPXzRVgOsR1PJNZZzddqAnXjERw4ssmHcqhvqLnOX+P0fsryiOiyScHa7gBFyQ0ENuUZWMBawic+fNjlZfPYWUClqkwBysooqq8LWuZu2r0AUooLbb6y4JIDZlXoMh136Gt/Or0QOUMe5yihz+3u5KHQiYuiwRvsP8ks8tyPQ/Puea/P7kaacd0crdK8gaaZXyY7r9KZ/RvixKfvAs+pbGLKKo5zfLFOAZa4/tCVOBHXz7v6A6lgymFKX9IwsvfKVVQmafXH759pTydLBwttpvfio5INrpI7MhTPpbnPZZmHo1EREtc2hi9V9EjmCuvBjksgoRQatQ4tIziCBJ4W4zPfR2qIUvUt5sb2wTJAOGhfxCZul/4idpPdaiBY+II1BFA2Kf+Jdi0HegiPfXiKDi3hPOrJuZsHSIN/DVINWz9Wf+5yuDroGXfX3EmoJaakg3viJw5brbs7g+WSNm9riRFfay3ErFgx9XtgPmtR839SGiRm8iiEi1022cCL5bfFbMbDdDnBt2tByIPG/f8uV8aKmPeMgQL2RN/mhX9OFmrcPuLSwegXkLBVGSy30y936SSTWKGUg1IVxC70mSzN3uOqWZebNQ48RXAusLWc3Nv6HEGwN89IxQflrVkOO2XLq4JcPJnM/qCAbJTzhs2mxrSB4xSdhmyI6T39TQKgRnymkQTHrOQ+/ro8EmrpBcDV8T3zfJZ8bJ78jWsK6dwngu+GPMUfF4J2LjcbhwwPd7G+mRgHflgghcvrctjIP4JFhhutumlFq+QMZVmCedeWBVNQyzgYxuFcdRCw6R53gDn+MEoezX1mpvwI9rcDmxFzBTtMHAWzxk4MF0vk7dpACQpnoROMUlJONatbf5dtsuAG67omBGyVmjS80QqhpK2gPgrZt0NLqdXQ1rZOFW9tnC2Cl6dFtgWGa4A+sYCt79g/8WyISzARkPjWN/I3wQRRS9c82cPdscuv/+5oBYYfSHY3+rnZtOAoRspkcrd1M89j8zJGC9y5TRf/r2q7xnosvWY606Hwqd+D4HimHdKJSdDXyQNgXZIzNoeoiPblvKOYO4vgAxtCQmRz6DrJ3bYPBvLLUsngaUMatuhWKmD1G5CGRGYHzGuTwGJG8M+hGk12ba1exuNRIAHIQsOifyXDphDVnxJIXvOp7dOovLpajKzTD6CsLAGYBxHWdIKV1dmUzBot+GTNyQBAxuslSCAN0k6EMM1yw/8bfGpuraonzcJYwFtbSLsp5dEOw9KfG0ckg/oPsu9hjZ+d0W0olTrEOtOq3KeRf/+z990uVUysJjed+Xit+FENWdr/OQwUG+TAIDkTWrq25MkB2VpwgxfYWJ+27SlVmrYe+qtFis+5Rp3A/LQT7uKfEC4HReWOAGQeV/+UExWSENN3qyz/63vzBba2jh9vM6wgdyltC6QR+p0wPA4uUPE3oPwiQ3TwizEww7VAWYcFjIYIZysFqG7KLI9ENXq5lxc7PYXb1/Nb+H9u2yyUdXWXOetgifnlX/sVmK2z5V1mNdSqIFMABxgoWVZ0HB2CahFI3c+0C1Zte1ml16Kc5gK6dURCtnFbJvDIV5ipWQBPKF3cLOY5l68UFHAJ9FKlaNeVlZ8J7dsBPT7XYzBU6p9G/nZSZx7QftA7/Ob3TZgEEpQfyA35e3zAaD5tzmepp4rOv19RzJu+eq+1bKEtlTKtV/wuNkQD7xNToi6no8fjPejOexlhk5J0nYjbYuCoX6O7wZzRhRWeXuRum625Pc2hVuqIxpgxVOT1EY7SXqtSZj8Icvv4LDkMMKv9RqyFx1K0+grs9HGwxfP3wdenRAy2MlgEtX1oitMXIDZH660EMCPmfAfMt7XBFwTBaphRZGvgDgZW5JFZmTT4Z/bpQgCAQf8hcuaVV45Z7EcrsN7a/Y8iuTQLlyyokcW97twhQ9m6YLK6VrjC4YLFHQ5VyGwaYp32E1G0dvYzKwOBr30cCbeivVr6MYpl02QoYMr/nFZ7L21H4xOx6AwuTvGxJVzt+JxmT5slvDgMf6LKc/C3zN6YlqW5ZC4xBZBcwazED0BP7iruW0yIQgDTcK6u8cYS84+LS2Z3lY3cq+znTmgwfw85jrNwfyHilhLzIAStNW6w+jyMdgWBmnnrMbdJiKuPCU66U7vbvE6QKGXu2n4xcjWfk8P/fEhol06YQii/qLxs45WTR2JaAacRttc4lq1JHNhV6t/2cCv61/nq3cPm/ZUEJVN8yf/N2LQB/KAWKQaUfzzr5rvPqI/DlwkAjLOLzfYSZzIsO3svb/bjcx6f4R/tkV9kJnXi6ii8PYBkcF53gM5BCmTyWeI2pB6xX0JCVaU7SgGlXlvxUM8/3VfuG/fpyZJAAqbeHSz2b6gMgZVsxzrr92HOenQ2qnznBt0jLsrXBwMuuCpjd5DQmTag8++l2w4fRhIsV1RXTRcx+0G48eV5JqlF8FbdrsilKp6O87wVPSIKovlgx3uIRtMkrRTIx4V9gbi6ptAJzrcUIrcdpCGsvV17Q1P+TMrpBXKWP5AxahzEpHSab8gPlmn78qVT1frQ6rT6M5HRG/Z2kY8sAUSrV6Klg0g3u7gWM8/htENVul8tEltHABkkUEzpFrFudy5GPJFQMZ4PnjG5Za9htXQenYm4Wflqo6pxiT7s5w6IPiZ3HkCCN1q397UZOJ3e9Opi77hwBipjOwjZmCy6UlRJcTnybr/WNbIYGnKQKPTemNRoUlwDBqC4D9sVRA0379OPugg02k8IR+Wn4Y2/D/Tu5r7DMzgyPIZptlTTuvMfh0vkYHcTrOCj+slbejXdIq+pesQ+YyScZliUvTZZTdcX9/TQVGuIMaYWlQxrrw8d59+fIuW4pfRcAD98E8VVhoBF2i0KUYbMEqauamxEV2rpKaDguAw16/6lcu1gGCkBNjrRJ9EMYz60M4FPdbpDNj1oqhHrvNqAuAM0HrzucZscDtU9fceZOnq1hdyECtRND5wgcVRZ6En/3P3aKL9s9RCnZqElPbrUSxJpo1af23Tfyfz75L2CorGLGahAQDZ1r2mTjYpJWQd7Z5ru6miyiGTp+KM4jCQ4NM7Xv4yE0Wlc7iDBcnneMX6ckfImTZUGIVyIL/WdlTBw83P6U6oSjlnswwxp+/X7MZC+KKjUib9m7nujFb1U2CEImRzhW7LtjtUVNxugFpa8gMqiGOkZQjSNxXSTxE05x1fq060rqhtWtlsKaWq3+CelFkgiXLKai9kWfYS1+CWR1yPDtFg72FU73M3e14c6q8UTwIJ2v6VT0PUoQFCXqL+tTcmXK+A3sanM6IO0Rv5Vt/58pcMW4vVa4FIzJfzKO2F6qURB19cN+U3kQVydHayCvZE3JM4nBfgVZo0X5iNGa0jLnRF7gQ1Ixwj08C+XvseBG6pnpsUyg7zHssbevSN0QBCCM3YA3IVcM2/UGg+ylJbvax4rxQ+Zadykw1mumStB1323v92fMaU4mFmUOxexUA5ziufxwxGKzZOhwKeb6O5+XdV9L0TGrdLKIOq9hlC3J/sOqR1f7n01qsjEToPe5R4AX//4M3kR4lG7+u5YL6H4eFFDbZV3hwFCCVVU7j5d0Q6ShT90DG6FQIbO+LO5xaqfPEsOI77H6GuaYiKe+7OYebEWhmQhLna59sA3rsqdayWJzQ42Z2OXQKnZdjIKRvmk/o51lcmnY2ViLE/bWWn8Wt7MgCM5gX+JVI3Jzj+StAl21f12tFBuNZP0tVCJQarS/ZIIDgimL3Mu9kY+SLXQb6PxGSQU3ecGlBEzIXBi35BwoDHVzX/v75F7i9GeD64Saon5mJsG1z8RI2paL6i60zjPswitoIUXqzv5nTnH2VJ9CF8D6iYl7hv++5LEIjZyleHnbgRLcqxhjNguMboL0n/VIb/ydTXZeI/AGijhFYJYlOG3EGEOo+ULNxEby5YP9ACOoYp4kBQtbUuiPD4g7fgWj2vupYdNpsW7QBTjJBCnI6APNS9YVmIBEl07z1kxG7VMVy7qfoUxLL5P/JYr4CWyZBf4KmtNEY3xA/3jt5jygeY5oFml8Bq9kIldIUoQm7KcDa9/loDSwzF+pqrnEIJq05iwg9p/EiT/ayFoQmvMyV+kqWijzkkBKyepDoUkPCSfK+Fy0bIkAKElLGm2TGqPfUDwFryeJObxTdEzCUbWnT4lY0gZgVJRxPRHm6rM8MKicnlJvHOSbxYVr4NTuhHzAw6gr02AfqySMCLLQ8IgGlox9zhH1bkrpzwQcBH7u0EG3oNxCQ6YH6rAw16xJh39Y1DLcZ1UJDO53m0uiLMB2LcEGfSEheUMbT+88SSLi5dBpbNS4CIiso0m5PnSFNUR6p/kEDFtAXdsYJ7Sj7Khl6/2Wklq0EEBP0weC69JFoxG+tVZ7BTGMnHvqbvsULEcYqSBYzX0uXPo1wjSiCnSnjBrSa+KGhH9t9BLygre1nyl80r62QinGkGTwp3K6AX9MUGFAXSvROyya0cae47KNuOKDAduIinDwSxABTOexqKMLqXNkqAIoIxkAHBwvj3w/kve2LJHemekYxkm5Vq1HUqvNJ4ZByIH6O2UEwbMUoRlhBxb8uUJJ0xzN1xhjuMTmApSJI/f1WNB6e3XURaDOmhBijApE1bTdqpXxLqaFy47wxnkQaNdGbjrxLFvrfVnjqRzF/3kcmWSM3VGsrTL4btZCFJZpqYCy0hzF3vRNMxcoG20MUY1eftYyKHsFsRNYDghahheYbLhU77Jq0cuArsMNnKAjxAW120o2E87cJbhVgCv1yMBBHrE5C5ha2Q6rXwqpKm3ihMrXb34W3KmgXf9PWYOwDf8CaiS5RZdKbQzI21QygwkSSvgoL52tsPJdfLs762IsR3CwU48yt0e+0+iw42uARZL4VKigFKorLAQ1jnJUl+eBUqmBsfKTdzW3MJWmGg0lEUboBFYLVdEXQfMx5S6ADrswhq+rJTaW7JVs9Bilsnd5ioEj3F0EntTE2CED7PhjV+0H3zLJADCG8KkTr6adMm9aBu0OqktfGO9av9O9UnyR6rsqHSdDMK/D09S7S8Sy9r6OcqzC6WsDJquga/1N1cuJGPtDbSQrG5F1sBdBKaxmICIobGoOTwE+pHqZk+d6eUh7+GISK+iZXaujDkR48Eyf89uA1bIvc7b9hJoxByWm8tKAPZR0W/wMG6d2cRv4nVLn9d6jDKWHVFLn9F/CjmiyzGccQ5HxsTxwKovBo+GV0Olqa/1feyGiTAExTUMc4ufeoHcLM8wQ75Lmgo+FWIkMhVFMEiAxnVFMBGjGlnExaXp11L7mndCvNASOgG/eEu0zQVnrDEW4Nmo9zvZXT+6TiqWeqUxycKIh6S71ynQABaU/b0tKQ0yXwelal2qk6+7Qpdc2jrcvx56IUFrsWtIMWvT+yINNCLwzjJDdseqE5QgPCHWNH0kz/8Zfn62FBGHMMIi3rQs4uCTkHlKZX7wSxw/8L64Bd8ygsir1qGPllqVIz+NFp11EzSg0bi5BiYUSwZ64S6m/+1Pgw3HvOCuCb1nfljiR00KOmfKIw8YuJ16IOnW8gQYF998TW/q655085zyzVQd7FtnLxw6IxHL50DB2IPXc1c+OLQh9FccSxCnMbo3/LqPcNDWeXFiPDX4pNJBDsclks+QNDgi1zfx+Jl1czUxGnw0rsg9WlI227RnKIML7MEHWfetXKUeDdbqt5bvbrD/F6R+Il56xuYVmnUX8hF+UXtR9hR2un5thM4WzhWMMHID5uymCR+TGh/23stIGQCkDYzVy8ggxsdke/CpXXZg6rtCRszLXUKBOEOhUZEee8iCB5S8KcL0c+9ClMHWubElkAs1zNvOhS0mcL3UIhnsjjaY3VzO1fdYY3MwqxLiGNQyI09re9bzbsqgMGPESjQX5nSXVHnWJ8qsFiNDOHYsoRODNC8NwbCJjNWOsVkLkZHZtSPHi2YMfpHCR5IWqkqh6oDBqkfwAfbVetD55Iu+8/4zP5y59+cOP0z4Wc0Y3nVOS6nGV+9bUJTSbMGlM4RdhNi+NiClTZLG7hYbaNwhCQNCiqpysSyhJUvFBeBFCFvyl7+23pu5V4VpF0UVJPUKqjmJLwP1VuoC2MahKk2TDRJR+s+dyX/cFWycu8BJh+3ITjxj76DWoxIXtje1WDk2vciYkdxI5dMpypVB+yXR6KyFaHDQN6P+IFCUOg3tDGUJU8OV6L62EAONU0gVl2uZT5eNFB0ZRoeCmzfop+0igG8zRzerLpB71ujFWAurny5AdUS9LaZUHgcrJsfcqlY5mkG0N1sW1Tq1hYw0wYQWYjCt1nepaq4CxzHT/v34foI66czIDY8GeVKkVdrPdW27CVH8866LOmvThNzgqtLukhAW625dUalCuRTl3zmSLW0S/KglPj7ytfb5Q1lZhu9/vxsj514ywHjOyxOCAEeo2tLAUeWgoYnW/HboceRcmXcrxMHaX/BhrdTln81hTtO+VvqQyEdNvLhtSiUI+ncRlYIzoa5jZwHXSnnA+I+PnQyBNkJTE+vKoXSpxT/eOxp0vdmDWaLtAaIElR1kDIRwJJ71dyN0eXj4s3BN9perupAtTuTa7LAE2lGqB3mXyva4zjLuECyR8go/NSJIsb/3SIAz+EJGUJ2+K15LE9jXf5Kje/J/j+/gp/fKH8b8hWQ5uNWxQAbGJr3c0X7ibxS4qFiUbhp5gVwhjYkJT2/yoAzSlJtK/9B/uwBdg5cfF+9cIazp24ws9Np1lUlcGuolnsziY8dfYdYeNJTqsXDyi7O5w79JylJwVFjUODbTxH4qN6lzcv8q+rtHsMA8+6P9cZrxjjctlr0CyjYWL8CobZtZbULfod6Pa8/g/cijwyigULRY9s8fKhlPKiLTupzn1LnFNWaFJ2LUfGM4x60zmsO7V4VcwY1AwUfeKmTm7aqccZX/+6T3iEZWApByrZca8f1+Bu7HEurZkIfBZ+hfd+Z0mj6J0lTyNhMol5RmUxFGvaogn3X5T9NNbA0LdYeHmXRcsnbNX/xkHMtD8uDxiMZUYyuFjYHo79Ai7Y+B9JWcRLiLnyBIWq6jLf0m5UtT13EkXBkV7GtfVYwWeVuBeliYJpIz5hpIh2Ltsws5HoTYTglcq/4XiTTKhD3o9O9/uEmjlU553+PNwX0kROqO+5L3u/aWTwsoAne1yXYorI5v+KhuTJeUjVBcH3vYxzPOMnyDkcc3Wzol8j9UGIJlNDn1cwE61HHfXcIUCT2qukqLMDTRDPlA58uuiyE/HfRwcRlDAqOJ9C5B81jGNjMDV+RkMKKDXpPP3J0aVChbuUv5KddebuuRFtfmgLBUopwllvuQmrxDwTbeiB65ExD2DPGfxlr8euR30ToUBZSrNCP47QY686gr6WMhh3dt6tsLMNPhhgaDpS5+g035iqJVjuBxqqtaqcS0fEmWtUVAfop16kD6ClM8200iyAnCskd+MdGPpBpc+gnvdp2klEoTnsLWYFl/AMYPnwQiMjakR09PuptDN/xzUFYytFr12zBgaAKCtO1wxxqtvRqQDGIj7NnxTqEKZzVvYGnZdY+wAgarGJTMwQy84IEJImRujUuDdGl3C9+87/hX97gNaEyb4KLlBSgmUfMN68gjKlVJUmhc4ryiIc2HGgObiLPn5OASXrR2N2PP1zvEFezmosZX4gvmV24hRkH7gHijXNPsQ4tLSOSNJX7NrdmHo/uYN1JhZ0ONBIX6o1B4UWq5Goy/2CqxiQvSJJzgBYW7pIyVbAwb55biO1RERjBWSJaBT1QfqFVIUNqwvXm4Gds0ZUQzYOlxqjHvuH2w0tNfl3ivk3ZtbcYtFXL7zK4Zv1mqAdzo7csIGcauGOS+hgUU3ckgRGcl+mpxZuOjHVm8MrpSbpCjcoXwOUaz1tQZRXCzkgDe5092hzP3ByOE77P7JHU9oU6N9H8Ne64Ouotq5oA+zdjirOdK354wXxdaB8ViAdz/IYJ5ARYaCEfMCCLJzuRcjqfWfrBtDta+rY8r+9hEqjtSJqurVi9IaNG2VJal9Y6jgk1V5GJLuFXpXZGfikG+G/t8lMtlDkis1pkTWJJ4I7YZq/n4tIpg5InTwRB83/EZc4Zmo9rg0amwoPmaAKFuW8v+3lCgAY7aHN3p5tR0ZB5jQoLSPNghMnMenZ4H2fXSYP50zKZdRIGKXJLcCHJZvFcua5B2at4IwLC3HCu4c6jE/x2JlWjXDTCgHqGVDm7OUs3WLlAxXAJz/VUzsH6PTZ1HJ/i8dTT0varkasvMMbineHgqg1kaZyooeX/QXAZHUCiFs/HMGkazlAdTQaLRwP9lHvCsrKW1uW/ucVZEejghrZN1yYbeDGyXoHesTiPt6Zrzlr4o1sULWgk/4Rca5eHUiNhHTwjhlmDPAjYRk7QwUGBgzuxGdmzM9Qw/fM0e+2FQZ96UhM1vMp6Ul9mAdC42c3603OktWJFvEaGpvTBj2D8qITkDe7CE0IBp+Wz6+0ciR4xr0Rapnf6Nkx77cbichxh5hDDXIvbH9vQjG4WQ35/sDD4y4QDX4wuP4a4xzMZJBDdngJhOHHxM6sdPI0N4UOUxF6V3Zhk0XYt1tgosvwAXDEjIZaLnZWFBJhrxuMQP1QXJUFgqtwb6fzL+mXT20k/HtLGAYjfXucjFTuAXQmZwxYKFc6AV78HJBJyA5dl7zhHdV+6yDOjyLE3svPB1GcXJ+gYJSBJEo806CXVPu+fITvlu3hfeQ+FFUrrCAQg/hLoPPvbDd690vnpVYHNpz6lusPrhL7auOjr5j1ZW71f52u82SvU4OnpXPciKjarljWhmYHoFeEbQViQmsnLoSbMrEyCeAnWecnRplex30HuPEsWuDqYe2GqIxf801fOPWdq4+dJqZQbJQ50ZHhw19y8CUcT7q6RJ+e4KTXI9aATWabLW5y0lzO6Q3y/3/OWneCPso4aXjmZdNbakvX6PYOARY9Ekz4BHM02ifNn2YKwG1/OGI/rbG0ChRawevLdnmBo4H0qip1RSOzw25lyqIzJ3tvuzkbBw+D1wzWdZ+eMMVqr0Lh0s0LfgipiA+d3y5oxiBlUQmYABuH/P6dqTTwgwRe9oxybVld8gjzOMt9e0+kpRS+LjljwM3RZ20TOHteuDK6cwM87ISY3IK78PwICKcLMwGuiJGNjehH48OFXXfDYYeVV1/eOJoXQzSqVxuYbUcf/zv1QAvHW6ODHyt2CUmsbYJU7QYd3wEDdQPhQIjVl+vnTKDdoeUVMd/E3FuScOcwJROa0x9OiecIgM1SR04OyM9oGzi9281gE8bpaj+pn9ofFub3vz7SPXGAwrJrfqQaIGgQsrGA30TWR+FJGJ11tCOuBNx9n783SAuZFo5u+SaHlCba1X2Nrzi+lSfTs8DtPJ2yfQlrpYZMGx8xr389k4zM3fCkrTsenhtePw8i0qdxpHwdgSURCeO0GO7p6HlpZd0caDOaf5hwPBrYOLI1KXUY1AiOM7IDRiFl5cJMa5sA8FwjIPU5wv+0su18x47o88pR/EUK+5iUK+a4n/TTn3r9p7BBZAyoPw4s06+jk4v2jK9wGlOkFwITeZ33JO1RnZ1dqPjpOhDfHDiJxNX7ZbtqZ0SgGWgyfzno/9sIEaYIqyA+H1tua20uKExnTdLXpxyUA/H8zwBktJgUhmEzAaj/ZNyji0S3TQOeakWtOCueqAzuWBJK2FWzh6eKTrWjPldVhi6vyegNYdnBFKcsgu0ZkxqXjk+ge11ltOYkltK1yURBjeCAwUPQI6+Gri99nfsUTBwHLkSP/qiJwQlL3AIJcylN1Gz0zsiRQJaLg4h1zMlZDI4ej5VHn7kTxTovqsyxcsi4AuGt4K0OyZdezqyKe8UhXFnCVjSHEpVlo0Khms8izoafVagT43iyYwftTsdWDLxeAFxH3Y2xqEU1DlxMtfbgBW84CxmwchEZ3Kkm+5JfVI7RRSRSDql52ZHKDkAA=\") 0 0 / 256px 256px #2a2010","--bg2":"#2f1d0e","--ink":"#160d06","--surface":"#3b2512","--surface2":"#47301a","--panel":"#2c1b0d","--panel-hi":"#3a2513","--glass":"rgba(255, 225, 180, 0.055)","--glass2":"rgba(255, 225, 180, 0.085)","--hair":"rgba(110, 200, 236, 0.3)","--hair2":"rgba(214, 172, 122, 0.3)","--gold-tint":"#3fbbe2","--gold":"#55c8ec","--gold-hi":"#b5e9f9","--gold-lo":"#1b8db3","--gold-bright":"#8fd8f2","--gold-dim":"rgba(160, 222, 242, 0.95)","--gold-ink":"#08202a","--grad-gold":"linear-gradient(180deg, #a3e3f6 0%, #2aa6cf 100%)","--text":"#f1e4c8","--text-dim":"rgba(241, 228, 200, 0.86)","--parch":"#efe2c6","--muted":"color-mix(in srgb, var(--parch) 84%, transparent)","--muted2":"color-mix(in srgb, var(--parch) 74%, transparent)","--white":"#fff8ea","--red-bad":"#ffb2a3","--green-ok":"#6fd197","--blue-info":"#8cc8f2","--purple-syn":"#b9a8f0","--ios-font":"'Crimson Pro', Georgia, 'Times New Roman', serif","--gold-glow":"color-mix(in srgb, var(--gold-tint) 18%, transparent)","--raised":"#4a3019","--display-fill":"linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.14) 40%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.14) 100%), linear-gradient(rgba(200, 240, 248, 0.22), rgba(200, 240, 248, 0.22)), url(\"data:image/webp;base64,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\") 0 0 / 64px 64px #6fb0c2","--display-ink":"transparent","--display-edge":"drop-shadow(0 0 0.5px #b0602c) drop-shadow(0 1px 0 #120a03) drop-shadow(0 0 1px #120a03) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5))"},"fonts":[],"layout":{},"options":{},"quick":{}} */
@@ -2475,7 +2487,7 @@
 <body>
 <div id="root"><div class="boot-state">Loading Oracle…</div></div>
 <script>
-console.info('%cORACLE%c v8.90 \u00B7 2026-12-30', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
+console.info('%cORACLE%c v8.91 \u00B7 2026-12-30', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
 window.__oracleShowBootFailure = function (msg) {
   var r = document.getElementById('root');
   if (r && !window.__oracleMounted) r.innerHTML = '<div class="boot-state">' + msg + '<br>Pull down to refresh and try again.</div>';
@@ -19675,7 +19687,7 @@ function covRowEl(p, n, ok, commander, onFill) {
 
 
 // ---- art-upgrade detection (cooler printing for <= $10 more) ----
-const ALT_KEY = 'oracle_altart_v1';
+const ALT_KEY = 'oracle_altart_v2'; try { localStorage.removeItem('oracle_altart_v1'); } catch (e) {} // v8.91: in v1, refused searches stand as "no nicer art", so every device looks again
 let _altCache = null;
 function loadAltCache() {
     if (_altCache) return _altCache;
@@ -19724,7 +19736,7 @@ async function findArtUpgrade(card) {
     try {
         const url = API + '/cards/search?q=' + encodeURIComponent('oracleid:' + oid) +
             '&unique=prints&order=usd&dir=asc';
-        const res = await fetch(url, { headers: HEADERS });
+        const res = await Scry.search(url, { calm: true }); // v8.91: seven of these a second got the whole app locked out for half a minute
         if (res.ok) {
             const data = await res.json();
             const prints = (data && data.data) || [];
@@ -19746,7 +19758,7 @@ async function findArtUpgrade(card) {
             }
             if (best) result = Object.assign({ found: true }, best);
         }
-    } catch (e) { /* network/CORS — silently skip */ }
+    } catch (e) { return result; } // v8.91: nobody answered. Don't note that down as "no nicer art", ask again another time
     cache[oid] = result;
     saveAltCache();
     return result;
@@ -19861,6 +19873,7 @@ function Skeletons({ n, wrap, lines }) {
 // Newest first. One entry per improvement run. The badge in the topbar shows
 // CHANGELOG[0].build and must always match <meta name="oracle-build">.
 const CHANGELOG = [
+    { build: 'v8.91', date: '2026-12-30', focus: 'engine', commander: 'all 3,738 commanders', summary: "SUGGESTIONS THAT READ YOUR DECK. The Workshop now opens with the best cards for the deck as it is, and a row on the deck itself shows what to add next. Both change with every card you add. Each card says what it does for this deck, and which of your cards it works with. Tap what the deck is looking for to see only that: Goblins, card draw, Ways to win, or Cards I own, which picks from your collection. The staples of your colors have a row of their own, so they no longer crowd out the cards made for your commander. The shelves below are sorted for your deck, too." },
     { build: 'v8.90', date: '2026-12-30', focus: 'ui', commander: '—', summary: "COLLECTION AND SCAN ARE TABS NOW, next to Decks, and on a phone the tabs sit at the bottom, where your thumb is. Everything that opens has a button to close it, and your phone's own way back closes it too. FIX: on iPhones, a card opened from your collection couldn't be closed. A COOLER SCANNER: scanning takes far less work, and the camera rests when nothing is scanned for a while. Cards are read sooner, however they lie: crooked, sideways, close or far away. It counts more reliably when you move the phone fast, and on a playmat it asks Another one? far less often. FIX: on a slow connection, the scanner could stop for good after you said yes to Another one? It now asks right away, even while the first card is still being looked up, and it finds the right printing more often. A BETTER PLAYTEST: cast your commander from the command zone (2 more each time), keep or mulligan your opening hand, and let Next Turn untap and draw. Make tokens, add counters, search your library, look at its top cards, and undo anything. Hold a card, or right-click it, for all you can do with it. On a computer the cards are now large enough to read and grow with the window. BETTER SUGGESTIONS: the Workshop no longer offers untappers to commanders who gain nothing from them. Loki, Lord of Misrule gets creatures worth becoming instead, and ways to steal, clone and trade for the best creature on the table. NEW SEARCH FILTER: cards that produce mana, in any color or the ones you pick." },
     { build: 'v8.88', date: '2026-12-29', focus: 'ui', commander: '—', summary: "NEW: YOUR DECKS AND CARDS ON EVERY DEVICE. Tap the person icon and create an account: your decks, card lists and collection go into it, and what you change on one device shows up on the others a moment later. Without an account everything stays on this device, as before. SCAN YOUR CARDS. Tap Scan cards on the home page and hold a card in front of the camera. ORACLE recognizes the card and its exact printing, then shows its price at TCGplayer, Card Kingdom and Cardmarket, and what Card Kingdom pays for it. Switch to Add cards and each one goes into your collection as you show it. A WHOLE BINDER AT ONCE. Choose as many photos as you like, each with as many cards as you like: binder pages, an open binder, cards laid out on a table. ORACLE reads them all, shows what it found page by page, asks about the few it isn't sure of, and adds everything with one tap. YOUR COLLECTION (in the Decks tab) keeps the exact version of every card: printing, artwork, finish, condition and language. Open a card's printings to see which of its arts you own and which you're missing. It imports lists from Moxfield, ManaBox, Archidekt, Deckbox, Dragon Shield and TCGplayer, and shows what your cards would sell for. A deck's Shop tab now knows which cards you already own. AS MANY DECKS AS YOU LIKE: a device used to be full after about nine decks. That limit is gone, and a search box finds a deck by its name, its commander or any card in it. FIX: Esc closes one panel at a time again." },
     { build: 'v8.87', date: '2026-12-22', focus: 'ui', commander: '—', summary: "FIX — importing a deck list dropped double-faced cards named by their front face (Glasspool Mimic, Hydroelectric Specimen, Poppet Stitcher, Sink into Stupor) without a word; they import now, and any line that can't be matched is reported as not found instead of vanishing. In Cards That Do This, a card you add moves to the end of its row again (the way it was before v8.86)." },
@@ -20869,7 +20882,7 @@ function App() {
             React.createElement(AccountButton, { onOpen: openAccount }),
             React.createElement("button", { className: "build-badge", "aria-label": "What's new in Oracle", onClick: () => { setWhatsNewOn(true); haptic(); } }, BUILD)),
         tab === 'search' && (React.createElement(SearchScreen, { onScan: openScan, decks: decks, onGoTab: setTab, injectQuery: searchInject, onInjectConsumed: () => setSearchInject(null), forgeIntent: forgeIntent, onForgeIntentConsumed: () => setForgeIntent(null), activeDeck: activeDeck, onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onAdd: addCard, ciViolation: ciViolation, commanderCI: commanderCI, upgrades: upgrades, onOpenRandom: () => { setRandomOn(true); haptic(); }, onGoDeck: () => { setTab('deck'); haptic(); }, onOpenSynergy: () => { setSynergyOn(true); haptic(); } })),
-        tab === 'deck' && (React.createElement(DeckScreen, { onOpenLists: () => { setDecksView('lists'); setTab('decks'); haptic(); }, deck: activeDeck, deckList: deckList, deckTotal: deckTotal, onChangeQty: changeQty, onRemove: removeCard, onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onClearCommander: clearCommander, onDrawHand: startPlaytest, onGoSearch: () => setTab('search'), onFillGap: (q) => { setSearchInject({ q: q, t: Date.now(), sort: 'edhrec' }); setTab('search'); haptic(); }, onOpenSynergy: () => { setSynergyOn(true); haptic(); }, onOpenSimilar: () => { if (activeDeck && activeDeck.commander) { setSimilarFor(activeDeck.commander); haptic(); } }, onOpenBasics: () => { setBasicsOn(true); haptic(); }, onOpenRandom: () => { setRandomOn(true); haptic(); }, onToggleOwned: toggleOwned, onSetOwnedAll: setOwnedAll, ciViolation: ciViolation, showToast: showToast, upgrades: upgrades, decksAll: decks, onCrossDeck: crossDeck, onOpenRole: (c) => { setRoleFor(c); haptic(); } })),
+        tab === 'deck' && (React.createElement(DeckScreen, { onOpenLists: () => { setDecksView('lists'); setTab('decks'); haptic(); }, deck: activeDeck, deckList: deckList, deckTotal: deckTotal, onChangeQty: changeQty, onRemove: removeCard, onOpenDetail: setDetailCard, onOpenPrintings: setPrintingsCard, onClearCommander: clearCommander, onDrawHand: startPlaytest, onGoSearch: () => setTab('search'), onFillGap: (q) => { setSearchInject({ q: q, t: Date.now(), sort: 'edhrec' }); setTab('search'); haptic(); }, onOpenSynergy: () => { setSynergyOn(true); haptic(); }, onOpenSimilar: () => { if (activeDeck && activeDeck.commander) { setSimilarFor(activeDeck.commander); haptic(); } }, onOpenBasics: () => { setBasicsOn(true); haptic(); }, onOpenRandom: () => { setRandomOn(true); haptic(); }, onToggleOwned: toggleOwned, onSetOwnedAll: setOwnedAll, ciViolation: ciViolation, showToast: showToast, upgrades: upgrades, decksAll: decks, onCrossDeck: crossDeck, onOpenRole: (c) => { setRoleFor(c); haptic(); }, onAddCard: (c) => addCard(c, false) })),
         tab === 'market' && React.createElement(MarketScreen, { decks: decks, activeDeck: activeDeck, onOpenDetail: setDetailCard, onSearch: (q, sort) => { setSearchInject({ q: q, t: Date.now(), sort: sort }); setTab('search'); } }),
         tab === 'news' && React.createElement(NewsScreen, null),
         tab === 'scan' && React.createElement(ScannerOverlay, { start: scanMode, onClose: () => setTab(trail.current[trail.current.length - 1] || 'search'), onOpenDetail: setDetailCard, onOpenCollection: openCollection, showToast: showToast }),
@@ -22983,7 +22996,7 @@ function DeckScreen(props) {
     }
     return React.createElement(DeckScreenContent, Object.assign({}, props));
 }
-function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty, onRemove, onOpenDetail, onOpenPrintings, onClearCommander, onDrawHand, onGoSearch, onFillGap, onOpenSynergy, onOpenSimilar, onOpenBasics, onOpenRandom, onToggleOwned, onSetOwnedAll, ciViolation, showToast, upgrades, decksAll, onCrossDeck, onOpenRole }) {
+function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty, onRemove, onOpenDetail, onOpenPrintings, onClearCommander, onDrawHand, onGoSearch, onFillGap, onOpenSynergy, onOpenSimilar, onOpenBasics, onOpenRandom, onToggleOwned, onSetOwnedAll, ciViolation, showToast, upgrades, decksAll, onCrossDeck, onOpenRole, onAddCard }) {
     const [showExport, setShowExport] = useState(false);
     const [showMore, setShowMore] = useState(false);
     const [mode, setMode] = useState('cards'); // cards | stats | shop
@@ -23435,6 +23448,7 @@ function DeckScreenContent({ onOpenLists, deck, deckList, deckTotal, onChangeQty
                             React.createElement("a", { className: "shop-buy", "aria-label": 'Buy ' + r.card.name, href: purchaseUrl(r.card), target: "_blank", rel: "noopener" }, BagIcon())));
                     }))),
                 mode === 'cards' && (React.createElement(React.Fragment, null,
+                    deck.commander && deckTotal < 100 && React.createElement(NextForDeck, { key: "next", commander: deck.commander, deck: deck, deckList: deckList, onAdd: onAddCard, onOpenDetail: onOpenDetail, onMore: () => onOpenSynergy && onOpenSynergy() }),
                     deck.commander && (React.createElement(React.Fragment, null,
                         React.createElement("div", { className: "deck-section-head" },
                             React.createElement("span", null, "Commander"),
@@ -23738,7 +23752,7 @@ function SynergyOverlay({ onViewAll, commander, deck, deckList, onClose, onAdd, 
                 let cards = [], status = 'done';
                 try {
                     const url = API + '/cards/search?q=' + encodeURIComponent(sec.q) + '&order=edhrec&dir=asc&unique=cards';
-                    const res = await fetch(url, { headers: HEADERS });
+                    const res = await Scry.search(url, { still: () => alive }); // v8.91: in one line with the picks, and asked again if refused
                     if (res.ok) {
                         const data = await res.json();
                         // v7.17 — lead-type ordering is applied to the WHOLE fetched page, before
@@ -23752,7 +23766,7 @@ function SynergyOverlay({ onViewAll, commander, deck, deckList, onClose, onAdd, 
                         // every rail that sets no `gate` (railGate returns the input array).
                         const fetched = (data && data.data) || [];
                         const gated = railGate(fetched, sec.gate);
-                        const raw = railLeadFirst(gated, sec.lead);
+                        const raw = railLeadFirst(await Suggest.sort(commander, scout ? [] : deckList, gated, shown), sec.lead); // v8.91: the best for this deck first
                         pageOf[i] = raw;
                         // The pool total is corrected by EXACTLY the number the gate removed from
                         // this page — a measured count, not an estimate — so the v7.42 scarcity
@@ -23925,6 +23939,7 @@ function SynergyOverlay({ onViewAll, commander, deck, deckList, onClose, onAdd, 
                     React.createElement("div", { className: "shc-name" }, commander.name))),
             scout && onBuild && React.createElement("button", { className: "view-printings-btn scout-build", onClick: () => onBuild(commander) }, "\u2692 Forge a deck around " + ((commander.name || '').split(',')[0].split(' //')[0])),
             model.novel && React.createElement("div", { className: "novel-note" }, "\u26A1 This commander uses mechanics the engine doesn't fully read yet. Rails below are the reliable staples floor \u2014 check EDHREC for the spice."),
+            !focusRail && React.createElement(DeckPicks, { key: "picks", commander: commander, deck: deck, deckList: deckList, scout: scout, budget: budget, onAdd: onAdd, onOpenDetail: onOpenDetail }),
             !scout && React.createElement("div", { className: "cov-card" },
                 React.createElement("div", { className: "cov-title" },
                     React.createElement("span", null, "Deck Doctor"),
@@ -27616,6 +27631,1132 @@ function PtTokens({ cards, field, onMake, onClose }) {
     return React.createElement(Sheet, { title: "Make a token", onClose, className: "pt-mint" },
         React.createElement("div", { className: "pt-grid pile" }, l.map(c => { const k = there(c); return React.createElement("div", { key: c.id, className: "pt-make" }, React.createElement(PtCard, { x: { card: c }, pile: 'make', more: k, press: { role: 'button', tabIndex: 0, onClick: () => onMake(c), onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onMake(c); } }, "aria-label": 'Add ' + c.name + (k ? ', ' + k + ' on the battlefield' : '') } }), React.createElement("span", null, c.name, c.power != null ? ' ' + c.power + '/' + c.toughness : '')); })),
         React.createElement("div", { className: "pt-hint" }, bad ? React.createElement(React.Fragment, null, "The tokens your deck makes couldn\u2019t be loaded. ", React.createElement("button", { className: "sheet-action", onClick: load }, "Try again")) : own ? (matchMedia('(pointer: coarse)').matches ? 'Each tap adds one.' : 'Each click adds one.') : 'Looking up the tokens your deck makes\u2026'));
+}
+
+// ============ SUGGESTIONS: which card next? ============
+// Reads cards.bin (every card: colors, how much it is played, what is known about it), model.json (learned from official decks) and one small file with
+// the commander's own shelves, and puts every legal card in order for THIS deck. No server and no search: about a tenth of a second on the device.
+function makeSuggester(bin, model) {
+    const dv = new DataView(bin), u8 = new Uint8Array(bin), hl = dv.getUint32(0, true), head = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + hl))), N = head.n, words = model.names.concat(head.more), F = words.length;
+    let at = 4 + hl; const rank = new Uint16Array(N), ci = new Uint8Array(N), mv = new Uint8Array(N), land = new Uint8Array(N), flags = new Uint8Array(N), byId = new Map(); let top = 0;
+    const hex6 = o => { let x = 0; for (let k = 0; k < 6; k++) x = x * 256 + u8[o + k]; return x; };
+    for (let i = 0; i < N; i++, at += 10) { byId.set(hex6(at), i); rank[i] = dv.getUint16(at + 6, true); if (rank[i] > top) top = rank[i]; const a = u8[at + 8], b = u8[at + 9]; ci[i] = a & 31; flags[i] = a >> 5; mv[i] = b & 63; land[i] = b >> 6; } // land: 1 a land, 2 a basic land; flags: 1 can lead a deck, 2 game changer
+    const ptr = new Int32Array(N + 1), buf = [], num = () => { let x = 0, s = 0, c; do { c = u8[at++]; x |= (c & 127) << s; s += 7; } while (c & 128); return x; };
+    for (let i = 0; i < N; i++) { const n = num(); let p = -1; for (let k = 0; k < n; k++) { p += num() + 1; buf.push(p); } ptr[i + 1] = buf.length; } const ind = Uint16Array.from(buf);
+    const group = Uint8Array.from(words, w => w[0] === 't' ? 0 : w[0] === 'k' ? 2 : 1), id = new Map(words.map((w, i) => [w, i])), has = (i, f) => { for (let k = ptr[i]; k < ptr[i + 1]; k++) if (ind[k] === f) return true; return false; };
+    const nrm = new Float32Array(N * 3), lr = new Float32Array(N), gold = new Float32Array(N), colors = new Uint8Array(N), SHARE = [1, .4, .16, .07, .035, .03].map(Math.log);
+    for (let i = 0; i < N; i++) { const c = [3, 3, 3]; for (let k = ptr[i]; k < ptr[i + 1]; k++) c[group[ind[k]]]++; for (let g = 0; g < 3; g++) nrm[i * 3 + g] = 1 / Math.sqrt(c[g]); lr[i] = Math.log(rank[i] || top + 2000); let n = 0; for (let x = ci[i]; x; x &= x - 1) n++; colors[i] = n; gold[i] = SHARE[n]; }
+    // learned links: 48 numbers per word; a card's own 48 are the sum of its words', worked out when first needed
+    const R = 48, bytes = s => { const b = atob(s), a = new Int8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i) << 24 >> 24; return a; }, full = (s, sc) => { const a = bytes(s), o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = a[i] * sc[i % R]; return o; };
+    const L = model.links, T = { uc: full(L.wc.a, L.wc.sa), vc: full(L.wc.b, L.wc.sb), ud: full(L.wd.a, L.wd.sa), vd: full(L.wd.b, L.wd.sb) }, useOf = new Int32Array(F).fill(-1); model.use.forEach((f, k) => { useOf[f] = k; });
+    const store = {}, vec = (kind, i) => { const s = store[kind] || (store[kind] = { v: new Float32Array(N * R), done: new Uint8Array(N) }), o = i * R; if (!s.done[i]) { s.done[i] = 1; const t = T[kind]; let q = 1e-6; for (let k = ptr[i]; k < ptr[i + 1]; k++) { const u = useOf[ind[k]]; if (u < 0) continue; const w = Math.sqrt(model.idf[u]); q += model.idf[u]; for (let r = 0; r < R; r++) s.v[o + r] += w * t[u * R + r]; } q = 1 / Math.sqrt(q); for (let r = 0; r < R; r++) s.v[o + r] *= q; } return s.v.subarray(o, o + R); };
+    const dot = (a, b) => { let s = 0; for (let r = 0; r < R; r++) s += a[r] * b[r]; return s; };
+    const rel = model.rel, wants = x => { const a = new Float32Array(F), b = new Float32Array(F); for (const [i, j, v] of rel) { if (x[i]) a[j] += x[i] * v; if (x[j]) b[i] += v * x[j]; } return [a, b]; }; // a: what would answer x's wishes, b: whose wishes x answers
+    const f = n => id.has(n) ? id.get(n) : -1, JOB = { ramp: [f('t:ramp')], draw: [f('t:draw'), f('t:card-advantage')], removal: [f('t:removal')], wipes: [f('t:sweeper')], creature: [f('y:Creature')] }, GOAL = { ramp: 10, draw: 10, removal: 9, wipes: 3, creature: 27 }, jobs = Object.keys(JOB); const doing = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { let m = 0; jobs.forEach((j, k) => { if (JOB[j].some(x => x >= 0 && has(i, x))) m |= 1 << k; }); if (m & 8) m &= ~4; doing[i] = m; }
+    // Tribes and colors. A card that rewards Zombies is poor without Zombies; one that says "choose a creature type" needs a deck with a tribe; Jet Medallion needs black.
+    const SYN = { lupine: ['wolf', 'werewolf'], outlaw: ['assassin', 'mercenary', 'pirate', 'rogue', 'warlock'] }, kinds = new Set(words.filter(w => w[0] === 's').map(w => w.slice(2).toLowerCase())), forTribe = words.map(w => { if (!w.startsWith('t:typal-')) return null; const t = w.slice(8); return SYN[t] || (kinds.has(t) ? [t] : t.split('-').filter(x => kinds.has(x))); }), isOf = words.map(w => w[0] === 's' || w[0] === 'm' ? w.slice(2).toLowerCase() : null), chooses = new Set([f('t:typal-choose'), f('t:typal-share')]);
+    const asks = new Uint8Array(N); ['W', 'U', 'B', 'R', 'G'].forEach((k, b) => ((head.asks || {})[k] || []).forEach(i => { asks[i] |= 1 << b; })); ((head.asks || {}).id || []).forEach(i => { asks[i] |= 32; });
+    const tribesOf = i => { const care = new Set(), be = new Set(), make = new Set(); let any = false; for (let k = ptr[i]; k < ptr[i + 1]; k++) { const w = ind[k]; if (forTribe[w]) forTribe[w].forEach(t => care.add(t)); if (chooses.has(w)) any = true; if (isOf[w]) (words[w][0] === 'm' ? make : be).add(isOf[w]); } return { care, be, make, any }; }, tribes = new Array(N);
+    const tribe = i => tribes[i] || (tribes[i] = tribesOf(i));
+    // 0 nothing to do with a tribe, 1 the commander's (or the deck's) tribe, 2 the commander happens to be one, 3 chooses a type and there is a tribe, 4 chooses a type and there is none, 5 a tribe that isn't here
+    const kin = (i, T, many) => { const t = tribe(i); if (!t.care.size) return t.any ? (T.care.size || many.size ? 3 : 4) : 0; let r = 5; for (const x of t.care) { if (T.care.has(x) || T.make.has(x) || many.has(x)) return 1; if (T.be.has(x) || T.be.has('*')) r = 2; } return r; };
+    const BASE = [.02, .10, .22, .22, .18, .13, .08, .05], H = 31, tr = model.trees, W = model.lin, clip = (x, a, b) => x < a ? a : x > b ? b : x, memo = new Map();
+    const legal = (lead, lands) => { const no = ~ci[lead] & 31, o = []; for (let i = 0; i < N; i++) if (!(ci[i] & no) && i !== lead && (lands ? land[i] === 1 : !land[i])) o.push(i); return o; }; // cards are numbered by how much they are played, so this list is in that order
+    // what only depends on the commander: kept, because the deck changes with every card and the commander doesn't
+    const forLead = (lead, shelves) => {
+        const key = lead + (shelves ? '+' : '') + (shelves && shelves.notes ? 'n' : ''); if (memo.has(key)) return memo.get(key); if (memo.size > 6) memo.delete(memo.keys().next().value);
+        const el = legal(lead), n = el.length, bg = new Float32Array(F), few = Math.min(2500, n); for (let q = 0; q < few; q++) for (let k = ptr[el[q]]; k < ptr[el[q] + 1]; k++) bg[ind[k]] += 1 / few; for (let i = 0; i < F; i++) if (bg[i] < 2e-4) bg[i] = 2e-4;
+        const x = new Float32Array(F); for (let k = ptr[lead]; k < ptr[lead + 1]; k++) x[ind[k]] = 1; const [a, b] = wants(x), lift = new Float32Array(F); for (let i = 0; i < F; i++) if (x[i]) lift[i] = Math.log((1 + bg[i]) / (2 * bg[i]));
+        const C = new Float32Array(n * 6), me = vec('uc', lead); for (let q = 0; q < n; q++) { const i = el[q], o = q * 6; let w1 = 0, w2 = 0; for (let k = ptr[i]; k < ptr[i + 1]; k++) { const z = ind[k]; C[o + group[z]] += lift[z]; w1 += a[z]; w2 += b[z]; } for (let g = 0; g < 3; g++) C[o + g] *= nrm[i * 3 + g]; C[o + 3] = 100 * dot(vec('vc', i), me); C[o + 4] = w1; C[o + 5] = w2; }
+        const Z = new Float32Array(n * 7), m4 = Math.min(4000, n); for (let c = 0; c < 6; c++) { let s = 0, s2 = 0; for (let q = 0; q < m4; q++) s += C[q * 6 + c]; s /= m4; for (let q = 0; q < m4; q++) s2 += (C[q * 6 + c] - s) ** 2; s2 = Math.sqrt(s2 / m4) + 1e-3; for (let q = 0; q < n; q++) Z[q * 7 + c] = clip((C[q * 6 + c] - s) / s2, -1, 6); } for (let q = 0; q < n; q++) { const p = Z[q * 7], r = Z[q * 7 + 3], s = Z[q * 7 + 4]; Z[q * 7 + 6] = Math.max(Math.min(p, r), Math.min(Math.max(p, r), s)); }
+        const best = new Float32Array(N), sum = new Float32Array(N), cnt = new Uint8Array(N), which = new Map(); (shelves || []).forEach((s, j) => { const sp = Math.log(n / Math.max(1, s.cards.length) + 1); s.cards.forEach(i => { if (sp > best[i]) { best[i] = sp; which.set(i, j); } sum[i] += sp; cnt[i]++; }); });
+        const r = { el, bg, C, Z, best, sum, cnt, which, x, shelves: shelves || [], A: answer(shelves && shelves.notes, el) }; memo.set(key, r); return r;
+    };
+    // everything that depends on the cards already in the deck
+    const forDeck = (deck, c) => {
+        const v = deck.filter(i => !land[i]), n = v.length, x = new Float32Array(F), lift = new Float32Array(F), mean = new Float32Array(R), h = new Float32Array(8), have = jobs.map(() => 0); if (!n) return { n, x, lift };
+        v.forEach(i => { for (let k = ptr[i]; k < ptr[i + 1]; k++) x[ind[k]]++; const u = vec('ud', i); for (let r = 0; r < R; r++) mean[r] += u[r] / n; h[Math.min(7, mv[i])] += 1 / n; jobs.forEach((j, k) => { if (doing[i] >> k & 1) have[k]++; }); });
+        for (let r = 0; r < R; r++) mean[r] -= L.wd.mu[r]; for (let i = 0; i < F; i++) lift[i] = Math.log((x[i] + 20 * c.bg[i]) / ((n + 20) * c.bg[i])); const d = new Float32Array(F); for (let i = 0; i < F; i++) d[i] = x[i] / Math.sqrt(n + 5); const [a, b] = wants(d), s = Math.sqrt(n / (n + 15));
+        return { n, x, lift, mean, a, b, s, many: new Set([...v.reduce((m, i) => { tribe(i).be.forEach(t => m.set(t, (m.get(t) || 0) + 1)); return m; }, new Map())].filter(([t, k]) => k >= Math.max(4, n * .15) && t !== 'human' && t !== '*').map(x => x[0])), need: jobs.map((j, k) => { const e = GOAL[j] * n / 62; return clip((e - have[k]) / Math.sqrt(e + 1.5), -2, 2); }), curve: BASE.map((p, k) => clip(Math.log((p + .03) / (h[k] + .03)), -1.5, 1.5) * s), have };
+    };
+    const S = new Float32Array(H + 1);
+    const signals = (q, i, c, d, lead) => {
+        S.fill(0); S[0] = lr[i]; S[1] = gold[i]; for (let k = 0; k < 6; k++) S[2 + k] = c.C[q * 6 + k];
+        if (d.n) { let a = 0, b = 0; for (let k = ptr[i]; k < ptr[i + 1]; k++) { const z = ind[k]; S[8 + group[z]] += d.lift[z]; a += d.a[z]; b += d.b[z]; } for (let g = 0; g < 3; g++) S[8 + g] *= nrm[i * 3 + g]; S[11] = 300 * dot(vec('vd', i), d.mean) * d.s; S[12] = a; S[13] = b; for (let k = 0; k < 5; k++) if (doing[i] >> k & 1) S[14 + k] = d.need[k]; S[19] = d.curve[Math.min(7, mv[i])]; }
+        S[20] = colors[i] / Math.max(1, colors[lead]); for (let k = 0; k < 7; k++) S[21 + k] = c.Z[q * 7 + k]; S[28] = c.best[i]; S[29] = c.sum[i]; S[30] = Math.min(3, c.cnt[i]); S[31] = 20 / (d.n + 20); return S;
+    };
+    // Notes on a commander: "synergy-equipment, type:Aura, mv5+" … the most important first; "!" in front of what looks right and isn't. -> for every card how well it answers them
+    const WINS = ['alternate-win-condition', 'overrun', 'extra-combat-phase', 'blood-artist-ability', 'impact-effect']; /* what ends a game, whatever the deck */
+    const askOf = t => { if (t === 'win') { const l = WINS.map(askOf).filter(Boolean); return i => l.some(f => f(i)); } if (t === 'untapper-creature') { const j = f('t:' + t), no = ['extra-combat-phase', 'threaten'].map(x => f('t:' + x)).filter(k => k >= 0); return j < 0 ? null : i => has(i, j) && !no.some(k => has(i, k)); } /* who asks for this wants to use an ability again, not to attack again */ let m = /^(mv|power|toughness)(\d+)([+-])$/.exec(t); if (m) { const v = m[1] === 'mv' ? mv : m[1] === 'power' ? power : tough, x = +m[2]; return v ? i => !land[i] && (m[3] === '+' ? v[i] >= x && v[i] < 250 : v[i] <= x) && (m[1] === 'mv' || v[i] < 250) : null; } m = /^(type|kw|card|token):(.+)$/.exec(t); const w = m ? (m[1] === 'type' ? 's:' + m[2] : m[1] === 'kw' ? 'k:' + m[2].toLowerCase() : m[1] === 'card' ? 'y:' + m[2][0].toUpperCase() + m[2].slice(1).toLowerCase() : 'm:' + m[2]) : 't:' + t, j = f(w); return j < 0 ? null : i => has(i, j) || (m && m[1] === 'type' && star >= 0 && changes.has(m[2]) && has(i, star)); };
+    const star = f('s:*'), power = head.pt ? u8.subarray(at, at + N) : null, tough = head.pt ? u8.subarray(at + N, at + 2 * N) : null, changes = new Set(words.filter(w => w.startsWith('s:') && !/^s:(Equipment|Aura|Vehicle|Saga|Treasure|Food|Clue|Curse|Shrine|Class|Case|Room|Fortification|Lesson|Adventure|Arcane|Trap|Rune|Role|Background|Cartouche|Spacecraft|Attraction|Contraption|Blood|Map|Powerstone|Gold|Incubator|Junk|Omen|Plan)$/.test(w)).map(w => w.slice(2)));
+    const answer = (notes, el) => { const n = el.length, A = new Float32Array(n * 5); if (!notes) return null; let p = 0, all = 0; const seen = []; notes.forEach(t => { const no = t[0] === '!', g = askOf(no ? t.slice(1) : t); if (!g) return; const hit = []; for (let q = 0; q < n; q++) if (g(el[q])) hit.push(q); if (!hit.length) return; if (no) { hit.forEach(q => { A[q * 5 + 4] = 1; }); return; } const w = 1 / (1 + .18 * p), sp = clip(Math.log(n / hit.length + 1), .3, 5) / 3, y = w * sp; all += w; hit.forEach(q => { const o = q * 5; if (y > A[o]) A[o] = y; A[o + 1] += y; A[o + 2]++; if (p < 3) A[o + 3]++; }); seen.push([t, hit.length]); p++; }); if (!p) return null; for (let q = 0; q < n; q++) { A[q * 5 + 2] = Math.min(4, A[q * 5 + 2]); A[q * 5 + 3] = Math.min(2, A[q * 5 + 3]); } A.seen = seen; return A; };
+    // How well a card fits this commander, whether or not many people play it. Weights learned from blind ratings (see model.fit).
+    const NONE = new Set(), FIT = 26, fitSignals = (q, i, c, d, lead) => { const o = new Float32Array(FIT), z = q * 7, k = kin(i, tribe(lead), d.many || NONE); o[0] = lr[i] - 7; for (let g = 0; g < 7; g++) o[1 + g] = c.Z[z + g]; o[8] = c.best[i]; o[9] = c.sum[i]; o[10] = Math.min(3, c.cnt[i]); if (k) o[10 + k] = 1; const a = asks[i] & 31; o[16] = (a && !(a & ci[lead])) || (asks[i] & 32 && !ci[lead]) ? 1 : 0; o[17] = colors[i] / Math.max(1, colors[lead]); o[18] = doing[i] & 1; o[19] = doing[i] >> 1 & 1; o[20] = doing[i] >> 2 & 3 ? 1 : 0; if (c.A) for (let g = 0; g < 5; g++) o[21 + g] = c.A[q * 5 + g]; return o; };
+    const fitOf = model.fit ? (q, i, c, d, lead) => { const s = fitSignals(q, i, c, d, lead), m = c.A && model.fitn || model.fit; let y = m.b; for (let k = 0; k < m.w.length; k++) y += s[k] * m.w[k]; return y; } : () => 0;
+    const trees = s => { let y = tr.b; for (let t = 0; t < tr.s.length - 1; t++) { let k = tr.s[t]; while (tr.f[k] >= 0) k = s[tr.f[k]] <= tr.v[k] ? tr.l[k] : tr.r[k]; y += tr.v[k]; } return y; };
+    // -> [{ i, score }] best first. lead and deck are card numbers (see find); shelves: readShelves(…) or null
+    const order = (lead, deck, shelves, max, way, opt) => {
+        way = (way || 0) * 20 / (deck.length + 20); // the fuller the deck, the more its own cards decide
+        const c = forLead(lead, shelves), d = forDeck(deck, c), inDeck = new Set(deck), n = c.el.length, out = [], e = 20 / (d.n + 20);
+        for (let q = 0; q < n; q++) { const i = c.el[q]; if (inDeck.has(i) || (opt && opt.only && !opt.only.has(i)) || (opt && opt.ask && !opt.ask(i))) continue; const s = signals(q, i, c, d, lead); let y = model.b; for (let k = 0; k < H; k++) y += s[k] * (W[k] + e * W[H + k]); const fit = way ? way * fitOf(q, i, c, d, lead) : 0; out.push({ i, q, score: y, fit, first: y + fit }); }
+        out.sort((a, b) => b.first - a.first); const first = out.slice(0, 1500); first.forEach(o => { o.score = .5 * o.score + .5 * trees(signals(o.q, o.i, c, d, lead)); }); first.sort((a, b) => b.score - a.score); return Object.assign(first.slice(0, max || 1500), { lead: c, deck: d });
+    };
+    // opt.only: a set of cards to choose from (what you own); opt.ask: a test every card has to pass (one wish of the commander).
+    // The list people see. It takes turns: a card from the straight order, then the best one left on the next of the commander's own shelves, so that every plan the
+    // commander has is in it from the start and not only the loudest one. The fuller the deck, the more turns the straight order gets: by then the cards themselves say what the plan is.
+    const pick = (lead, deck, shelves, max, opt) => {
+        const w = Object.assign({ less: .15, share: .25, known: .3, fit: shelves && shelves.fit || 3, gap: 1 }, opt), o = order(lead, deck, shelves, 1500, w.fit, opt), L0 = o.lead; o.forEach(x => { x.value = x.score + x.fit - w.less * plain(x.i, lead); }); o.sort((a, b) => b.value - a.value);
+        const known = new Map(o.map(x => [x, x.value + w.known * plain(x.i, lead)])), by = o.slice().sort((a, b) => known.get(b) - known.get(a)), rows = L0.shelves.map((s, j) => { const on = new Set(s.cards); return { j, l: by.filter(x => on.has(x.i)), k: 0 }; }).filter(r => r.l.length), out = [], used = new Set(), n = Math.min(max || 200, o.length), part = w.share * 20 / (o.deck.n + 20); let k = 0, due = 0, turn = 0;
+        const nextOf = r => { while (r.k < r.l.length && used.has(r.l[r.k].i)) r.k++; return r.k < r.l.length ? r.l[r.k] : null; };
+        while (out.length < n) { while (k < o.length && used.has(o[k].i)) k++; if (k >= o.length) break; due += rows.length ? part : 0; let x = null; if (due >= 1) { due -= 1; for (let t = 0; t < rows.length && !x; t++) { const r = rows[turn++ % rows.length]; x = nextOf(r); if (x && x.value < o[k].value - w.gap) x = null; if (x) x.shelf = r.j; } } if (!x) x = o[k]; used.add(x.i); out.push(x); } // a shelf only gets its turn with a card that is nearly as good as the best one left
+        return Object.assign(out, { lead: o.lead, deck: o.deck, all: o });
+    };
+    // how much any deck in these colors would want the card: popularity alone, fair to gold cards
+    const plain = (i, lead) => -1.05 * lr[i] - .5 * gold[i];
+    // What the screen shows: `staples` are the cards nearly every deck in these colors plays (the 60 most played, unless one
+    // is on a narrow shelf of this commander: then it is here for a reason), best fit first; `cards` is everything else, picked for this deck. With a filter on, all of it is in `cards`.
+    const suggest = (lead, deck, shelves, max, opt) => {
+        const p = pick(lead, deck, shelves, 1500, opt), own = Math.log(p.lead.el.length / 200 + 1), up = (p.lead.shelves && p.lead.shelves.up || []).map(askOf).filter(Boolean), top = new Set((opt && (opt.only || opt.ask) ? [] : p.lead.el.slice(0, opt && opt.common || 60)).filter(i => p.lead.best[i] < own && !up.some(g => g(i)))), all = p.all.filter(x => top.has(x.i)).sort((a, b) => (b.score + b.fit) - (a.score + a.fit)), cards = p.filter(x => !top.has(x.i)).slice(0, max || 200);
+        const job = i => doing[i] & 1 ? 0 : doing[i] >> 2 & 3 ? 1 : doing[i] >> 1 & 1 ? 2 : 3, piles = [0, 1, 2, 3].map(j => all.filter(x => job(x.i) === j)), staples = []; if (opt && opt.mixed === 0) staples.push(...all); else while (staples.length < all.length) for (const j of [0, 1, 0, 2, 3]) if (piles[j].length) staples.push(piles[j].shift()); /* mana, an answer, mana, cards, anything else */
+        return { staples, cards, lead: p.lead, deck: p.deck };
+    };
+    // Why a card is here: `asks` the wishes of the commander it answers (best first), `shelf` the narrowest of the commander's shelves it is on,
+    // `mates` the cards of the deck it works with, by what is written on them ("synergy-token" on one, makes tokens on the other).
+    const often = new Uint32Array(F); for (const w of ind) often[w]++; const pairs = new Map(), join = (a, b, v) => { if (!pairs.has(a)) pairs.set(a, []); pairs.get(a).push([b, v]); }; for (const [a, b, v] of rel) { join(a, b, v); join(b, a, v); }
+    const together = (i, j) => { const J = new Set(ind.subarray(ptr[j], ptr[j + 1])); let one = 0, two = 0; for (let k = ptr[i]; k < ptr[i + 1]; k++) for (const [o, v] of pairs.get(ind[k]) || []) if (J.has(o)) { const y = v * (1 - Math.log(Math.max(often[o], often[ind[k]]) + 1) / Math.log(N) * .8); if (y > one) { two = one; one = y; } else if (y > two) two = y; } return one + .5 * two; };
+    const why = (i, lead, deck, c, commons) => {
+        const el = c.el.indexOf(i), asks_ = [], n = c.el.length; if (c.A) { let p = 0; for (const [t, hits] of c.A.seen) { if (askOf(t)(i)) asks_.push([t, clip(Math.log(n / hits + 1), .3, 5) / (1 + .18 * p)]); p++; } asks_.sort((a, b) => b[1] - a[1]); }
+        const mates = deck.filter(j => j !== lead && j !== i && !land[j] && !(commons && commons.has(j))).map(j => [j, together(i, j)]).filter(x => x[1] > .16).sort((a, b) => b[1] - a[1]).slice(0, 3); const s = c.which.get(i); return { asks: asks_.map(x => x[0]), shelf: s === undefined ? null : c.shelves[s].title, mates: mates.map(x => x[0]), strength: mates.map(x => +x[1].toFixed(2)), lead: +together(i, lead).toFixed(2) };
+    };
+    // a card that only helps a creature type this deck has nothing to do with (Dragon Tempest without Dragons). A card that makes that type itself is no such card.
+    const narrow = words.map((w, k) => forTribe[k] && !w.startsWith('t:typal-non-') ? forTribe[k] : null);
+    const stranger = (i, lead, deck) => { const care = new Set(); for (let k = ptr[i]; k < ptr[i + 1]; k++) if (narrow[ind[k]]) narrow[ind[k]].forEach(t => care.add(t)); if (!care.size) return false; const t = tribe(i), T = tribe(lead), many = new Map(); if ([...care].some(x => t.make.has(x) || T.care.has(x) || T.make.has(x) || T.be.has(x) || T.be.has('*'))) return false; deck.forEach(j => tribe(j).be.forEach(x => many.set(x, (many.get(x) || 0) + 1))); return ![...care].some(x => (many.get(x) || 0) >= 4); };
+    const find = oid => { const i = byId.get(parseInt(String(oid || '').replace(/-/g, '').slice(0, 12), 16)); return i === undefined ? -1 : i; };
+    // the commander's file: [{ key, title, role, cards: [numbers] }] with .notes = what its deck wants, or null when it isn't in there
+    const readNotes = (out, notes) => { if (!notes || !notes.length) return out; const m = notes.map(t => /^fit:(\d+)$/.exec(t)).find(Boolean), l = notes.filter(t => !/^fit:/.test(t)); if (m) out.fit = +m[1]; out.notes = l.map(t => t.replace(/^\*/, '')); out.up = l.filter(t => t[0] === '*').map(t => t.slice(1)); return out; }; /* "fit:8": this commander's wishes count for more than usual */
+    const readShelves = (b, oid) => { const d = new DataView(b), u = new Uint8Array(b), h = d.getUint32(0, true), list = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + h))), key = String(oid).replace(/-/g, '').slice(0, 12); let p = 4 + h; for (const [id_, names, len, notes] of list) { if (id_ !== key) { p += len; continue; } const nx = () => { let x = 0, s = 0, c; do { c = u[p++]; x |= (c & 127) << s; s += 7; } while (c & 128); return x; }; const out = names.map(([k, title, role]) => { const n = nx(), cards = []; let q = -1; for (let i = 0; i < n; i++) { q += nx() + 1; cards.push(q); } return { key: k, title, role, cards }; }); readNotes(out, notes); return out; } /* a star in front of a wish: the staples that answer it belong to this deck's own picks */ return null; };
+    const fitSignalsOf = (lead, deck, shelves, i) => { const c = forLead(lead, shelves), q = c.el.indexOf(i); return q < 0 ? null : Array.from(fitSignals(q, i, c, forDeck(deck, c), lead)); };
+    const signalsOf = (lead, deck, shelves, i) => { const c = forLead(lead, shelves), q = c.el.indexOf(i); return q < 0 ? null : Array.from(signals(q, i, c, forDeck(deck, c), lead)); };
+    return { N, date: head.date, find, order, pick, suggest, plain, readShelves, readNotes, words, wordsOf: i => Array.from(ind.subarray(ptr[i], ptr[i + 1]), k => words[k]), rank, ci, mv, land, flags, doing, jobs, colors, vec, dot, id, ptr, ind, group, rel, legal, signalsOf, fitSignalsOf, kin, tribe, askOf, why, stranger, together, often, WINS };
+}
+const shelfFile = oid => String(parseInt(String(oid).slice(0, 2), 16) >> 1).padStart(3, '0');
+// ============ PICKS FOR THIS DECK ============
+// One line for the searches that can wait their turn. Scryfall allows two a second and then refuses everything for half a minute, so the picks and the Workshop's shelves go one after
+// the other, and the look for nicer artwork (calm) waits behind them. What was refused is asked again a little later (a refusal can also arrive as a plain network error). Once nothing
+// helped, the next ones ask only once, until an answer comes. still: is anybody waiting for it? -> the answer, whatever it says, or an error if there was none
+const Scry = (() => {
+    const lanes = [[], []], nap = ms => new Promise(r => setTimeout(r, ms)); let busy = false, last = 0, down = false;
+    const once = async url => { const c = new AbortController(); let late = false; const t = setTimeout(() => { late = true; c.abort(); }, 15000); try { return await fetch(url, { headers: HEADERS, signal: c.signal }); } catch (e) { return { status: late ? 504 : 0 }; } finally { clearTimeout(t); } };
+    const drive = async () => {
+        if (busy) return; busy = true;
+        while (lanes[0].length || lanes[1].length) {
+            const gap = last + (lanes[0].length ? 520 : 1100) - Date.now(); if (gap > 0) { await nap(Math.min(gap, 200)); continue; } /* somebody with a better place may have come */
+            const lane = lanes[0].length ? lanes[0] : lanes[1], j = lane.shift(); if (j.still && !j.still()) { j.no(new Error('left')); continue; } if (navigator.onLine === false) { j.no(new Error('offline')); continue; }
+            last = Date.now(); const r = await once(j.url), s = r.status, own = s >= 500; if (s && s !== 429 && !own) { down = false; j.yes(r); continue; }
+            // refused, or no way through: that goes for everybody and lasts half a minute, so all wait. An error or no answer in time is this one search's trouble: once more, then the next one
+            if (own ? j.k > 0 : down || j.k > 2) { if (!own) down = true; j.no(new Error('Scryfall ' + s)); continue; }
+            lane.unshift(j); await nap([1500, 6000, 24000][j.k++]);
+        }
+        busy = false;
+    };
+    return { search: (url, o) => new Promise((yes, no) => { lanes[o && o.calm ? 1 : 0].push({ url, yes, no, still: o && o.still, k: 0 }); drive(); }) };
+})();
+// suggestCore runs beside the page, in a worker (on the page itself where there is none). It loads the published data once, picks cards for a deck and says why each is there.
+function suggestCore(base) {
+    let ready = null, E, names, v = '', files = {}, sorted = { key: '', at: null }, failed = 0, looked = 0;
+    const get = async (f, how, o) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 60000); try { const r = await fetch(base + f, Object.assign({ signal: c.signal }, o)); if (!r.ok) throw Object.assign(new Error(f + ' ' + r.status), { gone: r.status === 404 }); return await r[how || 'arrayBuffer'](); } finally { clearTimeout(t); } };
+    const newest = async () => (await get('index.json', 'json', { cache: 'no-cache' })).v;
+    const load = () => ready || (ready = (async () => {
+        if (Date.now() - failed < 15000) throw new Error('no data'); // it didn't work a moment ago
+        const now = await newest(), [bin, model, text] = await Promise.all([get(now + '/cards.bin'), get(now + '/model.json', 'json'), get(now + '/names.txt', 'text')]);
+        E = makeSuggester(bin, model); names = text.split('\n'); v = now; files = {}; sorted = { key: '', at: null };
+    })().catch(e => { ready = null; if (e.message !== 'no data') failed = Date.now(); throw e; }));
+    const file = f => files[f] || (files[f] = get(v + '/s/' + f + '.bin').catch(e => { delete files[f]; throw e; }));
+    // a commander's own shelves and notes, or null. A page can stay open for weeks: once its data has left the site, or for a commander it doesn't know, it goes over to the newest
+    const shelvesOf = async (oid, again) => {
+        await load(); const now = ready, f = shelfFile(oid); let sh = null, gone = false;
+        try { const b = await file(f); if (ready !== now) return shelvesOf(oid, again); sh = E.readShelves(b, oid); } catch (e) { gone = !!e.gone; if (!gone) return null; }
+        if (sh || again || !gone && Date.now() - looked < 6e5) return sh; looked = Date.now();
+        if (await newest().catch(() => v) === v) return null;
+        if (ready === now) ready = null;
+        return shelvesOf(oid, true);
+    };
+    const nums = l => [...new Set((l || []).map(E.find))].filter(i => i >= 0);
+    return {
+        // lead and deck: oracle ids. only: just these (what you own). ask: just what answers this wish. -> { cards, staples, wishes } or null for a card that can't lead a deck here
+        async next(q) {
+            const sh = await shelvesOf(q.lead), lead = E.find(q.lead); if (lead < 0) return null; /* from here on nothing waits, so all of it is from the same data */
+            const deck = nums(q.deck), only = q.only ? new Set(nums(q.only)) : null, ask = q.ask ? E.askOf(q.ask) : null, fits = ask && !/typal|^type:|^token:/.test(q.ask) ? i => ask(i) && !E.stranger(i, lead, deck) : ask, ends = q.ask === 'win' ? E.WINS.map(t => [t, E.askOf(t)]).filter(x => x[1]) : [];
+            // of the cards that win by themselves, those that do it with an empty library are a kind of their own
+            if (ends.length) { const [alt, mill, none] = ['alternate-win-condition', 'synergy-mill', 'empty-library'].map(t => E.askOf(t) || (() => false)); ends.unshift(['empty-library', i => alt(i) && (mill(i) || none(i))]); }
+            const p = E.suggest(lead, deck, sh, 1500, { only, ask: fits }), common = new Set(p.staples.map(x => x.i));
+            // ways to win: more of the kind the deck already wins with stands higher (Laboratory Maniac beside Thassa's Oracle)
+            const endOf = i => (ends.find(e => e[1](i)) || [])[0], mine = new Set(ends.length ? deck.map(endOf).filter(Boolean) : []); if (mine.size) { const v = new Map(p.cards.map(x => [x, x.value + (mine.has(endOf(x.i)) ? 5 : 0)])); p.cards.sort((a, b) => v.get(b) - v.get(a)); }
+            const tell = x => { const w = E.why(x.i, lead, deck, p.lead, common); return { name: names[x.i], asks: w.asks, shelf: w.shelf, job: E.jobs.find((j, k) => E.doing[x.i] >> k & 1), win: endOf(x.i), mates: w.mates.filter((m, k) => w.strength[k] >= .7 * w.strength[0]).map(i => names[i]) }; };
+            // the card of yours it works with: not the same one on every card, where several do
+            const vary = l => { const n = new Map(); l.forEach(x => { x.mate = x.mates.slice().sort((a, b) => (n.get(a) || 0) - (n.get(b) || 0))[0]; if (x.mate) n.set(x.mate, (n.get(x.mate) || 0) + 1); }); return l; };
+            const wishes = ((p.lead.A && p.lead.A.seen) || []).filter(([t, hits]) => hits >= 8).map(([t, hits]) => { const f = E.askOf(t); return [t, deck.filter(i => i !== lead && !E.land[i] && f(i)).length, hits]; });
+            return { cards: vary(p.cards.slice(0, q.n || 20).map(tell)), more: p.cards.length > (q.n || 20), staples: p.staples.slice(0, 12).map(tell), wishes };
+        },
+        // the same cards, the best for this deck first
+        async sort(q) {
+            const sh = await shelvesOf(q.lead), lead = E.find(q.lead); if (lead < 0) return null; const key = q.lead + '|' + q.deck.join();
+            // Well-known cards lead while the deck is empty; the fuller the deck, the more it decides (30 at the top: 1.5 with no cards, half of that with 20)
+            if (sorted.key !== key) { const p = E.pick(lead, nums(q.deck), sh, 1), g = 30 / (p.deck.n + 20); sorted = { key, at: new Map(p.all.map(x => [x.i, x.score + x.fit + g * E.plain(x.i, lead)]).sort((a, b) => b[1] - a[1]).map((x, n) => [x[0], n])) }; }
+            // Lands, cards of the deck and unknown cards aren't ranked: they keep their places, and the others are put in order around them; a card that is far from this deck goes behind those that aren't.
+            // away: cards that already stand on another shelf. They go last, or else the lands would move up as the best of the others are skipped
+            const mine = new Set(nums(q.deck)), rank = q.ids.map((id, n) => { const i = E.find(id), a = sorted.at.get(i); return i < 0 || i === lead || E.land[i] || mine.has(i) ? -1 : a === undefined ? 1e6 + n : a; }), all = q.ids.map((id, n) => n), away = new Set(q.away || []), left = all.filter(n => !away.has(n)), best = left.filter(n => rank[n] >= 0).sort((a, b) => rank[a] - rank[b]);
+            let k = 0; return left.map(n => rank[n] >= 0 ? best[k++] : n).concat(all.filter(n => away.has(n)));
+        }
+    };
+}
+const Suggest = (() => {
+    let w = null, here = null, n = 0; const open = new Map(), base = () => DATA_BASE + 'suggest/', onPage = () => here || (here = suggestCore(base()));
+    const start = () => {
+        if (w || here) return; if (typeof Worker === 'undefined') { onPage(); return; }
+        try {
+            const src = makeSuggester.toString() + '\nconst shelfFile = ' + shelfFile.toString() + ';\n' + suggestCore.toString() + '\nconst core = suggestCore(' + JSON.stringify(base()) + ');\nonmessage = async e => { const { id, what, q } = e.data; try { postMessage({ id, r: await core[what](q) }); } catch (x) { postMessage({ id, err: String(x && x.message || x) }); } };';
+            w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+            w.onmessage = e => { const p = open.get(e.data.id); if (!p) return; open.delete(e.data.id); if (e.data.err) p.no(new Error(e.data.err)); else p.yes(e.data.r); };
+            w.onerror = () => { const l = [...open.values()]; open.clear(); w = null; onPage(); l.forEach(p => here[p.what](p.q).then(p.yes, p.no)); };
+        } catch (e) { w = null; onPage(); }
+    };
+    const ask = (what, q) => { start(); if (here) return here[what](q); return new Promise((yes, no) => { const id = ++n; open.set(id, { yes, no, what, q }); w.postMessage({ id, what, q }); setTimeout(() => { if (open.delete(id)) no(new Error('no answer')); }, 90000); }); };
+    // the cards themselves, as Scryfall knows them: one search for up to 25 names, in the printings the other shelves show
+    const seen = new Map(), fetching = new Map(), unknown = new Set(); // unknown: asked for, and Scryfall has no such card (any more)
+    const look = async names => { const r = await Scry.search(API + '/cards/search?unique=cards&q=' + encodeURIComponent(names.map(x => '!"' + x.replace(/"/g, '') + '"').join(' or '))); if (r.ok) return (await r.json()).data || []; if (r.status === 404) return []; throw new Error('Scryfall ' + r.status); };
+    // -> true, or false if some of them couldn't be asked for
+    const cards = async list => {
+        const names = [...new Set(list)].filter(x => !seen.has(x) && !unknown.has(x)), need = names.filter(x => !fetching.has(x)), all = new Set(names.map(x => fetching.get(x)).filter(Boolean));
+        for (let k = 0; k < need.length; k += 25) {
+            const part = need.slice(k, k + 25), go = look(part).then(l => { l.forEach(c => seen.set(c.name, c)); part.forEach(x => { if (!seen.has(x)) unknown.add(x); }); return true; }).catch(() => false).then(ok => { part.forEach(x => fetching.delete(x)); return ok; });
+            part.forEach(x => fetching.set(x, go)); all.add(go);
+        }
+        return (await Promise.all([...all])).every(Boolean);
+    };
+    // a shelf's cards, the best for this deck first. Without an answer the shelf stays as it is: the first one waits 6 s for it, the next ones hardly, until an answer has come
+    let late = false; const idOf = c => c && (c.oracle_id || c.card_faces && c.card_faces[0] && c.card_faces[0].oracle_id) || ''; // cards with two fronts carry it on their faces
+    const sort = (commander, deckList, l, shown) => { // shown: what stands on a shelf already, by oracle id. A shelf that has room for all of its cards takes them back (see RAIL_SHELF_CAP), so there it doesn't matter
+        const id = idOf(commander); if (!id || l.length < 2) return Promise.resolve(l); let done = false;
+        const go = ask('sort', { lead: id, deck: deckIds(deckList), ids: l.map(idOf), away: shown && l.length > RAIL_SHELF_CAP ? l.map((c, n) => shown[c.oracle_id] === undefined ? -1 : n).filter(n => n >= 0) : [] }).then(o => o ? o.map(k => l[k]) : l).catch(() => l); go.then(() => { done = true; late = false; });
+        return Promise.race([go, new Promise(r => setTimeout(() => { if (!done) late = true; r(l); }, late ? 300 : 6000))]);
+    };
+    const deckIds = l => (l || []).map(e => idOf(e && e.card)).filter(Boolean).sort();
+    return { ask, cards, seen, sort, deckIds, idOf };
+})();
+// What a deck looks for, in words. The keys are the community's card tags.
+const WISH_WORDS = {
+    "repeatable-creature-tokens": "Token makers",
+    "gives-haste": "Haste",
+    "flicker-creature": "Blink",
+    "synergy-equipment": "Equipment payoffs",
+    "p1-p1-counters-matter": "+1/+1 counter payoffs",
+    "gives-trample": "Trample",
+    "gives-unblockable": "Can't be blocked",
+    "untapper-creature": "Untap creatures",
+    "extra-combat-phase": "Extra combats",
+    "sacrifice-outlet-creature": "Sacrifice outlets",
+    "anthem": "Boost the team",
+    "counter-doubler": "Counter doublers",
+    "multiple-bodies": "Several creatures at once",
+    "mill-self": "Fill your graveyard",
+    "discard-outlet": "Discard outlets",
+    "token-doubler": "Token doublers",
+    "gives-double-strike": "Double strike",
+    "repeatable-proliferate": "Proliferate",
+    "free-sacrifice-outlet": "Free sacrifice outlets",
+    "death-trigger": "Death triggers",
+    "repeatable-artifact-tokens": "Artifact tokens",
+    "adds-multiple-mana": "Big mana",
+    "rescue-creature": "Return your creatures",
+    "fling": "Fling effects",
+    "cantrip": "Cheap cards that draw",
+    "mana-sink": "Mana sinks",
+    "death-trigger-self": "Good when they die",
+    "landfall": "Landfall",
+    "attack-trigger": "Attack triggers",
+    "blood-artist-ability": "Drain on death",
+    "lifegain-matters": "Lifegain payoffs",
+    "gives-p1-p1-counters": "+1/+1 counters",
+    "attacking-matters": "Attack payoffs",
+    "gives-deathtouch": "Deathtouch",
+    "reanimate-creature": "Reanimation",
+    "creaturefall": "Creatures entering",
+    "changeling": "Changelings",
+    "pillowfort": "Keep attackers away",
+    "gives-evasion": "Evasion",
+    "repeatable-treasures": "Treasure makers",
+    "top-deck-manipulation": "Set up your next draw",
+    "mana-increaser": "Mana doublers",
+    "copy-ability": "Copy abilities",
+    "protects-creature": "Protection",
+    "gives-lifelink": "Lifelink",
+    "synergy-artifact": "Artifact payoffs",
+    "impact-effect": "Damage on entering",
+    "madness": "Madness",
+    "extra-land": "Extra land drops",
+    "high-mana-value-matters": "Rewards big spells",
+    "lifegain": "Lifegain",
+    "saboteur": "Combat damage triggers",
+    "synergy-artifact-creature": "Artifact creatures",
+    "repeatable-draw": "Steady card draw",
+    "gives-changeling": "Every creature type",
+    "repeatable-lifegain": "Steady lifegain",
+    "gives-vigilance": "Vigilance",
+    "sweeper": "Board wipes",
+    "sacrifice-outlet-artifact": "Sacrifice artifacts",
+    "damage-increaser": "More damage",
+    "combat-neutral-damage-trigger": "Damage triggers",
+    "cost-reducer-creature": "Cheaper creatures",
+    "gives-indestructible": "Indestructible",
+    "enters-and-leaves-trigger-self": "Enters and leaves",
+    "mana-dork": "Mana creatures",
+    "discard-matters": "Discard payoffs",
+    "high-x-matters": "Big X spells",
+    "burst-draw": "Draw several cards",
+    "leaves-body-behind": "Leaves a creature behind",
+    "soul-warden-ability": "Life for creatures",
+    "clone": "Clones",
+    "synergy-treasure": "Treasure payoffs",
+    "extra-turn": "Extra turns",
+    "group-hug": "Gifts for the table",
+    "synergy-exile-cast": "Cast from exile",
+    "power-doubler": "Double its power",
+    "trigger-doubler": "Double triggers",
+    "sneak-creature": "Put creatures into play",
+    "tutor-to-graveyard": "Search to the graveyard",
+    "loot": "Looting",
+    "synergy-noncreature": "Noncreature payoffs",
+    "synergy-token-creature": "Token payoffs",
+    "damage-multiplier": "Damage doublers",
+    "group-slug": "Hurts everyone",
+    "copy-creature": "Copy creatures",
+    "cost-reducer-instant-sorcery": "Cheaper spells",
+    "synergy-planeswalker": "Planeswalker support",
+    "combat-ping": "Pings in combat",
+    "multi-land-ramp": "Several lands at once",
+    "bottomless-mana-sink": "Mana sinks without end",
+    "draw-matters": "Card draw payoffs",
+    "crucible-of-worlds": "Lands from the graveyard",
+    "mana-rock": "Mana rocks",
+    "artifactfall": "Artifacts entering",
+    "synergy-activated-ability": "Better activated abilities",
+    "x-cost-matters": "X spell payoffs",
+    "repeatable-clues": "Clue makers",
+    "power-boost-to-all": "Pump the team",
+    "synergy-aura": "Aura payoffs",
+    "synergy-flying": "Flyer payoffs",
+    "sacrifice-self": "Sacrifices itself",
+    "giant-growth": "Pump spells",
+    "synergy-instant": "Instant payoffs",
+    "repeatable-rescue": "Return cards again and again",
+    "ritual": "Rituals",
+    "man-o-war": "Bounce on entering",
+    "synergy-vehicle": "Vehicle support",
+    "curiosity": "Draw on damage",
+    "synergy-legendary": "Legend payoffs",
+    "attacking-matters-any": "Attack payoffs",
+    "crew": "Crew",
+    "burn-player-each": "Burn every opponent",
+    "enlarge": "Make it bigger",
+    "sacrifice-outlet-land": "Sacrifice lands",
+    "chromatic-lantern": "Mana of any color",
+    "castable-from-graveyard": "Cast from the graveyard",
+    "repeatable-p1-p1-counters": "Steady +1/+1 counters",
+    "counter-increaser": "More counters",
+    "move-counters": "Move counters",
+    "tap-outlet": "Ways to tap it",
+    "castable-from-exile": "Cast from exile",
+    "cost-reducer": "Cheaper spells",
+    "graveyard-fuel-creature": "Creatures as graveyard fuel",
+    "recursion-creature": "Return creatures",
+    "wheel": "Wheels",
+    "creature-engine": "Creature engines",
+    "egg": "Artifacts that replace themselves",
+    "tapper-creature": "Tap creatures down",
+    "sacrifice-matters": "Sacrifice payoffs",
+    "cost-reducer-activated-ability": "Cheaper abilities",
+    "repeatable-loot": "Steady looting",
+    "synergy-sorcery": "Sorcery payoffs",
+    "gives-p1-p1-counters-to-all": "Counters for the team",
+    "second-draw-matters": "Second draw payoffs",
+    "ninjutsu": "Ninjutsu",
+    "quick-equip": "Quick equips",
+    "force-attacker": "Force attacks",
+    "gives-flash": "Flash",
+    "impulsive-draw": "Exile and play",
+    "synergy-theft": "Theft payoffs",
+    "gives-first-strike": "First strike",
+    "artifact-count-matters": "Counts your artifacts",
+    "death-trigger-opponent": "Their creatures dying",
+    "overrun": "Finishers for a wide board",
+    "graveyard-fuel": "Graveyard fuel",
+    "synergy-clue": "Clue payoffs",
+    "auto-equip": "Equips itself",
+    "tutor-artifact-equipment": "Find Equipment",
+    "combat-manipulation": "Bend combat",
+    "synergy-enchantment": "Enchantment payoffs",
+    "cheat-death": "Cheat death",
+    "one-sided-fight": "One-sided fights",
+    "titan-trigger": "Enters and attacks",
+    "burn-creature": "Burn creatures",
+    "draw-engine": "Card draw engines",
+    "copy-spell": "Copy spells",
+    "mill-opponent": "Mill opponents",
+    "mill-each": "Mill everyone",
+    "synergy-target": "Rewards targeting",
+    "hand-size-matters": "Full hand payoffs",
+    "hand-size-increase": "No maximum hand size",
+    "gives-menace": "Menace",
+    "toughness-matters": "Toughness payoffs",
+    "gives-flying": "Flying",
+    "repeatable-removal": "Steady removal",
+    "punisher": "Punisher effects",
+    "synergy-historic": "Historic payoffs",
+    "cost-reducer-artifact": "Cheaper artifacts",
+    "tap-fuel-creature": "Tap creatures as fuel",
+    "threaten": "Borrow creatures",
+    "mutual-sacrifice": "Everyone sacrifices",
+    "young-pyromancer-ability": "Tokens for spells",
+    "pair-commander": "Partners",
+    "earthquake": "Damage to everything",
+    "persist": "Persist",
+    "living-weapon": "Equipment with its own creature",
+    "repeatable-food": "Food makers",
+    "synergy-food": "Food payoffs",
+    "convoke": "Convoke",
+    "gives-hexproof": "Hexproof",
+    "combat-trick": "Combat tricks",
+    "scry": "Scry",
+    "lands-in-graveyard-matter": "Lands in the graveyard",
+    "drain-life": "Drain life",
+    "reanimate-artifact": "Reanimate artifacts",
+    "second-spell-matters": "Second spell payoffs",
+    "cast-trigger-you": "Whenever you cast",
+    "reanimate-self": "Comes back by itself",
+    "repeatable-impulsive-draw": "Steady exile and play",
+    "temporary-token": "Tokens for a turn",
+    "creature-count-matters": "Counts your creatures",
+    "enchantmentfall": "Enchantments entering",
+    "synergy-graveyard-cast": "Graveyard casting payoffs",
+    "gains-p1-p1-counters": "Grows with counters",
+    "heroic": "Heroic",
+    "the-doctor": "The Doctor",
+    "tokenfall": "Tokens entering",
+    "recursion-artifact": "Return artifacts",
+    "repeatable-scry": "Steady scry",
+    "hatebear": "Slows opponents down",
+    "play-additional-land": "Extra land drops",
+    "counters-matter": "Counter payoffs",
+    "power-matters-individual": "High power payoffs",
+    "lure": "Must be blocked",
+    "marauder": "Unblockable attackers",
+    "land-ramp": "Land ramp",
+    "legendfall": "Legends entering",
+    "repeatable-token-generator": "Token makers",
+    "removal-destroy": "Destroy effects",
+    "force-blocker": "Force blocks",
+    "perpetual-aura": "Auras that come back",
+    "removal-sacrifice": "Edicts",
+    "donate": "Give things away",
+    "synergy-swamp": "Swamp payoffs",
+    "monarch-matters": "The monarch",
+    "lifegain-increaser": "More lifegain",
+    "synergy-tapped": "Tapped creature payoffs",
+    "pridemate": "Grows with lifegain",
+    "rescue-land": "Return your lands",
+    "theft-creature": "Steal creatures",
+    "martyr": "Sacrifices itself",
+    "opponent-discard-matters": "Opponents discarding",
+    "spite-damage": "Damage when hurt",
+    "cost-reducer-equip-ability": "Cheaper equips",
+    "scales-with-power": "Scales with power",
+    "twiddle": "Tap or untap anything",
+    "enrage": "Enrage",
+    "synergy-scry": "Scry payoffs",
+    "charge-counters-matter": "Charge counters",
+    "synergy-spacecraft": "Spacecraft support",
+    "land-count-matters": "Counts your lands",
+    "draw-hate": "Punish drawing",
+    "flicker-artifact": "Blink artifacts",
+    "life-payment": "Pay life",
+    "repeatable-mulch": "Lands to hand, rest to graveyard",
+    "untapper-land": "Untap lands",
+    "synergy-defender": "Defender payoffs",
+    "battle-cry": "Battle cry",
+    "copy-legendary": "Copy legends",
+    "repeatable-surveil": "Steady surveil",
+    "enchantment-engine": "Enchantment engines",
+    "copy-token": "Copy tokens",
+    "rummage": "Rummaging",
+    "force-draw": "Everyone draws",
+    "forced-attacker": "Must attack",
+    "gains-flash": "Has flash",
+    "wheel-symmetrical": "Wheels",
+    "synergy-island": "Island payoffs",
+    "synergy-lesson": "Lessons",
+    "storm-like": "Many spells in a turn",
+    "activate-from-graveyard": "Works from the graveyard",
+    "animate-land": "Lands as creatures",
+    "magecraft": "Instants and sorceries",
+    "mana-producer": "Mana",
+    "discard-outlet-creature": "Discard creatures",
+    "surveil": "Surveil",
+    "synergy-color-each": "Many colors",
+    "theft-cast": "Cast their spells",
+    "synergy-solo-attack": "Attacks alone",
+    "gating": "Return your own permanents",
+    "the-ring-tempts-you": "The Ring",
+    "synergy-black": "Black payoffs",
+    "affinity-for-artifacts": "Affinity for artifacts",
+    "synergy-saga": "Saga payoffs",
+    "flicker-enchantment": "Blink enchantments",
+    "discard-outlet-land": "Discard lands",
+    "counterspell": "Counterspells",
+    "alternate-win-condition": "Other ways to win",
+    "flicker-self": "Blinks itself",
+    "deal-with-the-devil": "Deals with a price",
+    "face-down": "Face-down cards",
+    "flicker-permanent": "Blink anything",
+    "synergy-burn": "Burn payoffs",
+    "synergy-forest": "Forest payoffs",
+    "universal-type-change": "Every creature type",
+    "drawlink": "Damage draws cards",
+    "gives-protection": "Protection from",
+    "toughness-boost-to-all": "Toughness for the team",
+    "mill-any": "Mill anyone",
+    "synergy-mill": "Mill payoffs",
+    "synergy-modified": "Modified creatures",
+    "gains-double-strike": "Gains double strike",
+    "power-matters-self": "Uses its own power",
+    "opponent-life-loss-matters": "Opponents losing life",
+    "sweeper-one-sided": "One-sided board wipes",
+    "burn-player": "Burn opponents",
+    "protection": "Protection",
+    "synergy-multicolor": "Multicolor payoffs",
+    "synergy-commander": "Commander payoffs",
+    "extra-untap": "Extra untaps",
+    "synergy-token": "Token payoffs",
+    "lockdown-creature": "Lock creatures down",
+    "lands-matter": "Land payoffs",
+    "armoring": "Protective armor",
+    "burn-any": "Burn",
+    "firebreathing": "Firebreathing",
+    "synergy-suspend": "Suspend payoffs",
+    "m1-m1-counters-matter": "-1/-1 counter payoffs",
+    "storm-count-matters": "Storm",
+    "delve": "Delve",
+    "impulsive-draw-from-opponent": "Play their cards",
+    "synergy-low-power": "Small creature payoffs",
+    "opponent-loses-life": "Opponents lose life",
+    "cranial-plating": "Bigger with each artifact",
+    "turns-off-defender": "Attack with defenders",
+    "token-increaser": "Extra tokens",
+    "repeatable-regrowth": "Steady regrowth",
+    "exalted": "Exalted",
+    "synergy-surveil": "Surveil payoffs",
+    "synergy-face-down": "Face-down payoffs",
+    "synergy-ring": "The Ring",
+    "donate-token": "Tokens for opponents",
+    "synergy-lifelink": "Lifelink payoffs",
+    "lockdown": "Lock things down",
+    "tax": "Taxes",
+    "synergy-arcane": "Arcane spells",
+    "gains-deathtouch": "Gains deathtouch",
+    "turn-face-up": "Turn cards face up",
+    "your-life-loss-matters": "Rewards losing life",
+    "burn-self": "Damage to yourself",
+    "synergy-blocker": "Blocking payoffs",
+    "synergy-white": "White payoffs",
+    "gives-cascade": "Cascade",
+    "bombard": "Throw creatures",
+    "discard-symmetrical": "Everyone discards",
+    "keyword-counter": "Keyword counters",
+    "repeatable-enchantment-tokens": "Enchantment tokens",
+    "lifelink-counter": "Lifelink counters",
+    "hellbent": "Empty hand payoffs",
+    "synergy-copy": "Copy payoffs",
+    "mana-egg": "Mana and a card",
+    "tutor-enchantment-aura": "Find Auras",
+    "discount-self": "Gets cheaper",
+    "leaving-graveyard-matters": "Cards leaving the graveyard",
+    "brainstorm": "Brainstorm effects",
+    "dice-roll": "Dice rolls",
+    "removal-fight": "Fight spells",
+    "rack-effect": "Punish empty hands",
+    "mulch": "Lands to hand, rest to graveyard",
+    "leaves-battlefield-trigger": "Leaving triggers",
+    "flicker-nonland": "Blink anything",
+    "repeatable-noncreature-tokens": "Noncreature tokens",
+    "recasting-commander-matters": "Recasting your commander",
+    "rescue-artifact": "Return your artifacts",
+    "abyss": "Sacrifice every turn",
+    "coin-flip": "Coin flips",
+    "leaves-graveyard-trigger": "Cards leaving the graveyard",
+    "attacking-matters-self": "Better when attacking",
+    "ball-lightning": "One big hit",
+    "doom-blade": "Creature removal",
+    "removal-exile": "Exile effects",
+    "synergy-red": "Red payoffs",
+    "cost-reducer-enchantment": "Cheaper enchantments",
+    "graveyard-fuel-artifact": "Artifacts as graveyard fuel",
+    "untapper-artifact": "Untap artifacts",
+    "mass-shrink": "Shrink their team",
+    "tapped-matters-self": "Rewards being tapped",
+    "tutor-land-to-battlefield": "Find lands",
+    "gives-m1-m1-counters": "-1/-1 counters",
+    "recursion-land": "Return lands",
+    "silence": "Stop their spells",
+    "counter-preservation": "Keep your counters",
+    "alternative-crewing": "Easier crewing",
+    "gives-suspend": "Suspend",
+    "recursion-instant": "Return instants",
+    "synergy-deathtouch": "Deathtouch payoffs",
+    "warlord": "Leads a tribe",
+    "card-types-in-graveyard-matter": "Card types in the graveyard",
+    "commander-matters": "Commander payoffs",
+    "turn-face-up-trigger": "Turned face up",
+    "earthbend": "Earthbend",
+    "sneak-artifact": "Put artifacts into play",
+    "roll-d6": "Dice rolls",
+    "keyword-soup": "Many keywords",
+    "top-matters": "Top card payoffs",
+    "soothsaying": "Look at the top",
+    "protects-permanent": "Protect anything",
+    "gives-flashback": "Flashback",
+    "regrowth-creature": "Creatures back to hand",
+    "keyword-anthem": "Keywords for the team",
+    "animate-artifact": "Artifacts as creatures",
+    "damage-prevention-you": "Prevent damage to you",
+    "differently-named-lands-matter": "Lands with different names",
+    "prowess-like": "Prowess",
+    "repeatable-rummage": "Steady rummaging",
+    "tap-fuel-artifact": "Tap artifacts as fuel",
+    "arc-lightning": "Split damage",
+    "reanimate-land": "Return lands to play",
+    "instant-speed-discard": "Discard at any time",
+    "graveyard-seal": "Exile their graveyards",
+    "copy-permanent-spell": "Copy permanent spells",
+    "leaves-trigger-self": "Good when it leaves",
+    "hate-graveyard": "Graveyard hate",
+    "reanimate-matters": "Reanimation payoffs",
+    "synergy-vigilance": "Vigilance payoffs",
+    "land-conversion": "Change land types",
+    "synergy-dungeon": "Dungeons",
+    "sacrifice-outlet": "Sacrifice outlets",
+    "cards-in-graveyard-matter": "Full graveyard payoffs",
+    "tutor-enchantment": "Find enchantments",
+    "copy-artifact": "Copy artifacts",
+    "synergy-dice": "Dice payoffs",
+    "alt-commander": "Other commanders like this",
+    "burn-you": "Damage to yourself",
+    "untapper-permanent": "Untap anything",
+    "reanimate-from-opponent": "Raise their creatures",
+    "tutor-creature": "Find creatures",
+    "energy-generator": "Energy",
+    "your-sacrifice-matters": "Sacrifice payoffs",
+    "library-manipulation": "Arrange your library",
+    "peek-library": "Look at the top",
+    "synergy-double-strike": "Double strike payoffs",
+    "affinity": "Affinity",
+    "freeze-creature": "Freeze creatures",
+    "radiate": "Copy for every creature",
+    "tutor-land-any": "Find any land",
+    "synergy-blood": "Blood payoffs",
+    "protects-planeswalker": "Protect planeswalkers",
+    "stasis": "Skip untapping",
+    "thoughtseize": "Discard from their hand",
+    "repeatable-pure-draw": "Steady card draw",
+    "pinger": "Pingers",
+    "animate-vehicle": "Vehicles without a crew",
+    "repeatable-blood": "Blood makers",
+    "repeatable-bounce": "Steady bounce",
+    "bounce": "Bounce",
+    "humble": "Take abilities away",
+    "polymorph": "Polymorph",
+    "tutor-artifact": "Find artifacts",
+    "tutor-instant": "Find instants",
+    "extra-upkeep": "Extra upkeeps",
+    "upkeep-trigger": "Upkeep triggers",
+    "time-counters-matter": "Time counters",
+    "experience-counters": "Experience counters",
+    "oil-counters-matter": "Oil counters",
+    "synergy-poison": "Poison payoffs",
+    "synergy-energy": "Energy payoffs",
+    "synergy-snow": "Snow payoffs",
+    "synergy-party": "Party payoffs",
+    "synergy-colorless": "Colorless payoffs",
+    "synergy-desert": "Desert payoffs",
+    "synergy-gate": "Gate payoffs",
+    "synergy-bounce": "Bounce payoffs",
+    "synergy-discard": "Discard payoffs",
+    "synergy-library-cast": "Cast from your library",
+    "synergy-dragon": "Dragon payoffs",
+    "synergy-kicker": "Kicker payoffs",
+    "synergy-cycling": "Cycling payoffs",
+    "synergy-first-strike": "First strike payoffs",
+    "synergy-hexproof": "Hexproof payoffs",
+    "synergy-haste": "Haste payoffs",
+    "synergy-menace": "Menace payoffs",
+    "synergy-indestructible": "Indestructible payoffs",
+    "synergy-no-flying": "Better without flyers",
+    "synergy-creatureland": "Creature lands",
+    "synergy-basic": "Basic land payoffs",
+    "synergy-blue": "Blue payoffs",
+    "synergy-green": "Green payoffs",
+    "synergy-mountain": "Mountain payoffs",
+    "synergy-plains": "Plains payoffs",
+    "synergy-adventure": "Adventures",
+    "synergy-exiling": "Rewards exiling",
+    "synergy-battle": "Battles",
+    "ablative-armor": "Loses counters instead of dying",
+    "activate-from-hand": "Usable from your hand",
+    "affinity-for-creature-type": "Cheaper with one creature type",
+    "affinity-for-graveyard": "Cheaper with a full graveyard",
+    "alternate-loss-condition": "Makes a player lose",
+    "animate-enchantment": "Turns enchantments into creatures",
+    "armament-ability": "Bigger for each Equipment",
+    "artifactify": "Turns things into artifacts",
+    "attacking-opponents-matters": "Rewards for attacking opponents",
+    "auto-buyback": "Spells that come back",
+    "banish": "Exile while it stays",
+    "birthing-pod": "Trade creatures up",
+    "block-additional": "Blocks several attackers",
+    "blood-moon-effect": "Shuts off special lands",
+    "bottom-deck-manipulation": "Puts cards on the bottom",
+    "bounce-self": "Returns itself to your hand",
+    "bribery": "Deals with opponents",
+    "buff-mana": "Mana with a bonus",
+    "bushido": "Bushido",
+    "buttstrike": "Toughness as damage",
+    "card-types-matter": "Many card types",
+    "cards-in-exile-matter": "Cards in exile matter",
+    "cast-tax": "Pay or I profit",
+    "cast-trigger-other": "When opponents cast spells",
+    "cast-trigger-self": "When you cast this",
+    "castable-from-nonhand": "Castable from other places",
+    "catch-up": "Help when you're behind",
+    "change-target": "Changes targets",
+    "cheat-death-self": "Comes back when it dies",
+    "combat-ramp": "Mana from combat",
+    "compulsive-research": "Draw, then discard",
+    "conditional-aura": "Auras with two sides",
+    "conditional-tapland": "Lands that may enter tapped",
+    "confluence": "Pick three effects",
+    "consult": "Digs for a card",
+    "consult-cast": "Digs for a spell and casts it",
+    "control-changing-effects": "Changes who controls things",
+    "copy-aura": "Copies Auras",
+    "copy-enchantment": "Copies enchantments",
+    "copy-equipment": "Copies Equipment",
+    "copy-from-graveyard": "Copies from graveyards",
+    "copy-instant": "Copies instants",
+    "copy-land": "Copies lands",
+    "copy-permanent": "Copies any permanent",
+    "copy-sorcery": "Copies sorceries",
+    "cost-increaser": "Makes spells cost more",
+    "cost-reducer-colored-mana": "Saves colored mana",
+    "cost-reducer-instant": "Cheaper instants",
+    "counter-fuel": "Spends counters",
+    "counter-fuel-any": "Spends any counters",
+    "counter-fuel-charge": "Spends charge counters",
+    "counter-fuel-energy": "Spends energy",
+    "counter-fuel-pp": "Spends +1/+1 counters",
+    "counter-preservation-self": "Passes its counters on",
+    "creates-bigger-body": "Makes a bigger creature",
+    "creates-token-of-a-card": "Makes famous cards as tokens",
+    "crewless-vehicle": "Vehicles without crew",
+    "curiosity-like": "Cards from damage",
+    "damage-prevention": "Prevents damage",
+    "damage-prevention-creature": "Protects creatures from damage",
+    "damage-prevention-planeswalker": "Protects planeswalkers from damage",
+    "damage-prevention-self": "Can't be hurt easily",
+    "damage-redirection": "Redirects damage",
+    "day-night": "Day and night",
+    "deanimate": "Neutralizes creatures",
+    "deathtouch-counter": "Deathtouch counters",
+    "defector": "Changes sides",
+    "discard": "Opponents discard",
+    "discard-outlet-random": "Random discard",
+    "discarded-type-matters": "What you discard matters",
+    "disenchant-naturalize": "Removes artifacts and enchantments",
+    "ditch-hand": "Empties your hand",
+    "divvy": "Splits cards into piles",
+    "doesn-t-untap": "Stays tapped",
+    "donate-mana": "Mana for others",
+    "donate-rampant-growth": "Lands for others",
+    "emerge": "Emerge",
+    "emerge-from-creature": "Sacrifice to cast cheaper",
+    "enchantmentize": "Turns things into enchantments",
+    "ethereal-armor": "Bigger for each enchantment",
+    "exchange-control": "Swaps control",
+    "exile-with-counter": "Marks cards in exile",
+    "explore-like": "Checks your top card",
+    "face-down-self": "Cast face down",
+    "face-up-face-down-effects": "Face-down cards",
+    "fact-or-fiction": "Opponents split your cards",
+    "ferocious": "Power 4 or greater matters",
+    "firebend-like": "Mana when attacking",
+    "flicker": "Blink",
+    "flicker-land": "Blinks lands",
+    "flicker-planeswalker": "Blinks planeswalkers",
+    "flicker-slow": "Blink until end of turn",
+    "fling-self": "Throws itself",
+    "flying-counter": "Flying counters",
+    "fog": "Stops combat damage",
+    "fog-selective": "One-sided combat protection",
+    "four-plus-creature-types": "Many creature types",
+    "free-cast-another": "Free spells",
+    "freeze": "Keeps things tapped",
+    "fungusaur-effect": "Grows when damaged",
+    "gains-first-strike": "Can gain first strike",
+    "gains-flying": "Can gain flying",
+    "gains-haste": "Can gain haste",
+    "gains-hexproof": "Can gain hexproof",
+    "gains-indestructible": "Can become indestructible",
+    "gains-lifelink": "Can gain lifelink",
+    "gains-m1-m1-counters": "Gets -1/-1 counters",
+    "gains-protection": "Can gain protection",
+    "gains-trample": "Can gain trample",
+    "gains-vigilance": "Can gain vigilance",
+    "gifts-ungiven": "Opponents choose what you get",
+    "gives-castable-from-exile": "Cast from exile",
+    "gives-castable-from-graveyard": "Cast from your graveyard",
+    "gives-castable-from-nonhand": "Cast from other places",
+    "gives-charge-counter": "Gives charge counters",
+    "gives-loyalty-ability": "New planeswalker abilities",
+    "gives-mana-ability": "Your permanents make mana",
+    "gives-player-hexproof": "You can't be targeted",
+    "gives-reach": "Reach",
+    "gives-saboteur": "Rewards for combat damage",
+    "gives-tap-ability": "Gives tap abilities",
+    "gives-uncounterable": "Can't be countered",
+    "gives-ward": "Ward for your team",
+    "graveyard-fuel-instant": "Uses instants in the graveyard",
+    "graveyard-fuel-self": "Useful in the graveyard",
+    "graveyard-fuel-sorcery": "Uses sorceries in the graveyard",
+    "grim-return": "Brings back what just died",
+    "hand-disruption": "Attacks their hands",
+    "hand-size-hate": "Punishes hand size",
+    "hate-high-pt": "Punishes big creatures",
+    "hate-noncreature": "Punishes noncreature spells",
+    "hatebird": "Flyers that slow opponents",
+    "hellbending": "Empty hand",
+    "hexproof-soft": "Costly to target",
+    "high-flying": "Blocks only flyers",
+    "howlgeist-ability": "Small creatures can't block it",
+    "hungry-demon": "Demands a sacrifice",
+    "hurricane": "Damage to flyers",
+    "improvise": "Improvise",
+    "impulse-artifact": "Finds artifacts",
+    "impulse-instant": "Finds instants",
+    "impulse-planeswalker": "Finds planeswalkers",
+    "impulse-sorcery": "Finds sorceries",
+    "impulsive-curiosity": "Borrowed cards from damage",
+    "impulsive-freecast": "Free spells from your library",
+    "indestructible-counter": "Indestructible counters",
+    "inspired": "When things untap",
+    "instant-sorcery-dichotomous": "Instants and sorceries both",
+    "land-or-hand": "Land into play or a card in hand",
+    "landfall-other": "When opponents play lands",
+    "legendify": "Makes things legendary",
+    "lhurgoyf": "As big as a graveyard",
+    "library-size-matters": "Library size matters",
+    "lich-effect": "Cards instead of life",
+    "life-and-death-trigger-self": "Good when it enters and dies",
+    "life-divider": "Halves life totals",
+    "life-divider-opponent": "Halves opponents' life",
+    "life-for-cards": "Life for cards",
+    "life-loss-matters": "When life is lost",
+    "lifegain-to-damage": "Life gain becomes damage",
+    "lobotomy": "Exiles every copy",
+    "lockdown-artifact": "Locks artifacts",
+    "low-mana-value-matters": "Small cards matter",
+    "mana-ability-with-extra-effect": "Mana with a side effect",
+    "mana-cost-matters": "Mana symbols matter",
+    "mana-filter": "Fixes your colors",
+    "mana-gorger": "Grows with every spell",
+    "mana-storage": "Saves mana for later",
+    "mana-value-matters": "Mana value matters",
+    "manaless-value": "Free to use",
+    "maro": "As big as your hand",
+    "mass-land-denial": "Mass land denial",
+    "mass-reanimation": "Mass reanimation",
+    "metalcraft": "Three or more artifacts",
+    "mill-exile": "Exiles from libraries",
+    "miniwheel": "New hand for fewer cards",
+    "mm-counter-cost": "Costs -1/-1 counters",
+    "morbid": "When a creature died this turn",
+    "multi-copy": "Several copies at once",
+    "multi-removal": "Removes several things",
+    "multicolor-kicker": "Kicker in other colors",
+    "multiple-kicker-costs": "Several kickers",
+    "opponent-lifegain": "Life for opponents",
+    "opponent-sacrifice-matters": "When opponents sacrifice",
+    "pacifism": "Disables a creature",
+    "paradox": "Spells from outside your hand",
+    "peek-hand": "Looks at hands",
+    "permanentfall": "When permanents enter",
+    "phase-manipulation": "Extra or skipped phases",
+    "phasing": "Phasing",
+    "pillage-effect": "New cards and Treasure",
+    "pitch-spell": "Pay with a card",
+    "play-from-top": "Play from your library",
+    "plunder": "Sacrifice for cards",
+    "poison-mechanics": "Poison",
+    "poison-opponents": "Poisons opponents",
+    "potentially-free": "Can be free",
+    "power-matters": "Power matters",
+    "power-matters-total": "Total power matters",
+    "powerstone-mana": "Powerstone mana",
+    "precognition": "Shows your top card",
+    "prevent-activation": "Stops abilities",
+    "prevent-blocker": "Stops blockers",
+    "prevent-cast": "Stops spells",
+    "prevent-sacrifice": "Can't be sacrificed",
+    "prevents-win-loss": "You can't lose",
+    "protects-all": "Protects everything",
+    "protects-artifact": "Protects artifacts",
+    "protects-land": "Protects lands",
+    "protects-self": "Protects itself",
+    "proto-finality": "Back once, then exiled",
+    "provoke-lite": "Forces blocks",
+    "quadratic": "Grows very fast",
+    "quest": "Quests",
+    "quick-attach": "Attaches for free",
+    "quick-enchant": "Moves Auras for you",
+    "random-discard": "Random discard",
+    "reanimate": "Reanimation",
+    "reanimate-aura": "Reanimates Auras",
+    "reanimate-cast": "Cast permanents from the graveyard",
+    "reanimate-enchantment": "Reanimates enchantments",
+    "reanimate-equipment": "Reanimates Equipment",
+    "reanimate-from-any": "Reanimates from any graveyard",
+    "reanimate-nonland": "Reanimates nonland cards",
+    "reanimate-permanent": "Reanimates any permanent",
+    "recursion": "Graveyard returns",
+    "recursion-any": "Returns any card",
+    "recursion-enchantment": "Returns enchantments",
+    "recursion-from-exile": "Returns cards from exile",
+    "recursion-permanent": "Returns permanents",
+    "recursion-planeswalker": "Returns planeswalkers",
+    "recursion-self": "Returns by itself",
+    "recursion-sorcery": "Returns sorceries",
+    "recycle": "Trade for a card in the graveyard",
+    "references-keyword": "Old keywords in new words",
+    "refund": "Pays for itself",
+    "regenerates-other": "Regenerates others",
+    "regrowth-any": "Any card back to hand",
+    "regrowth-artifact": "Artifacts back to hand",
+    "regrowth-enchantment": "Enchantments back to hand",
+    "regrowth-instant": "Instants back to hand",
+    "regrowth-land": "Lands back to hand",
+    "regrowth-permanent": "Permanents back to hand",
+    "regrowth-self": "Returns itself to your hand",
+    "regrowth-sorcery": "Sorceries back to hand",
+    "relentless": "Any number in a deck",
+    "removal-artifact": "Artifact removal",
+    "removal-aura": "Aura removal",
+    "removal-bounce": "Bounce",
+    "removal-burn": "Burn",
+    "removal-enchantment": "Enchantment removal",
+    "removal-land": "Land removal",
+    "removal-permanent": "Removes anything",
+    "removal-toughness": "Kills with -X/-X",
+    "removal-tuck": "Shuffles threats away",
+    "remove-counters": "Removes counters",
+    "remove-counters-other": "Removes opponents' counters",
+    "remove-counters-you": "Removes your own counters",
+    "remove-from-combat": "Leaves combat",
+    "removes-flying": "Takes flying away",
+    "removes-mm-counters": "Removes -1/-1 counters",
+    "repeatable-card-advantage": "Steady extra cards",
+    "repeatable-modal-choice": "A new choice every turn",
+    "repeatable-reanimate": "Steady reanimation",
+    "repeatable-sacrifice-outlet": "Steady sacrifice outlets",
+    "rescue-enchantment": "Saves enchantments",
+    "rescue-nonland": "Saves nonland permanents",
+    "rescue-permanent": "Saves any permanent",
+    "restock": "Graveyard back to library",
+    "revolt": "When something of yours left",
+    "ritual-untap": "Untaps its own lands",
+    "roll-d20": "Rolls a d20",
+    "sacrifice-outlet-enchantment": "Sacrifices enchantments",
+    "sacrifice-outlet-nonland": "Sacrifices nonland permanents",
+    "sacrifice-outlet-token": "Sacrifices tokens",
+    "sacrifice-outlet-universal": "Sacrifices anything",
+    "scry-like": "Orders your library",
+    "secretly-choose": "Secret choices",
+    "selective-group-hug": "Gifts for some opponents",
+    "shade-pump": "Pump for mana",
+    "shapesharing": "Becomes a copy",
+    "shrink": "Shrinks creatures",
+    "siege-modal": "Pick one of two effects",
+    "skip-draw-step": "Skips the draw step",
+    "skulk": "Hard to block for big creatures",
+    "sleeping-enchantment": "Enchantments that wake up",
+    "sliver-stackable": "Slivers that stack",
+    "sneak-from-library": "Straight from the library",
+    "sneak-land": "Extra lands from hand",
+    "sneak-permanent": "Permanents straight into play",
+    "sneak-self": "Puts itself into play",
+    "sneaky-self-trigger": "Triggers itself",
+    "specific-power-matters": "One exact power",
+    "specter-ability": "Discard from combat damage",
+    "strive": "Pay more for more targets",
+    "sunder": "Strips what is attached",
+    "support": "Counters for several creatures",
+    "sweeper-graveyard": "Empties graveyards",
+    "synergy-blocker-self": "Good when it blocks",
+    "synergy-color-choose": "Rewards one color",
+    "synergy-color-share": "Shares your colors",
+    "synergy-enchantment-creature": "Enchantment creature payoffs",
+    "synergy-pw-specific": "For one planeswalker",
+    "synergy-reach": "Reach payoffs",
+    "synergy-room": "Room payoffs",
+    "synergy-sacrifice-self": "Good when sacrificed",
+    "synergy-shrine": "Shrine payoffs",
+    "synergy-trample": "Trample payoffs",
+    "synergy-transform": "Transform payoffs",
+    "synergy-warp": "Warp payoffs",
+    "take-the-initiative": "Takes the initiative",
+    "tap-fuel-power": "Taps creatures for their power",
+    "tapper": "Taps things down",
+    "tapper-land": "Taps lands down",
+    "tapper-nonland": "Taps nonland permanents",
+    "tapper-permanent": "Taps any permanent",
+    "tax-attack": "Taxes attackers",
+    "temporary-reanimation": "Back for one turn",
+    "text-change": "Rewrites cards",
+    "theft": "Steals cards",
+    "theft-artifact": "Steals artifacts",
+    "theft-land": "Steals lands",
+    "theft-mass": "Steals a lot",
+    "theft-permanent": "Steals permanents",
+    "threshold": "Seven cards in your graveyard",
+    "token-versions-of-cards": "Cards that exist as tokens",
+    "tokenlink": "Tokens from damage",
+    "toll": "Profits from opponents' turns",
+    "torment": "Pay, discard or sacrifice",
+    "tormenting-voice": "Discard one, draw two",
+    "toughness-matters-self": "Its toughness matters",
+    "trample-counter": "Trample counters",
+    "trigger-from-graveyard": "Works from the graveyard",
+    "trumpet-blast": "Team attack boost",
+    "tuck": "Puts cards into libraries",
+    "tuck-outlet": "Hand back into library",
+    "turn-face-up-trigger-self": "Good when turned face up",
+    "tutor-card": "Finds any card",
+    "tutor-creature-dragon": "Finds Dragons",
+    "tutor-from-opponent": "Searches their library",
+    "tutor-land": "Finds lands",
+    "tutor-land-basic": "Finds basic lands",
+    "tutor-land-basic-forest": "Finds basic Forests",
+    "tutor-land-forest": "Finds Forests",
+    "tutor-land-mountain": "Finds Mountains",
+    "tutor-land-plains": "Finds Plains",
+    "tutor-land-swamp": "Finds Swamps",
+    "tutor-planeswalker": "Finds planeswalkers",
+    "tutor-to-battlefield": "Library to battlefield",
+    "tutor-to-top": "Finds a card for next turn",
+    "typal-choose": "Rewards a creature type",
+    "typal-share": "Shared creature types",
+    "unblockable": "Can't be blocked",
+    "undergrowth": "Creatures in your graveyard",
+    "unearth": "Unearth",
+    "unexile": "Back from exile",
+    "uninspired": "When things get tapped",
+    "unpreventable-damage": "Damage that can't be prevented",
+    "unprinted-token": "Unusual tokens",
+    "untapped-matters-self": "Better while untapped",
+    "untaps-self": "Untaps itself",
+    "upkeep-cost": "Costs something every turn",
+    "uril-ability": "Bigger for each Aura",
+    "utility-land": "Useful lands",
+    "utility-mana-rock": "Mana rocks that do more",
+    "vigilance-counter": "Vigilance counters",
+    "vivid": "Colors you have matter",
+    "voting": "Votes",
+    "ward": "Ward",
+    "werewolf-mechanic": "Werewolves",
+    "wheel-one-sided": "A new hand just for you",
+    "white-elephant": "Unwanted gifts",
+    "your-life-total-matters": "Your life total matters",
+    "zoo": "Different tokens at once"
+};
+function wishWords(t) {
+    if (WISH_WORDS[t]) return WISH_WORDS[t];
+    const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, many = s => /(s|x|ch|sh)$/i.test(s) ? (/s$/.test(s) ? s : s + 'es') : /[^aeiou]y$/i.test(s) ? s.slice(0, -1) + 'ies' : /(Elf|Wolf|Dwarf)$/.test(s) ? s.replace(/f$/, 'ves') : /(Equipment|Merfolk|Samurai|Kithkin|Ninja|Myr|Eldrazi|Phyrexian)$/.test(s) && !/Phyrexian$/.test(s) ? s : s + 's';
+    let m = /^(mv|power|toughness)(\d+)([+-])$/.exec(t); if (m) return m[1] === 'mv' ? (m[3] === '+' ? 'Costs ' + m[2] + ' or more' : 'Costs ' + m[2] + ' or less') : cap(m[1]) + ' ' + m[2] + (m[3] === '+' ? ' or more' : ' or less');
+    m = /^(type|kw|card|token):(.+)$/.exec(t); if (m) return m[1] === 'token' ? 'Makes ' + many(m[2]) : m[1] === 'kw' ? cap(m[2]) : many(cap(m[2]));
+    const s = t.replace(/-/g, ' '); m = /^typal (.+)$/.exec(s); if (m) return cap(m[1]) + ' synergy'; m = /^synergy (.+)$/.exec(s); if (m) return cap(many(m[1])) + ' matter'; m = /^gives (.+)$/.exec(s); if (m) return cap(m[1]); return cap(s);
+}
+const JOB_WORDS = { ramp: 'Mana', draw: 'Card draw', removal: 'Removal', wipes: 'Board wipe' };
+const WIN_WORDS = { 'empty-library': 'Wins with an empty library', 'alternate-win-condition': 'Wins the game', overrun: 'One big attack', 'extra-combat-phase': 'Extra combat', 'blood-artist-ability': 'Drains as creatures die', 'impact-effect': 'Damage as creatures enter' };
+const pickWhy = (x, asked) => { if (x.win && WIN_WORDS[x.win]) return WIN_WORDS[x.win]; const l = x.asks.filter(t => t !== asked).map(wishWords); return l[0] || x.shelf || JOB_WORDS[x.job] || ''; };
+// One card of a row: picture, price, name, + and why it is here
+function pickCardEl(x, c, o) {
+    const inDeck = o.inDeck(c), rc = forgeRankChip(c.edhrec_rank), why = pickWhy(x, o.asked), mate = x.mate;
+    return React.createElement("div", { key: x.name, className: 'syn-card pk-card ' + (inDeck ? 'in' : '') },
+        React.createElement("div", { className: "syn-img", onClick: () => o.onOpen(c) }, cardImage(c, 'normal') ? React.createElement(CardImg, { src: cardImage(c, 'normal'), alt: c.name }) : null),
+        React.createElement("div", { className: "syn-strip", "aria-hidden": true },
+            React.createElement("span", { className: "ss-left" }, rc ? React.createElement("span", { className: 'ss-rank' + (rc.gem ? ' gem' : (rc.staple ? ' staple' : '')) }, (rc.gem ? '\u2726 #' : '#') + rc.label) : null, mvBadge(c)),
+            Number.isFinite(priceValue(c)) && React.createElement("span", { className: "ss-price" }, priceLabel(c))),
+        React.createElement("div", { className: "syn-foot" },
+            React.createElement("span", { className: "syn-name" }, c.name),
+            React.createElement("button", { className: 'syn-add ' + (inDeck ? 'in' : ''), "aria-label": (inDeck ? 'Already in deck: ' : 'Add ') + c.name, onClick: e => { e.stopPropagation(); o.onAdd(c, x); } }, inDeck ? '\u2713' : '+')),
+        o.why === false ? null : React.createElement("div", { className: "pk-why" }, why ? React.createElement("b", null, why) : null, mate ? React.createElement("span", null, "works with " + mate.split(' // ')[0]) : null));
+}
+// The top of the Workshop: the best cards for the deck as it is now, and the staples of its colors. What you add stays where it is with its check mark; "New picks" asks again.
+function DeckPicks({ commander, deck, deckList, scout, budget, onAdd, onOpenDetail }) {
+    const ids = scout ? [] : Suggest.deckIds(deckList), sig = ids.join(), [got, setGot] = useState(null), [ask, setAsk] = useState(null), [mine, setMine] = useState(false), [n, setN] = useState(20), [busy, setBusy] = useState(true), [turn, setTurn] = useState(0), [slow, setSlow] = useState(false), used = useRef(sig), col = useCollection();
+    const owned = useMemo(() => { const s = new Set(); if (col && col.map) col.map.forEach(e => { const id = e.qty > 0 && Suggest.idOf(e.c); if (id) s.add(id); }); return [...s]; }, [col && col.rev]);
+    useEffect(() => {
+        let alive = true; setBusy(true); used.current = sig;
+        Suggest.ask('next', { lead: Suggest.idOf(commander), deck: ids, n, ask, only: mine ? owned : null }).then(async r => { if (!alive) return; if (!r) { setGot(false); return; } r.whole = await Suggest.cards(r.cards.concat(r.staples).map(x => x.name)); if (alive) { setGot(r); setBusy(false); } }).catch(() => { if (alive) { setGot(g => g || false); setBusy(false); } });
+        return () => { alive = false; };
+    }, [Suggest.idOf(commander), ask, mine, n, turn]);
+    useEffect(() => { setSlow(false); if (!busy) return; const t = setTimeout(() => setSlow(true), 5000); return () => clearTimeout(t); }, [busy, ask, mine, n, turn]);
+    if (got === false) return null; // no data (offline, or a commander newer than the data): the shelves below do the job
+    const has = c => { const k = cardKey(c); return !!(deck && deck.cards && deck.cards[k]) || cardKey(commander) === k; }, changed = !scout && got && sig !== used.current;
+    const o = { inDeck: has, asked: ask, onOpen: onOpenDetail, onAdd: c => { onAdd(c); haptic(); } }, row = l => { const y = l.map(x => [x, Suggest.seen.get(x.name)]).filter(p => p[1]); if (budget) y.sort((a, b) => priceValue(a[1]) - priceValue(b[1])); return y.map(([x, c]) => pickCardEl(x, c, o)); };
+    const short = (commander.name || '').split(',')[0].split(' //')[0], cards = got ? row(got.cards) : [], again = () => { setN(20); setTurn(t => t + 1); haptic(); }, count = scout ? 0 : (deckList || []).reduce((s, e) => s + (e.qty || 0), 0);
+    return React.createElement("div", { className: "pk" + (busy && got ? " busy" : "") },
+        React.createElement("div", { className: "synergy-section", id: "syn-sec-picks" },
+            React.createElement("div", { className: "synergy-section-head" },
+                React.createElement("span", { className: "synergy-section-title" }, scout ? 'Best cards for ' + short : 'Best for this deck'),
+                changed ? React.createElement("button", { className: "view-all pk-new", onClick: again }, "New picks") : null),
+            React.createElement("div", { className: "ws-why" }, scout ? 'Read from what ' + short + ' does. Start a deck and they change with every card you add.' : count > 1 ? 'Picked for ' + short + ' and the ' + count + ' cards you have so far.' : 'Picked for ' + short + '. They change as your deck grows.'),
+            got ? React.createElement("div", { className: "pk-wishes", role: "group", "aria-label": "What this deck looks for" },
+                React.createElement("button", { className: 'chip' + (ask ? '' : ' active'), "aria-pressed": !ask, onClick: () => { setAsk(null); setN(20); haptic(); } }, "Everything"),
+                owned.length ? React.createElement("button", { className: 'chip' + (mine ? ' active' : ''), "aria-pressed": mine, onClick: () => { setMine(!mine); setN(20); haptic(); } }, "Cards I own") : null,
+                React.createElement("button", { className: 'chip' + (ask === 'win' ? ' active' : ''), "aria-pressed": ask === 'win', onClick: () => { setAsk(ask === 'win' ? null : 'win'); setN(20); haptic(); } }, "Ways to win"),
+                got.wishes.filter(([t], i, l) => l.findIndex(x => wishWords(x[0]) === wishWords(t)) === i).map(([t, k]) => React.createElement("button", { key: t, className: 'chip' + (ask === t ? ' active' : ''), "aria-pressed": ask === t, onClick: () => { setAsk(ask === t ? null : t); setN(20); haptic(); } }, wishWords(t), k ? React.createElement("i", null, k) : null))) : null,
+            !got ? React.createElement(Skeletons, { n: 6, wrap: "synergy-rail", lines: 1 }) : cards.length ? React.createElement("div", { className: "synergy-rail" + (budget ? " budgeting" : "") }, cards) : got.whole ? React.createElement("div", { className: "syn-rail-msg" }, mine ? 'Nothing in your collection fits here yet.' : 'Nothing left to add here.') : null,
+            busy && slow ? React.createElement("div", { className: "syn-rail-msg" }, "This is taking longer than usual\u2026") : got && !got.whole ? React.createElement("div", { className: "syn-rail-msg" }, cards.length ? "Some cards didn't load." : "Scryfall didn't answer.", React.createElement("button", { className: "view-all", onClick: () => { setTurn(t => t + 1); haptic(); } }, "Try again")) : null,
+            got && got.more && cards.length ? React.createElement("button", { className: "pk-more", onClick: () => { setN(n + 20); haptic(); } }, "Show 20 more") : null),
+        got && !ask && !mine && got.staples.some(x => Suggest.seen.has(x.name)) ? React.createElement("div", { className: "synergy-section" },
+            React.createElement("div", { className: "synergy-section-head" }, React.createElement("span", { className: "synergy-section-title" }, "Staples in these colors"), React.createElement("span", { className: "synergy-section-sub" }, "what most decks play")),
+            React.createElement("div", { className: "synergy-rail" + (budget ? " budgeting" : "") }, got.staples.map(x => [x, Suggest.seen.get(x.name)]).filter(p => p[1]).map(([x, c]) => pickCardEl(x, c, Object.assign({}, o, { why: false }))))) : null);
+}
+// The short row on the deck itself: always up to date. A card you add leaves the row, the best new one takes its place.
+function NextForDeck({ commander, deck, deckList, onAdd, onOpenDetail, onMore }) {
+    const ids = Suggest.deckIds(deckList), sig = ids.join(), [row, setRow] = useState(null), keep = useRef([]);
+    useEffect(() => { keep.current = []; setRow(null); }, [Suggest.idOf(commander)]); // before the next one, which looks at keep
+    useEffect(() => {
+        let alive = true; const t = setTimeout(() => {
+            Suggest.ask('next', { lead: Suggest.idOf(commander), deck: ids, n: 40 }).then(async r => {
+                if (!alive) return; if (!r) { setRow(false); return; } const p = r.cards.slice(), s = r.staples.slice(), fresh = []; while (p.length) { fresh.push(...p.splice(0, 2)); if (s.length) fresh.push(s.shift()); fresh.push(...p.splice(0, 1)); }
+                const still = new Map(fresh.slice(0, 30).map(x => [x.name, x])), old = keep.current, stay = new Set(old.filter(x => still.has(x))), next = fresh.filter(x => !stay.has(x.name)), out = old.length ? old.map(x => stay.has(x) ? still.get(x) : next.shift()).filter(Boolean) : []; while (out.length < 12 && next.length) out.push(next.shift());
+                const all = Suggest.cards(out.concat(next).slice(0, 25).map(x => x.name)); if (out.some(x => !Suggest.seen.has(x.name))) await all; if (alive) { keep.current = out.map(x => x.name); setRow(out); }
+            }).catch(() => { if (alive) setRow(r => r || false); });
+        }, keep.current.length ? 650 : 0); return () => { alive = false; clearTimeout(t); };
+    }, [Suggest.idOf(commander), sig]);
+    if (row === false || row && !row.some(x => Suggest.seen.has(x.name))) return null; const has = c => !!(deck && deck.cards && deck.cards[cardKey(c)]);
+    return React.createElement("div", { className: "synergy-section pk pk-next" },
+        React.createElement("div", { className: "synergy-section-head" }, React.createElement("span", { className: "synergy-section-title" }, "Next for this deck"), React.createElement("button", { className: "view-all", onClick: onMore }, "All picks \u203a")),
+        row ? React.createElement("div", { className: "synergy-rail" }, row.map(x => [x, Suggest.seen.get(x.name)]).filter(p => p[1]).map(([x, c]) => pickCardEl(x, c, { inDeck: has, onOpen: onOpenDetail, onAdd: c => { onAdd(c); haptic(); } }))) : React.createElement(Skeletons, { n: 6, wrap: "synergy-rail", lines: 1 }));
 }
 // <<< CARD SCANNER
 // ============ PRINTINGS / VARIANTS SHEET ============

@@ -6890,7 +6890,8 @@ a filter for cards that produce mana; the playtest's cards too small to read on 
   Safari's engine 2.3 s and 0.8 s; the slowest 6 s or never, and 1.1 s. It takes no more computing than before.
 - **Pocket by pocket over a binder** (`pocket.cjs`, three pages, three runs each): 90 % of the cards read within 0.7 to 1.6 s (v8.88: 0.7 to 1.7 s), none that isn't on the page.
   Open: 2 of 27 are never taken, hazy ones in sleeves. The right name comes at almost every look, far ahead of the next (`gap` .35) and with a clear outline
-  (`edge` .98), but at .70 to .79, around the threshold of .76. The Page button reads them.
+  (`edge` .98), but at .70 to .79, around the threshold of .76. The Page button reads one of the two and
+  shows the other as not recognized.
 - **Every list of children needs keys where some come and go.** Without them this Preact hands the nodes of one `div` to another: the message strip took the
   open window with it (never live). `key: "toast"`, `key: "layers"`.
 - **Another copy while the first is still being looked up:** you are asked at once, not only once the first is in; a yes is kept (`later`, `sworn`), noted down in
@@ -6903,3 +6904,50 @@ a filter for cards that produce mana; the playtest's cards too small to read on 
 - **Filters:** "Produces mana" (`produces>0`, or by color, any or all, with or without lands); picked colors carry a check mark; sheets are no
   longer see-through.
 - The page itself is now a source file: `page.html` plus `parts/` make index.html (`build.py`); `apply.py` is gone.
+
+## v8.91 — 2026-12-30 — Suggestions that read your deck
+Asked by the owner: the smartest card suggestions for decks as they are being built, and proof that they get better for all commanders and not just some.
+
+**What is new on screen.** The Workshop opens with "Best for this deck" (20 cards, then 20 more as often as you like), the staples of the deck's colors below it, and
+the shelves sorted for this deck. The deck's Cards tab has a row "Next for this deck" until the deck has 100 cards. Every card says why it is there and which card of
+the deck it works with. The chips are the commander's wishes ("Goblins", "Ways to win"), and "Cards I own" picks from the collection. In the Workshop, what you add
+stays where it is until "New picks"; the row on the deck keeps itself up to date. The scouting report has the same picks for a commander without a deck.
+
+**Where it lives.** `parts/8-suggest.js` (`Suggest`, `DeckPicks`, `NextForDeck`, the words for the wishes) and the engine `makeSuggester` in
+`oracle-data/suggest/src/suggest.js`, which `build.py` puts into the page: the daily job there checks its new data with the very same engine. It all runs on the
+device, in a worker: no server, about a tenth of a second for a deck. The data (`oracle-data/suggest/`, 2.4 MB, 1.4 MB on the way, and about 60 KB for each commander) is
+loaded when the first deck with a commander is opened. Without it, or for a commander it doesn't know, the app looks as it did before.
+
+**How a card gets its place.** Every legal card is scored for this commander and this deck: how much it is played, what is written on it (Scryfall's community tags,
+types, keywords), which words go together (learned from official decks), what the deck still lacks (mana, cards, answers, its curve), and the commander's own shelves
+from the app's engine. For each of the 3,738 commanders there are 6 to 10 wishes besides (`notes.txt`: what its deck looks for, and what looks right and isn't). The
+fuller the deck, the more its own cards decide.
+
+**The order on the shelves** (`sort` in `suggestCore`). Well-known cards lead while the deck is empty; the fuller the deck, the more it decides: the value for this deck plus
+30 / (cards in the deck + 20) times how much the card is played. Lands, cards of the deck and cards the data doesn't know keep their places, the others are put in order
+around them. Cards that already stand on another shelf go last.
+
+**Does it get better?** Measured before it went live, 30 Dec 2026:
+- All 3,738 commanders, today's first 20 cards against the new ones, side by side without saying which is which, judged by AI readers: the new ones were better for 93 of
+  100. After repairs for 148 commanders, judged again: 96 of 100, 139 still worse.
+- Official decks with 15 cards hidden (none of these decks was used for learning): the next 40 suggestions hold 9 % of the hidden cards today and 22 % now with 20 cards
+  in the deck; 27 % with 45. Commanders without notes do about as well, so a new set needs nobody to write any.
+- The order on the shelves, judged blind on 240 shelves whose first five cards changed, half of them with 20 cards in the deck: 132 better, 27 the same, 81 worse (clearly
+  better 66, clearly worse 21). The first version, without "how much it is played", won only 106 to 85 and was thrown out. In official decks the first five of the
+  shelves hold 17 % of the hidden cards with 20 cards in the deck (before: 13 %) and 21 % with 45 (before: 14 %).
+- The limits: the judges are AI, official decks cover only 512 commanders, and lands are not suggested.
+
+**The data renews itself.** `oracle-data/suggest/build.mjs`, a step of the daily job: once a week, or the day after a new commander appears. It reads the shelves from the
+app's live page, so a change to the engine here reaches the suggestions with the next refresh. Check a change with `APP_PAGE=<test build> SUGGEST_OUT=<folder> node suggest/build.mjs --force`.
+
+**Good to know.**
+- "Ways to win" lists the kind the deck already has first: Laboratory Maniac beside Thassa's Oracle (a player's tip about Loki and Consecrated Sphinx).
+- Scryfall locks everybody on a connection out for half a minute after more than two searches a second. The Workshop's searches and the look for nicer artwork now stand
+  in one line (`Scry`): the picks and the shelves first, half a second apart, the artwork behind them, a second apart. Before, opening a deck sent seven artwork searches
+  a second, which alone could lock the app out, and the refused cards were kept as "no nicer art" for good (so every device now looks again, `ALT_KEY`).
+- If Scryfall refuses, the line waits and asks again (after 1.5, 6 and 24 seconds), and the picks say that it takes longer. If it stays away, they say so and offer to try
+  again. A single search that ends in an error is tried twice and doesn't hold up the others.
+- A deck's cards are looked up 25 at a time.
+- A page can stay open for weeks. The data of the last two refreshes stays on the site; after that, an open page goes over to the newest by itself.
+- Only Scryfall's free downloads and official deck lists were used. EDHREC's and Archidekt's terms don't allow fetching their pages by script.
+- Compare new ideas with the list people see (`suggest`), not with the plain order behind it (`order`).
