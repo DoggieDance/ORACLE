@@ -6803,3 +6803,103 @@ Card Kingdom's, and labeled so. Card Kingdom's prices and buylist: `oracle-data/
 
 **FIX in the hooks layer:** effect clean-ups never ran when a component went away (Escape kept calling closed panels; the camera would have
 stayed on). `options.unmount` now runs them. New effects can rely on it.
+
+## v8.90 — 2026-12-30 — Collection and Scan are tabs, a way out of everything, a cooler scanner, a better playtest, what untapping is worth
+Asked by the owner: a card opened from the collection couldn't be closed on the iPhone; Collection and Scan as tabs like Decks; the phone gets
+hot while scanning; no way to cast a commander in the playtest; the playtest "more capable, but only as capable as a playtest needs to be";
+a filter for cards that produce mana; the playtest's cards too small to read on a computer; Loki, Lord of Misrule tagged as a tap engine.
+- **The stuck card.** `-webkit-overflow-scrolling: touch` makes a scroller a stacking context on iPhones (and only there): a sheet opened inside
+  `.screen` lay under the tabs, its Done button with it. Everything that opens now lives at the top level of the app (`Layer` moves its nodes to
+  `.layers`), whatever opened it. The test tools imitate that Safari behaviour (`ios.cjs`), since no other browser shows it.
+- **What lies on top** (`Layers`): every sheet, dialog, menu, full view and the playtest registers while it is open. That gives the order on
+  screen, Esc, and the phone's own way back, which closes one thing at a time (`Back`: one history entry each) and never leaves ORACLE by
+  surprise. New views must use `Sheet`, `Dialog`, `BottomMenu`, `Page` or `useLayer`, never their own fixed box.
+- **Tabs:** Search, Deck, Decks, Scan, Collection, Market, News. On phones and tablets along the bottom, on computers at the side. The scanner is a
+  tab of its own and keeps its session; a full view leaves the tabs in reach.
+- **Heat.** Measured with a stand-in camera, share of one processor core, before and after:
+  | share of one core, phone held in the hand | v8.88 | v8.90 |
+  |---|---|---|
+  | empty table | 58 % | 18 % |
+  | a card lying there | 53 % | 26 % |
+  | a new card every 3 s | 67 % | 54 % |
+  (`HANDY=1 heat.cjs`, 30 Dec; the final build once more: 55, 52 and 67 % became 19, 29 and 56 %; on a stand 50, 50 and 64 % became 18, 23 and 49 %. The camera's own work isn't in these numbers.)
+  The scanner used to ask for 2560 x 1440, which an iPhone answers by filming in 4K at 30 pictures a second. It now asks for 1920 x 1080 at 24,
+  by Safari's own rules about a fifth of the points. Nothing is compared or read while the picture stays as it was, the big picture is only drawn
+  when a card is about to be read, and the camera goes off when something lies over it (20 s), nothing moves (90 s) or no card comes (4 min).
+  A tap or "Go on scanning" turns it on again. How warm a real phone gets has not been measured.
+- Cards held much closer than the frame (1.3 to 1.5 times) were often never read, also in v8.88: one more way of looking (`[1.35, 0]`).
+- **Playtest**, rewritten (`PtGame`, `PlaytestBoard`): a game is one plain value, every step makes a new one, Undo is the one before. Opening hand
+  with London mulligans (the first is free), Next turn untaps and draws, the commander in the command zone with its tax, instants and sorceries
+  go to the graveyard, cards enter tapped or with counters when their text says so without an "if", both faces of two-sided cards, the tokens the
+  deck's own cards make (`all_parts`), copies, counters, searching the library and looking at its top cards. No phases,
+  opponents or combat, on purpose. Leaving it keeps the game until the deck changes or the app is closed.
+- **The playtest on a computer or tablet** (`ptSizes`, classes `roomy` and `wide`): card sizes are worked out from the window and the number of cards, so that
+  all of them fit as large as possible (battlefield up to 250 px wide, hand up to 250, lands up to 170; before: 80 everywhere). In a wide window the lands lie
+  beside the battlefield and the buttons in the top bar. Phones keep the sizes of the style sheet. A card's menu shows it large, and pointing at a card
+  shows it larger still. `fits.cjs` checks 17 windows with 13 boards each: a zone may only scroll once its cards are at their smallest.
+  The collection's picture view shows cards as large as Search does from 1,200 px on (206 instead of 146).
+- **What untapping is worth** (`untapBuys`, engine). Every {T} ability used to bring the untap shelf, whatever a second use would do. Now the text of the
+  ability decides: `none` (the ability is a price paid once, turns the commander into something else, or changes the whole board the way Loki's does), `own`
+  (only on your own turn: no Seedborn Muse), `others` (once each turn: only untapping on other turns), `any`. Of 3,763 legal commanders 15 lost
+  the tag and the shelf and 48 the advice to untap on other players' turns; nobody else changed (`cens.cjs` compares all of them in 4 s).
+- **Loki, Lord of Misrule** (`BOARD_COPY_RE`): tags Board copy, Theft, Clones, Swap control, eight shelves of his own, plans and notes. He becomes a
+  copy himself, so there is no second use in a turn. The old notes were wrong about "whenever you cast a spell": that works on every copy, only "when
+  you cast THIS spell" doesn't. Consecrated Sphinx is worth becoming if you win by drawing (a player's tip). "Mana From Every Body" only takes cards
+  whose creature side makes the mana itself (`gate: creatureTapsForMana`): Scryfall's `o:` also finds the land on the back. Every card on his shelves
+  was read against its text: out went cheap spells that only draw under a condition (`drawsAnyway`), Replication Technique (your own permanents only),
+  Visions of Duplicity (only creatures you don't control) and Phantom Steed (a copy has no exiled card). `as` on a tag: what it counts as among
+  similar commanders.
+- **Found by a cold review of the playtest, all fixed:** after nine mulligans no hand could be kept; a card's name shows until its picture is there, and a
+  picture that failed is asked for again; the library search ignores accents, dashes and curly apostrophes (`setNorm`); looking at the top cards never
+  shows one more than you asked for; "Make a token" keeps its three usual tokens in place while the deck's own arrive; two-sided tokens turn over (one of
+  a pile), and loyalty, defense and lore belong to the side that has them; a finger that slides after a hold moves nothing underneath; "with a counter on
+  him/her"; the library is only shuffled if a card was taken out; the phone's way back leaves the choice of cards for the bottom, not the playtest; a deck
+  deleted on another device ends its playtest; on a computer the keyboard stays inside and returns to where it was. In the filters, "Leave out lands" no
+  longer drops the type picked above the results.
+- **The scanner could freeze for good** (also in v8.88): "Another one?" answered with yes while Scryfall took more than 2.5 s made one part of the screen
+  fail to draw, and with this Preact one such failure stops all drawing until the app is opened again. The cause is fixed, and a net in the hooks shim
+  (`options.__e`) now catches any such failure: that part stays as it was, everything else goes on.
+- **A fast look away over a plain table counted a card twice** (also in v8.88, about one swing in ten): the phone swings, the card slides out of the picture
+  within one look, the patches that changed look like a hand, and the next looks show an empty table. New rule (`doubt`): if nothing but a bare table shows
+  the moment the card is gone, and no hand was seen near it in the 2 s before, it was the phone, and you are asked. What tells a hand from a bare table is
+  `spotBare`: how much of the card's place looks like the table around it (91 to 100 % after a swing, 0 to 14 % under a hand). 47 recorded swings: 5 wrong
+  before, 0 now; all other recordings give the same result as before, to the line.
+- **On a playmat every copy was asked about once the phone had looked elsewhere, or a hand had covered half of the picture.** Two causes. (1) `slid` stayed even
+  if the very same spot of the mat was seen again without the card. With a pattern to go by that is proof: gone, whatever the phone did (`none`). (2) `sceneDiff`
+  takes the change of light from the medians of both pictures; with a hand over half of it, the median is the hand, nothing lined up any more, and it passed
+  for a swing of the phone. Now, if the light seems to have jumped by more than a fifth, "the same light" is tried as well, and what fits better counts.
+  In the scenes with a hand over the card on a mat: 12 of 36 copies laid on top were overlooked before, 0 of 32 now; single cards are counted without a question.
+- **Sweeping over a row of cards on a plain table counted one twice, if the phone looks slowly** (also in v8.88; 6 of 28 rows in Safari's engine on a busy PC).
+  The edges of the neighbouring cards that come and go left and right of the card passed for a hand. New: a column of changed patches as tall as the card, and
+  nothing above or below, is a neighbour (`row`), also while the card is still being read (`nextTo` in `card`); what comes into view on the side the picture
+  moves in from isn't a hand either (`came`), unless the card lies elsewhere in plain view while the rest stayed where it was: then somebody put it there, on a
+  pile for example (`off`); and "a different card in its place, nothing around it changed" proves nothing on a plain table, because in a row
+  one place looks like the next. 215 recorded changes of card in straight rows: 11 misread before, 0 now; 39 in crooked rows: 8 before, 0 now. The price: a row
+  that vanishes without a hand being seen is asked about, not counted.
+- **Two equal cards side by side, seen by a slow phone:** the second one was often overlooked (18 of 28 noticed). If the neighbour on one side is gone and there
+  is one on the other side now, while the same card lies in the middle, the phone has gone on to the copy beside it: 26 of 28 (`next`).
+- **If the phone stutters while a hand swaps two copies** (nobody looked for more than .9 s; usually .1 to .35 s pass), the second one passed unnoticed when the first had
+  only just been read: 7 of 44 in `stall.cjs`, none now. After such a gap between two looks (`gap`) you are asked (`late`), except when a window lay over the scanner (`pause`).
+- **A freshly laid card is read sooner, however it lies** (also in v8.88: usually 2 to 4 looks, but one card in twelve took up to 21, some unusual ones were never
+  read while they lay still; a copy taken away before that was missing without a word). Half of all looks went to where the LAST card had lain, and "straight
+  ahead" (up to 17 % off the middle) came up once in twenty. Now (1) if something lies there that wasn't on the bare table, its place, size and angle follow
+  from the comparison the counting makes anyway (`table.fresh`: one piece, shaped like a card, not reaching in from the edge), and the next look goes right
+  there; (2) else to an outline that was seen (`outline`), each spot once in nine looks (`tried`); (3) else by turns: the last spot, straight ahead, another way,
+  and mostly other ways once something has been lying there unread for a while (`odd`). A card read once and then lost from view (still in the hand) is looked
+  for straight ahead as well. `quick.cjs`, 32 cards, every other one far away, tilted, sideways or very close, 90 % read within: phone 1.4 s before, 0.6 s now;
+  Safari's engine 2.3 s and 0.8 s; the slowest 6 s or never, and 1.1 s. It takes no more computing than before.
+- **Pocket by pocket over a binder** (`pocket.cjs`, three pages, three runs each): 90 % of the cards read within 0.7 to 1.6 s (v8.88: 0.7 to 1.7 s), none that isn't on the page.
+  Open: 2 of 27 are never taken, hazy ones in sleeves. The right name comes at almost every look, far ahead of the next (`gap` .35) and with a clear outline
+  (`edge` .98), but at .70 to .79, around the threshold of .76. The Page button reads them.
+- **Every list of children needs keys where some come and go.** Without them this Preact hands the nodes of one `div` to another: the message strip took the
+  open window with it (never live). `key: "toast"`, `key: "layers"`.
+- **Another copy while the first is still being looked up:** you are asked at once, not only once the first is in; a yes is kept (`later`, `sworn`), noted down in
+  case the app is closed, and never counted twice.
+- **The right printing on a slow connection.** The first photo of a card could show an inner rectangle instead of its edge: with Sol Ring and other cards whose
+  art exists in a second frame, the inside of the one looks like the other. A merely fair match is now looked at once from farther away (`fair`, `aimed`),
+  a photo that doesn't line up well needs a second one that agrees, the best photo seen while waiting is compared as well (`late`), and the best candidates
+  stay among the 40 that are compared when more are brought in (`ahead`).
+- Pictures far down a list only load when they are near: Safari honours `loading: "lazy"` only if it stands before `src`.
+- **Filters:** "Produces mana" (`produces>0`, or by color, any or all, with or without lands); picked colors carry a check mark; sheets are no
+  longer see-through.
+- The page itself is now a source file: `page.html` plus `parts/` make index.html (`build.py`); `apply.py` is gone.
