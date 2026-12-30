@@ -6951,3 +6951,28 @@ app's live page, so a change to the engine here reaches the suggestions with the
 - A page can stay open for weeks. The data of the last two refreshes stays on the site; after that, an open page goes over to the newest by itself.
 - Only Scryfall's free downloads and official deck lists were used. EDHREC's and Archidekt's terms don't allow fetching their pages by script.
 - Compare new ideas with the list people see (`suggest`), not with the plain order behind it (`order`).
+
+## v8.92 — 2026-12-30 — A quicker Workshop
+Measured on the live v8.91 right after its release: the shelves came one after the other, each search waiting for the answer to the one before it. With the real Scryfall that is
+1.2 to 2 seconds for each shelf, up to 24 seconds for a whole Workshop. The tests hadn't shown it, because they answer from stored results. (v8.90 took 4 seconds, but asked so quickly that
+the second opening got the whole app locked out for half a minute.)
+
+**What changed.** Only the line all these searches stand in (`Scry` in `parts/8-suggest.js`) and the loop that fills the shelves.
+- One search starts every 520 ms, without waiting for the answers before it. That is as fast as Scryfall's rule of two a second allows. The answers are dealt in order, so every shelf shows the same
+  cards as before.
+- How many are on their way at once depends on the connection: a shelf is 115 KB, and the time it takes to flow in says whether five, two or only one. Simulated from 40 Mbit down to 0.08 Mbit, the picks,
+  the first shelf and the last one never come later than in v8.91.
+- Three places in the line: the picks first, then the shelves, and nicer artwork only when nothing else has been going on for a second and a half.
+- Refused: silence for 31 seconds, one more try, then the message with "Try again". A lost connection: a quick try after two seconds first (a refusal looks the same in a browser). After giving up, one search
+  at a time until an answer comes. One search that ends in an error is tried twice and holds up nobody.
+- The last 16 shelves are kept for two hours: the way back into the Workshop needs no search.
+- The rest of the app asks Scryfall by itself, as ever; the line sees that (`window.fetch` is wrapped for it) and falls silent, too, when one of those is refused. A search somebody types goes out at once
+  if nothing has started in the last half second. Long runs of lookups (prices for a big collection, a new device filling up) take turns with the Workshop, one of theirs and one of ours: the scanner's
+  chat found that a run of 40 lookups would otherwise have kept the picks waiting for 20 seconds. Now the picks come after about a second meanwhile, and the lookups take 27 seconds instead of 21.
+
+**Measured with the real Scryfall, 30 Dec 2026, phone size.** v8.91: Muldrotha 12.7 s, Chulane 11.6 s (10 shelves each). v8.92: Yuriko 8.5 s (15 shelves), Korvold 7.1 s (12); coming back 0.5 and 0.4 s, no search at
+all. Nothing refused.
+
+**Tested.** `line-test.cjs`: the line against a made-up Scryfall that locks out whoever asks too often, with a made-up clock, 12,000 random situations: every search ends, never two starts within half a second, silence
+after a refusal; also with runs of 40 lookups in between. It found one fault (a short loss of connection cut the waiting time after a refusal). The scanner's chat ran its own simulation with the real code of its
+lookups: 600 random mixes, all of them end, and a bunch of searches after a lost connection goes out one by one. `same-shelves.cjs`: the same cards on every shelf as in v8.91.

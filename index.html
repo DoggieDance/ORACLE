@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Oracle">
 <meta name="theme-color" content="#0a0b12">
 <title>Oracle — Commander Deck Builder</title>
-<meta name="oracle-build" content="v8.91 · 2026-12-30">
+<meta name="oracle-build" content="v8.92 · 2026-12-30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b12'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0c46a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f0da89'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2487,7 +2487,7 @@
 <body>
 <div id="root"><div class="boot-state">Loading Oracle…</div></div>
 <script>
-console.info('%cORACLE%c v8.91 \u00B7 2026-12-30', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
+console.info('%cORACLE%c v8.92 \u00B7 2026-12-30', 'color:#f0da89;font-weight:bold;letter-spacing:2px', 'color:#888');
 window.__oracleShowBootFailure = function (msg) {
   var r = document.getElementById('root');
   if (r && !window.__oracleMounted) r.innerHTML = '<div class="boot-state">' + msg + '<br>Pull down to refresh and try again.</div>';
@@ -19873,6 +19873,7 @@ function Skeletons({ n, wrap, lines }) {
 // Newest first. One entry per improvement run. The badge in the topbar shows
 // CHANGELOG[0].build and must always match <meta name="oracle-build">.
 const CHANGELOG = [
+    { build: 'v8.92', date: '2026-12-30', focus: 'ui', commander: 'all 3,738 commanders', summary: "A QUICKER WORKSHOP. The shelves fill about twice as fast, and when you come back to the Workshop everything is there at once. When the card database is busy, ORACLE waits until it is free again and then carries on by itself." },
     { build: 'v8.91', date: '2026-12-30', focus: 'engine', commander: 'all 3,738 commanders', summary: "SUGGESTIONS THAT READ YOUR DECK. The Workshop now opens with the best cards for the deck as it is, and a row on the deck itself shows what to add next. Both change with every card you add. Each card says what it does for this deck, and which of your cards it works with. Tap what the deck is looking for to see only that: Goblins, card draw, Ways to win, or Cards I own, which picks from your collection. The staples of your colors have a row of their own, so they no longer crowd out the cards made for your commander. The shelves below are sorted for your deck, too." },
     { build: 'v8.90', date: '2026-12-30', focus: 'ui', commander: '—', summary: "COLLECTION AND SCAN ARE TABS NOW, next to Decks, and on a phone the tabs sit at the bottom, where your thumb is. Everything that opens has a button to close it, and your phone's own way back closes it too. FIX: on iPhones, a card opened from your collection couldn't be closed. A COOLER SCANNER: scanning takes far less work, and the camera rests when nothing is scanned for a while. Cards are read sooner, however they lie: crooked, sideways, close or far away. It counts more reliably when you move the phone fast, and on a playmat it asks Another one? far less often. FIX: on a slow connection, the scanner could stop for good after you said yes to Another one? It now asks right away, even while the first card is still being looked up, and it finds the right printing more often. A BETTER PLAYTEST: cast your commander from the command zone (2 more each time), keep or mulligan your opening hand, and let Next Turn untap and draw. Make tokens, add counters, search your library, look at its top cards, and undo anything. Hold a card, or right-click it, for all you can do with it. On a computer the cards are now large enough to read and grow with the window. BETTER SUGGESTIONS: the Workshop no longer offers untappers to commanders who gain nothing from them. Loki, Lord of Misrule gets creatures worth becoming instead, and ways to steal, clone and trade for the best creature on the table. NEW SEARCH FILTER: cards that produce mana, in any color or the ones you pick." },
     { build: 'v8.88', date: '2026-12-29', focus: 'ui', commander: '—', summary: "NEW: YOUR DECKS AND CARDS ON EVERY DEVICE. Tap the person icon and create an account: your decks, card lists and collection go into it, and what you change on one device shows up on the others a moment later. Without an account everything stays on this device, as before. SCAN YOUR CARDS. Tap Scan cards on the home page and hold a card in front of the camera. ORACLE recognizes the card and its exact printing, then shows its price at TCGplayer, Card Kingdom and Cardmarket, and what Card Kingdom pays for it. Switch to Add cards and each one goes into your collection as you show it. A WHOLE BINDER AT ONCE. Choose as many photos as you like, each with as many cards as you like: binder pages, an open binder, cards laid out on a table. ORACLE reads them all, shows what it found page by page, asks about the few it isn't sure of, and adds everything with one tap. YOUR COLLECTION (in the Decks tab) keeps the exact version of every card: printing, artwork, finish, condition and language. Open a card's printings to see which of its arts you own and which you're missing. It imports lists from Moxfield, ManaBox, Archidekt, Deckbox, Dragon Shield and TCGplayer, and shows what your cards would sell for. A deck's Shop tab now knows which cards you already own. AS MANY DECKS AS YOU LIKE: a device used to be full after about nine decks. That limit is gone, and a search box finds a deck by its name, its commander or any card in it. FIX: Esc closes one panel at a time again." },
@@ -23745,14 +23746,16 @@ function SynergyOverlay({ onViewAll, commander, deck, deckList, onClose, onAdd, 
         // keeps its fetched page and its pool total so a starving shelf can take a card back
         // from a shelf that can spare it. Fetch and display order are both unchanged.
         const pageOf = [], poolOf = [], dealtOf = [];
+        // v8.92: every shelf's search stands in the line from the start, and the line sends one each half second. Before, a shelf's search waited for the answer to the one before it.
+        // The answers are dealt in order, as ever.
+        const asked = descriptors.map(sec => { const a = Scry.search(API + '/cards/search?q=' + encodeURIComponent(sec.q) + '&order=edhrec&dir=asc&unique=cards', { shelf: true, still: () => alive }); a.catch(() => { }); return a; });
         async function run() {
             for (let i = 0; i < descriptors.length; i++) {
                 if (!alive) return;
                 const sec = descriptors[i];
                 let cards = [], status = 'done';
                 try {
-                    const url = API + '/cards/search?q=' + encodeURIComponent(sec.q) + '&order=edhrec&dir=asc&unique=cards';
-                    const res = await Scry.search(url, { still: () => alive }); // v8.91: in one line with the picks, and asked again if refused
+                    const res = await asked[i];
                     if (res.ok) {
                         const data = await res.json();
                         // v7.17 — lead-type ordering is applied to the WHOLE fetched page, before
@@ -23807,7 +23810,7 @@ function SynergyOverlay({ onViewAll, commander, deck, deckList, onClose, onAdd, 
                 }
                 if (!alive) return;
                 setSections(prev => prev.map((p, idx) => idx === i ? Object.assign({}, p, { status: status, cards: cards }) : p));
-                await new Promise(r => setTimeout(r, 150));
+                await new Promise(r => setTimeout(r, 30)); // time to draw
             }
         }
         run();
@@ -27742,25 +27745,57 @@ function makeSuggester(bin, model) {
 }
 const shelfFile = oid => String(parseInt(String(oid).slice(0, 2), 16) >> 1).padStart(3, '0');
 // ============ PICKS FOR THIS DECK ============
-// One line for the searches that can wait their turn. Scryfall allows two a second and then refuses everything for half a minute, so the picks and the Workshop's shelves go one after
-// the other, and the look for nicer artwork (calm) waits behind them. What was refused is asked again a little later (a refusal can also arrive as a plain network error). Once nothing
-// helped, the next ones ask only once, until an answer comes. still: is anybody waiting for it? -> the answer, whatever it says, or an error if there was none
+// Every search for the picks, the shelves and nicer artwork stands in this line. Scryfall takes two searches a second (scryfall.com/docs/api/rate-limits). Whoever asks more often
+// is shut out for half a minute, and asking again in that time makes it longer. So: one start every half second, without waiting for the answers before it.
 const Scry = (() => {
-    const lanes = [[], []], nap = ms => new Promise(r => setTimeout(r, ms)); let busy = false, last = 0, down = false;
-    const once = async url => { const c = new AbortController(); let late = false; const t = setTimeout(() => { late = true; c.abort(); }, 15000); try { return await fetch(url, { headers: HEADERS, signal: c.signal }); } catch (e) { return { status: late ? 504 : 0 }; } finally { clearTimeout(t); } };
-    const drive = async () => {
-        if (busy) return; busy = true;
-        while (lanes[0].length || lanes[1].length) {
-            const gap = last + (lanes[0].length ? 520 : 1100) - Date.now(); if (gap > 0) { await nap(Math.min(gap, 200)); continue; } /* somebody with a better place may have come */
-            const lane = lanes[0].length ? lanes[0] : lanes[1], j = lane.shift(); if (j.still && !j.still()) { j.no(new Error('left')); continue; } if (navigator.onLine === false) { j.no(new Error('offline')); continue; }
-            last = Date.now(); const r = await once(j.url), s = r.status, own = s >= 500; if (s && s !== 429 && !own) { down = false; j.yes(r); continue; }
-            // refused, or no way through: that goes for everybody and lasts half a minute, so all wait. An error or no answer in time is this one search's trouble: once more, then the next one
-            if (own ? j.k > 0 : down || j.k > 2) { if (!own) down = true; j.no(new Error('Scryfall ' + s)); continue; }
-            lane.unshift(j); await nap([1500, 6000, 24000][j.k++]);
-        }
-        busy = false;
+    const GAP = 520, MOST = 5, SHUT = 31000, lanes = [[], [], []] /* picks, shelves, artwork */, kept = new Map(), send = window.fetch.bind(window);
+    const others = []; let last = 0, theirs = false, loud = 0, hold = 0, since = 0, round = 0, flying = 0, n = 0, timer = 0, wide = 1;
+    // an answer can be handed out again: each time with a list of its own, because the shelves sort theirs
+    const answer = (ok, status, data) => ({ ok, status, json: async () => data && Array.isArray(data.data) ? Object.assign({}, data, { data: data.data.slice() }) : data });
+    // a shelf is 115 KB on the way. How long that takes says how many may be under way at once: on a weak mobile connection one after the other, or all of them come late
+    const once = async (url, shelf) => {
+        const c = new AbortController(); let late = false, t; const limit = ms => { clearTimeout(t); t = setTimeout(() => { late = true; c.abort(); }, ms); }; limit(20000);
+        try { const r = await send(url, { headers: HEADERS, signal: c.signal }); if (!r.ok) return answer(false, r.status, null); limit(40000); const from = Date.now(), data = await r.json(), took = Date.now() - from; if (shelf) wide = took < 800 ? MOST : took < 3000 ? 2 : 1; return answer(true, r.status, data); }
+        catch (e) { if (late) wide = 1; return answer(false, late ? 504 : e instanceof SyntaxError ? 502 : 0, null); } finally { clearTimeout(t); }
     };
-    return { search: (url, o) => new Promise((yes, no) => { lanes[o && o.calm ? 1 : 0].push({ url, yes, no, still: o && o.still, k: 0 }); drive(); }) };
+    const back = j => { const l = lanes[j.lane]; let i = 0; while (i < l.length && l[i].n < j.n) i++; l.splice(i, 0, j); };
+    const drop = why => lanes.forEach(l => l.splice(0).forEach(j => j.no(new Error(why))));
+    // turned away: silence for everybody. If Scryfall didn't say so itself it may be the connection, so one quick try first
+    const shut = told => { since = Date.now(); hold = Math.max(hold, since + (told || round ? SHUT : 2000)); };
+    const fly = async j => {
+        const t = last = Date.now(); theirs = false; if (j.lane < 2) loud = t; flying++; const r = await once(j.url, j.lane === 1), s = r.status; flying--; if (j.lane < 2) loud = Date.now();
+        if (s === 429 || !s) {
+            if (t < since) back(j); // it was on its way when the door closed
+            else if (round > 1) { round = 1; hold = 0; j.no(new Error('Scryfall ' + s)); drop('Scryfall ' + s); } // whoever tries again goes alone, until an answer comes
+            else { shut(s === 429); round = Math.max(round + 1, s === 429 ? 2 : 1); back(j); }
+        } else {
+            if (t >= since) round = hold = 0;
+            if (s >= 500 && !j.k++) back(j); // this one search's trouble: once more, and the others go on
+            else if (s >= 500) j.no(new Error('Scryfall ' + s));
+            else { if (j.lane === 1 && (r.ok || s === 404)) { kept.set(j.url, { r, at: Date.now() }); if (kept.size > 16) kept.delete(kept.keys().next().value); } j.yes(r); }
+        }
+        pump();
+    };
+    const pump = () => {
+        clearTimeout(timer); for (const l of lanes) for (let i = l.length; i--;) if (l[i].still && !l[i].still()) l.splice(i, 1)[0].no(new Error('left'));
+        const k = lanes.findIndex(l => l.length), now = Date.now(), can = k >= 0 && k < 2 && now >= hold && flying < (round ? 1 : k ? wide : MOST); // can: a pick or a shelf could go now
+        while (others[0] && others[0].gone) others.shift(); if (others.length && !(theirs && can)) { const wait = last + GAP - now; if (wait > 0) timer = setTimeout(pump, wait); else { last = now; theirs = true; others.shift().go(); pump(); } return; }
+        if (k < 0) return; if (navigator.onLine === false) { drop('offline'); return; }
+        if (flying >= (round || k === 2 ? 1 : k ? wide : MOST)) return; // the next answer comes back here
+        const wait = Math.max(hold, last + GAP, k === 2 ? Math.max(last, loud) + 1500 : 0) - Date.now(); if (wait > 0) { timer = setTimeout(pump, wait); return; }
+        fly(lanes[k].shift()); pump();
+    };
+    // The rest of the app asks by itself (what somebody types, prices for the whole collection). Its searches go out at once if nothing has started in the last half second; else they take turns with
+    // the line's own, one of theirs and one of ours, so that neither waits until the other is finished. A closed door doesn't hold them back, only each other: they find out for themselves.
+    const counts = /^https:\/\/api\.scryfall\.com\/cards\/(search|named|random|collection)/;
+    window.fetch = function (u, o) {
+        const args = arguments; if (!counts.test(typeof u === 'string' ? u : u && u.url || '')) return send.apply(null, args);
+        const go = () => { const p = send.apply(null, args); p.then(r => { if (r.status === 429) shut(true); }, e => { if (!e || e.name !== 'AbortError') shut(false); }); return p; }, sig = o && o.signal || u && u.signal;
+        if (sig && sig.aborted) return send.apply(null, args);
+        return new Promise((yes, no) => { const j = { go: () => { if (sig) sig.removeEventListener('abort', j.off); go().then(yes, no); }, off: () => { j.gone = true; no(sig.reason || Object.assign(new Error('aborted'), { name: 'AbortError' })); } }; if (sig) sig.addEventListener('abort', j.off, { once: true }); others.push(j); pump(); });
+    };
+    // calm: for the look of things, only when nothing else is going on. shelf: after the picks; the last 16 are kept, so the way back into the Workshop takes no time. still: is anybody waiting for it?
+    return { search: (url, o) => { const had = o && o.shelf && kept.get(url); if (had && Date.now() - had.at < 72e5) return Promise.resolve(had.r); return new Promise((yes, no) => { const lane = o && o.calm ? 2 : o && o.shelf ? 1 : 0; lanes[lane].push({ url, yes, no, lane, n: ++n, k: 0, still: o && o.still }); pump(); }); } };
 })();
 // suggestCore runs beside the page, in a worker (on the page itself where there is none). It loads the published data once, picks cards for a deck and says why each is there.
 function suggestCore(base) {
