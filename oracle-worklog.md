@@ -6667,3 +6667,139 @@ keyed by the full "A // B" name, so they were silently skipped — not even coun
 front half index the card, and any parsed line still unmatched is pushed to notFound. Also: added cards move to the end of their
 Cards That Do This row again (user preferred that; what they disliked was the Odin's highlight and screen chasing the card,
 fixed in the Odin app: coming back restores the scroll and puts the highlight on the same spot).
+
+## v8.88 — 2026-12-29 — NEW: card scanner and collection
+Requested by the user: scan owned cards into a collection and see what they are worth on TCGplayer and elsewhere; later the same day: take in
+many photos at once, each with many cards, to do a whole binder in one go.
+
+**Where things are.** All of it sits in index.html between `// >>> CARD SCANNER` and `// <<< CARD SCANNER` (styles: `.scan-*`, `.sh-*`, `.col-*`, `.pg-*`, `.ph-*`, `.en-*`):
+`Collection` (the store), `ScanEngine` (workers), `ScanJobs` (one job per recognized card), `ScannerOverlay`, `Photos` with `PhotoLayer`, `PhotoSheet` and `PhotoPage` (photos),
+`CollectionScreen`, `CollectionImport`, `SellSheet`, `EntrySheet`. `<script id="card-eye">` is the recognizer, a copy of `scan/core.js` in the
+oracle-data repo: CHANGE BOTH TOGETHER.
+
+**Recognition** runs on the device in Web Workers. Find the card's edges, straighten it to 72x100, 1,072 local features, a trained
+projection to 128 numbers, nearest of ~70,700 looks (`oracle-data/scan/cards-<date>-<hash>.bin`, 12.6 MB, named by meta.json, kept in the
+Cache API). Then `which()` lines the photo up with Scryfall's pictures of the printings that share the art and compares only the places
+where those differ (set symbol, collector line). Unsure answers are stored with "Check printing", never silently.
+- Measured on simulated shots (`oracle-data/scan/bench*.mjs`): right card in 94.5% of single frames (the loop needs two that agree); right
+  printing for 97% of the cards; when it says it is sure, 0 of 551 were wrong (2 of 527 with the card only 110 px wide).
+- Never tried on a real iPhone or with a real camera feed: tests used a fake camera, Safari's engine on Windows, and licensed photos.
+
+**Photos** (`Photos`, always mounted as `PhotoLayer`; `findAll` in the recognizer). Any number at once: the picker (`#photo-files`), photos dropped onto
+the window, or the scanner's Page button, which adds what the camera sees and stays open for the next page.
+- `findAll`: one card is found wherever four edges make one. Its corners tell how the page lies, so the whole photo is laid flat; every other card is
+  then upright and as large as the first. Look beside each card found, then at whatever is left, then at cards lying another way. The more cards,
+  the better the page is known. `sure()` decides what counts as a card: the lead over other names tells more than the match itself, and without an
+  outline (`rim`) it is cloth or wood. `arrange()` finds rows, columns and the two halves of an open binder.
+- They are read in workers of their own (`team.page0`…: one on phones, up to three on computers), while you do something else. The screen stays on.
+- A photo has slots: `card`, `miss` (an outline nobody could read), `back`, `free` (an empty pocket). `pages` says which slot sits in which pocket.
+- Photos stay on the device (IndexedDB `oracle_photos`: `photos` = what is known, `bits` = pictures) until they are added or removed. After a reload
+  they are back with everything you decided; one that was not read yet is read then. One that failed twice is not tried again by itself.
+- `twins`: the same page photographed twice, or two photos that overlap. Three different cards or more must lie the same way from one another in both.
+  They count once, and the photo says so ("Count them"). `before`: a card the scanner had added by itself while it looked at the page isn't counted again.
+- `parted` puts the list right whenever photos leave it, and after a restart. A card said to count in another photo (`dup`, there as slot `nr`) must do so there, or in
+  one that was added (`oracle_photos_added`); otherwise it counts here again. The photos are gone through one after the other (`later`), and `root` follows a card
+  to where it really counts, so two never wait for each other: with one page in four photos, removing one used to turn 9 cards into 0.
+- A photo that stayed on the list because it could not be read knows the ones that were added meanwhile (`than`): Try again doesn't count their cards twice.
+  Only as long as Oracle stays open; after that the line "already in your collection" is all there is. `too`: you said it counts all the same.
+- `node mem.cjs random` in the test folder plays thousands of random sequences of all this in memory: 1 of 9,000 went wrong at last.
+- The scanner's own copies (`claims`, `s.by`) are handed back when their photo leaves, and looked for in the others.
+- The same photo picked again is known by its content (`sign`): a phone gives it a new date each time and may call every photo image.jpg.
+- `mine`: cards you have already are pointed out, and can be left out together. "Adding as" sets finish, condition and language for all: a photo can't tell a foil.
+- Adding is one step of the collection (`ScanJobs.putAll`), so Undo takes all of it out and brings the photos back. Printings that are still being
+  compared are corrected in the collection when they are known.
+- Photos in which nothing was read stay on the list after Add, so that no page is missed without a word.
+- Another window that has added the same photos is noticed (`addAll` looks whether they are still kept): only what is new here is added.
+- Little notes in localStorage are written at once and stand if Oracle is closed the next moment: `oracle_photos_left` (added or removed, must not come back),
+  `oracle_photos_now` (being read; one that brings a phone down twice waits for "Try again"). Pictures leave memory as soon as they are stored and compared.
+- What you decide is stored at once (`keep(p, 0, 1)`), as Oracle may be closed right after. Two windows with the same photos: whoever reads one first, the other takes
+  over what was found (`other`).
+- `Shot`: pictures of empty pockets and unread cards come from the device when they get near the screen, with one read for each photo (`bits`).
+- `loadRef` alone decides which pictures of printings the comparing worker keeps (`drop`), and the worker says what it is missing (`gone`). When both sides
+  threw out old ones by themselves, a third of 200 comparisons lacked pictures without anybody noticing (`b6.cjs sheets`).
+- A version is only settled when its pictures have come. Without a connection it waits (`study`), and nothing is guessed.
+- Measured with made-up photos (`oracle-data/scan/bench-binder.mjs`): 902 of 953 cards read (94.6%), 1 wrong. Per kind: straight 90 of 90, by hand
+  89 of 90, slanted 89 of 90, open binder 177 of 180, sideways 86 of 90, sleeved 86 of 90, tables 80 of 80, glare all over 56 of 90. Rows and columns are
+  right nearly always. In the app (`b1.cjs`): 71 of 77 cards, no wrong name, 70 right printings, and none of the 64 it was sure of was wrong.
+  40 photos with 355 cards took 74 s to read and 88 s until every version was known, on a computer; adding them takes 0.1 s, and their pictures
+  take no memory by then (0.3 MB for the little ones).
+
+**The watching loop** (in `ScannerOverlay`). A card counts once. The next one of the same name counts as another copy only if the first is
+certainly gone, otherwise you are asked "Another one?"; meanwhile `job.twin` finds out that copy's own printing. A same-named card with other art
+in its place counts by itself (`ScanJobs.differs`). If the first copy isn't in the collection yet, the question waits for it (`job.later`).
+- "Certainly gone" is decided by `tableKeeper`, on the whole camera picture shrunk to 54 pixels across. The phone in your hand drifts, so
+  `sceneDiff` lines two such pictures up first (move, zoom, turn, light) and then says what changed around the card's spot and in it. Gone means:
+  nothing around it changed and the card is missing, or its spot looks as the bare table did before. An arm always changes something around the card.
+- Did a hand take it, or did the phone turn away? `cardIn` finds the card by its pattern even when it is half out of the picture. Slid out of view
+  without a hand = still lying there (`table.there`): coming back to it asks. On a table without any pattern only a hand that was seen will do.
+  A hand must have been there within the last 0.6 s (`arm`), or a slow phone takes the start of a sweep for one.
+- `follow` keeps track of the card from look to look. The same name at a place it did not move to is the copy lying beside it: asks.
+- A copy laid right on the first looks like nothing happened. So the keeper remembers how the card lay undisturbed (`refs`, `idle`) and asks when something
+  came near and left again (`reach`), when the card has shifted on the table (`shift`; seen twice in the same place, and only if it had been lying
+  still: a card held up in the hand moves against the background all the time), or when the rim of the card below peeks out for good.
+  On a bare table two pictures sometimes line up wrongly, and what is off then is right at the card: there a hand has to reach farther out.
+- `vacant`: a quick swap on a slow phone leaves one single look at the empty table. Too little to count the next copy by itself, enough to ask. Before, such a
+  swap went by without a word: 7 of 12 with looks that take 350 ms, now next to none (`fast.cjs slow=300`).
+- `held`: on a plain table, swinging the camera away leaves a smear of the card for one look, just like a hand. What is seen for a single look is no proof there:
+  asks. Real hands stay longer, and a phone that looks often enough (every 0.2 s) sees them twice. A slower one counts as before, or quick swaps would all be asked about.
+- `plain`: hard to read, but lying there plain to see. That is not "hidden", so it does not lead to a question.
+- On a pile, black edge on black edge, the outline of the whole pile used to win. After two looks with an outline but no card, `read` tries 30 more
+  outlines (`more`): loose piles went from 95 to 97%, as good as a single card, and still none of 900 playmat views is taken for a card.
+- The small picture is averaged by hand (`look`): Safari's engine shrinks so coarsely that a quiet table seemed to change.
+- Was that a hand, or the phone? The outline of the card tells how the phone moved (`ride`: move, zoom, turn), so the two pictures can be lined up
+  before they are compared. `shaken`: everything is different, or blurred: that was the phone, a hand covers a part and the rest stays as it was.
+  `swung`: the phone has moved a good deal since, and a few pieces that don't fit prove nothing. A look at a completely different view proves nothing either.
+- A turned-over card in between (`table.turned`) and a sweep of the arm between two looks count as a hand; the same card seen again beside its old
+  place while nothing else moved (`follow` = -1) is another copy.
+- A view in which nothing can be read for 3 seconds may be a whole page: "Several cards? Tap Page." takes turns with the other hints, and the button lights up.
+- Measured with cards on a pretend table in front of a hand-held camera, in Chrome and Safari's engine, phone and desktop layout, plain tables and playmats
+  (`hands.sh`): of 185 scenes 110 were counted right, 73 asked about, 2 counted twice, none missed without a word. Both were the camera swung away and back within a
+  second over a plain table, before `held`. Such swings alone: wide layout 15 of 29 counted twice before, 1 of 23 since; phone layout 3 of 28 before, 3 of 34 since
+  (this computer looks more slowly than a phone when several tests run). Quick swaps of copies (`fast.cjs`): with a look every 0.35 s 24 counted, 8 asked about,
+  none missed; with only one every 0.6 s 5 of 48 went by without a word, as no look saw the table empty.
+  The exact printing was right in 24 of 24 positions (`t15.cjs`). Never tried with the camera of a real phone.
+- What is believed (`SCAN`): 0.88 and better, or from 0.76 on with a clear lead over other names AND the outline of a card (`edge`). Without the
+  outline 2 of 5,600 bare tables were taken for a card; right but weak readings have one (0.36 and up, bare tables 0.1 to 0.32).
+- The ordinary card back is in the data as a card of its own (`r.back`): never added, "That's the back. Turn the card over." Seen between two
+  looks at the same card, you are asked whether it is another one.
+- `SCAN.twin`: a card that looks just like one of another name (some tokens, "Unknown Event" cards) is always marked "Check printing".
+
+**Collection** (IndexedDB `oracle_collection`: `cards`, `meta`, `base`) is separate from the decks.
+- Every change is a step: noted in localStorage (`oracle_col_step_*`), shown at once, written in one transaction, note removed. Steps have
+  ids, so none is applied twice; several windows can work on it at once. Undo is a step as well.
+- `paid` is the average price paid, `pn` for how many copies it is known (absent = all). `p0` is what it was worth when added.
+- Clear and Replace keep the old list for 30 days (`bins`, `bin:<id>`): "Bring back N cards" under More.
+- Cards still waiting for Scryfall are noted too (`oracle_scan_wait_*`) and picked up by the next window if Oracle is closed.
+- `ownedFor(deck, key)` makes "owned" in a deck follow the collection unless the deck says otherwise.
+- An entry is one version: printing, finish, condition, language. `CARD_VERSION` lists what is kept to know it by, under Scryfall's own names, on
+  the device, in the account and in the export. `artOf(card)` is the artwork (both sides of a two-sided card), `versionOf(card)` its look in words.
+- `askScryfall(url, signal)` asks again when Scryfall refuses (429s reach a page as plain network errors). Use it for single questions, `ScanEngine.lookup` for lists of cards.
+- `versionsIn` and `ArtStrip` (top of Printings): which arts of a card are owned, which are missing. `PrintGroups`: cards owned in several printings.
+- If Scryfall gives a printing another id, `renew` finds it by set and number and moves the entry, as long as card and art are the same.
+
+**Accounts** (`SavedCards`, `Cloud`, `Account*`; rules and setup in `cloud/`). Firebase sign-in and a Realtime Database, spoken to directly over
+HTTPS. While `CLOUD` is empty there are no accounts and nothing of this shows or runs. The project is `oracle-b3ef8`, on the free plan, in the owner's Google account.
+- An account has two parts, `c` (one record per collection entry) and `d` (one per deck or card list). Each counts its changes; a write takes
+  the next number and is refused if another device took it first. So every device pulls "all after n", merges, then sends.
+- Merging is three-way against `base`, what the account last said. Copies in the collection add up (two devices adding one each: two more).
+  In a deck the side that changed something decides, card by card; a deck deleted on one device but edited on another stays.
+- A batch is written down before it is sent and repeated word for word until its fate is known (`dev/<device>` holds the last one that got in).
+- A deck that is merely missing here comes back from the account. Only `Cloud.drop(key)` deletes one for good: call it wherever a deck or list is deleted.
+- Deck records name their cards by id; the details come from Scryfall. New prices or names are no change and are never sent.
+- A new device shows the collection at once and then its decks one by one, newest first, as their cards arrive from Scryfall (`Cloud.S.way`).
+- Signing out drops what is still on its way in as well (`ScanJobs.wipe`, `Photos.wipe`), and says so before. Cards still being looked up used to turn up in the emptied collection.
+- The same copies corrected on two devices are the same copies: `moved` in the collection's `cloud` note remembers where they went.
+
+**Decks on the device** (`DeckStore`, database `oracle_decks`). They used to share localStorage's 5 MB; nine full decks filled it. Now a deck is
+one record that names its cards, and what a card says is kept once however many decks play it. 300 full decks open in a quarter second.
+- `loadDecks()` and `loadLists()` give what is saved, `saveDecks`/`saveLists` save what changed. The app starts once `DeckStore.open()` is through.
+- A change is noted in localStorage (`oracle_deck_step_*`) until it is on disk. Other windows follow over a `BroadcastChannel`.
+- `oracle_decks_v1` from earlier versions is brought over at the first start and deleted at the second. Anything that writes it is taken in too.
+- `findDecks` (search box from ten decks on): by deck name or commander, then the decks that play a card of that name.
+- `SavedCards` folds a card (5,500 to 1,300 characters). A field the app starts to use must be taken out of its `SKIP` list.
+
+**Prices.** One number everywhere: Scryfall's `usd` (TCGplayer market). "from $X" comes from our daily file; without a TCGplayer price it is
+Card Kingdom's, and labeled so. Card Kingdom's prices and buylist: `oracle-data/ck/<2 hex>.json`, made daily by `cardkingdom.mjs`.
+
+**FIX in the hooks layer:** effect clean-ups never ran when a component went away (Escape kept calling closed panels; the camera would have
+stayed on). `options.unmount` now runs them. New effects can rely on it.

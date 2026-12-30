@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "u": {
+      "$uid": {
+        // Everyone reads and removes only their own things. Changes come in numbered steps: `rev` goes up by exactly one,
+        // and every record written carries that number. A device that has not seen the latest step is refused and looks first.
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+        "rev": {
+          "$part": {
+            ".write": "auth != null && auth.uid === $uid && newData.val() === (data.exists() ? data.val() + 1 : 1)",
+            ".validate": "$part === 'c' || $part === 'd'"
+          }
+        },
+        // The last batch each device got in, so a lost answer is never sent twice.
+        "dev": {
+          "$dev": {
+            "$part": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "($part === 'c' || $part === 'd') && newData.isString() && newData.val().length <= 40"
+            }
+          }
+        },
+        // c: the cards you own. d: decks and card lists. r: the step it was written in, v: the record itself (none: removed).
+        "c": {
+          ".indexOn": ["r"],
+          "$k": {
+            ".write": "auth != null && auth.uid === $uid && newData.child('r').val() === newData.parent().parent().child('rev/c').val() && newData.child('r').val() === (data.parent().parent().child('rev/c').exists() ? data.parent().parent().child('rev/c').val() + 1 : 1)",
+            "r": { ".validate": "newData.isNumber()" },
+            "v": { ".validate": "newData.isString() && newData.val().length <= 4000" },
+            "$other": { ".validate": false }
+          }
+        },
+        "d": {
+          ".indexOn": ["r"],
+          "$k": {
+            ".write": "auth != null && auth.uid === $uid && newData.child('r').val() === newData.parent().parent().child('rev/d').val() && newData.child('r').val() === (data.parent().parent().child('rev/d').exists() ? data.parent().parent().child('rev/d').val() + 1 : 1)",
+            "r": { ".validate": "newData.isNumber()" },
+            "v": { ".validate": "newData.isString() && newData.val().length <= 1000000" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
