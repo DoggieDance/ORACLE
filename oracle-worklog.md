@@ -6976,3 +6976,45 @@ all. Nothing refused.
 **Tested.** `line-test.cjs`: the line against a made-up Scryfall that locks out whoever asks too often, with a made-up clock, 12,000 random situations: every search ends, never two starts within half a second, silence
 after a refusal; also with runs of 40 lookups in between. It found one fault (a short loss of connection cut the waiting time after a refusal). The scanner's chat ran its own simulation with the real code of its
 lookups: 600 random mixes, all of them end, and a bunch of searches after a lost connection goes out one by one. `same-shelves.cjs`: the same cards on every shelf as in v8.91.
+
+## v8.93 — 31 Dec 2026 — Picks that do the math, and the deck's engine
+Asked by the owner: recognize efficient cards, find the best token makers and the best ways to upgrade those tokens, see the engine of a deck and suggest what it is missing, catch the
+nuances. And: is it better to go on with commander studies, or to read the cards? Reading the cards won: it works for all 3,738 commanders and for new sets without anybody writing anything.
+
+**What is new on screen.** The picks are in a new order, and most cards say what they do for this deck in numbers ("About 4 damage a turn", "3 Goblins for 3 mana"). Below them stands "This deck's
+engine": up to three things the deck runs on (tokens, a tribe, sacrifice, counters, card draw, spells …) and for each the steps that make it, make it better and get something out of it, with the deck's
+own cards and the best ones to add. The counts follow the deck at once; a row stays as it is until "New picks". The scouting report has the engine of the commander alone.
+
+**Where it lives.** Everything about the cards is in `oracle-data/suggest/flow/`:
+- `read.js` turns a card's text into abilities with numbers (when, how often, what, for how much). It runs in the weekly job only.
+- `econ.js` makes a small economy of the deck: what it produces in a turn, what each thing is worth there, and what a card adds for its mana. A token is worth more in a deck that uses tokens.
+- `engine.js` finds what the deck runs on, `words.js` writes the phrases, `pick.js` puts the cards in order.
+- `build.py` puts the last four into the page as `makeFlow`; the job checks its new data with the same files.
+- The job writes two more files for each version: `flow.json` (what each card does, 951 KB on the way) and `picks.json` (the learned questions and the known loops, 141 KB). Without them, or if they are
+  broken, the app shows the order of v8.92 and no engine.
+
+**The order.** Three questions, each learned from its own source: how strong is the card here, how well does it fit, and do decks like this one play it. 3 parts fit, 1 part strength, and the third counts more the
+fuller the deck is. Cards that close a known loop with cards the deck has go up. `blend.json` holds what was learned; don't change it without a new blind test.
+
+**Does it get better?** Tested blind three times, each time on 96 other commanders with 0, 12 or 30 cards in the deck; AI readers rated every card without knowing which list it came from.
+- The last test, with exactly this order: strength 5.96 to 6.66 of 10 (better for 90 of 96 commanders, worse for 3), fit 1.85 to 2.04 of 3 (better for 64, worse for 19). Poor cards among the first twelve: 1.0 to 0.4.
+- The two tests before, with earlier versions: strength +.59 and +.48, fit +.15 and +.01. After the second one the fit was given more weight.
+- Official decks with hidden cards, 65 of them that nothing had learned from: a tie with v8.92 (the first 40 hold 27.6 % with a nearly full deck, before 26.6 %). Official decks aren't built from the strongest cards.
+- After the last test only misread cards were corrected (169 of 32,654), no weight was touched: the first twelve picks of 264 decks are the same to 99.6 %.
+- What it says was checked by separate AI readers with other commanders each time. In the last round 181 of 215 phrases were fully right, 31 left something out (mostly a condition) and 3 were wrong; of 200 cards in the engine 173 were
+  right, 22 debatable, 5 wrong. The wrong ones are corrected, and others like them are likely.
+- The limits: the judges are AI, and lands are still not suggested.
+
+**Good to know.**
+- Cards are numbered by how much they are played inside each version of the data, so flow.json and picks.json must come from the same run as cards.bin.
+- `FORM` in `build.mjs`: raise it when the files of a version change, and the next run renews them, however fresh they are.
+- A change to read.js: compare the first picks of many decks before and after (`flow/first12.cjs` in the workshop folder `oracle-suggest`). One typo there once changed 277 cards.
+- Loops come from the app's own list (Commander Spellbook). Their name is what you get ("Endless creatures with haste"), not how many spells it counts as.
+- Memory, the whole app in Safari's engine on a PC, four decks opened one after the other: 100 MB at the start in both versions, up to 380 MB in v8.92 and about 510 MB in v8.93. So the worker leaves when nobody needs it: after
+  90 seconds without a question, at once when a phone shows something else, and when the camera starts (`Suggest.rest()` in 3-scanner.js). Then the new version is below the old one (326 against 374 MB). If a question is open at that moment, it still gets its answer, and the worker goes right after (found by the scanner chat). The next question brings it back in
+  about a second. `flow/memworker.cjs`, `flow/memory.cjs` and `v3/memweb.cjs` in the workshop folder measure it.
+- To save memory, cards share their lists, filters and sets of types (`share` in pick.js, `profile` and `loose` in econ.js, `tribesOf` in suggest.js). Never change such a list or set: copy it first.
+- EDHREC was not read by script; its terms don't allow it.
+- **Turned away by Scryfall: half a minute of quiet** (ready since 30 Dec 2026, in `parts/1-collection.js`, `2-engine.js`, `3-scanner.js`; goes out with the next version). Scryfall takes two searches or lookups a second, shuts out whoever asks more for 30 seconds, and may ban an app that goes on asking (scryfall.com/docs/api/rate-limits). The app's own lookups (scanned cards, prices, printings, imports) used to ask again after 1.2, 4, 12 and 25 seconds. Now: two quick tries, because to a browser a refusal looks like a lost connection; if both fail and our own data site answers (one small HEAD request), it isn't the connection, and nobody asks before 31 seconds are over (`Quiet` in `2-engine.js`). A refusal that can be read (429) means quiet at once. When the connection itself goes, the wait ends at once and the app says so.
+  - MEASURED in the simulation (`lookups.cjs`, real code, made-up clock): turned away for 20 seconds, five lookups waiting: 1 to 3 requests in vain instead of 8; if every request in that time starts the half minute anew: all five come after 34 to 40 seconds, before none came. 2,000 random mixes: every lookup ends, never more than two starts within a second.
+  - In the browser: `t17`, `p1`, `u1`, `u2`, `u3`, `b6 pick`, `b7 out`, `a6`, `a7`, `ways scan`, `quick` all pass; `p1`, `b6 pick` and `b7 out` in Safari's engine, too. A printings list that gets no answer says so after 37 seconds instead of 18.
