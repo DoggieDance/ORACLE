@@ -7018,3 +7018,44 @@ fuller the deck is. Cards that close a known loop with cards the deck has go up.
 - **Turned away by Scryfall: half a minute of quiet** (ready since 30 Dec 2026, in `parts/1-collection.js`, `2-engine.js`, `3-scanner.js`; goes out with the next version). Scryfall takes two searches or lookups a second, shuts out whoever asks more for 30 seconds, and may ban an app that goes on asking (scryfall.com/docs/api/rate-limits). The app's own lookups (scanned cards, prices, printings, imports) used to ask again after 1.2, 4, 12 and 25 seconds. Now: two quick tries, because to a browser a refusal looks like a lost connection; if both fail and our own data site answers (one small HEAD request), it isn't the connection, and nobody asks before 31 seconds are over (`Quiet` in `2-engine.js`). A refusal that can be read (429) means quiet at once. When the connection itself goes, the wait ends at once and the app says so.
   - MEASURED in the simulation (`lookups.cjs`, real code, made-up clock): turned away for 20 seconds, five lookups waiting: 1 to 3 requests in vain instead of 8; if every request in that time starts the half minute anew: all five come after 34 to 40 seconds, before none came. 2,000 random mixes: every lookup ends, never more than two starts within a second.
   - In the browser: `t17`, `p1`, `u1`, `u2`, `u3`, `b6 pick`, `b7 out`, `a6`, `a7`, `ways scan`, `quick` all pass; `p1`, `b6 pick` and `b7 out` in Safari's engine, too. A printings list that gets no answer says so after 37 seconds instead of 18.
+
+## v8.94 — 1 Jan 2027 — The commander comes first: the Deck brief, and a Workshop built around it
+Asked by the owner: "Staples needs to be a separate thing unless a staple is better than most for a current deck. I would like the app to help with the hard part of deck building which is finding the best lesser played cards
+that propel your commander", and "when you open a deck with just a commander an intro screen pops up telling you what the commander does and the engines or effects to build around and then you select those effects".
+A first v8.94 was finished on 1 Jan 2027 and not released: it planned whole decks well but had become generic (60 % of its first picks were among the 300 most played cards). This is the second one.
+
+**What is new on screen.**
+- **Deck brief** (`.bf-*` in `8-suggest.js`): opens by itself for a deck that is only a commander. What the commander does in plain words, three to six effects to build around with three cards each; choose one or more, skip, or come
+  back later. The choice is saved with the deck (`deck.build`: names of the chosen effects, `[]` = skipped, dropped when the commander changes).
+- **The Workshop** starts with the chosen effects (none chosen: the heart of the brief), one row each with how far the deck is, then "What this deck needs" (lands and five jobs, one tap for the basics, ways to win), then
+  **Staples** in a row of their own. Everything older waits behind "Browse". "Hidden gems" shows only lesser-played cards.
+- Each card has a short line of its own. "Ways to win" starts with cards that go endless together with the commander or the deck. The Deck Doctor counts by the same reading as the picks.
+
+**Where it lives.** `oracle-data/suggest/`: `flow/pick.js` the order (`around()` = the brief, `worthFx()` = what a card of a chosen effect is worth, `STAPLE`), `flow/plan.js` what the deck still needs (chosen effects are roles with a lid,
+early mana, answers to artifacts and enchantments, no more than so many cards at one mana value), `flow/lands.js`, `flow/engine.js`, `flow/words.js`. Only for the job: `reader/` (the strict reader of card texts), `expert/` (briefs, plans,
+ratings, lines, needs, lands, every card's facts). New files per version: `plan.bin`, `plans.json` and `b/000.json` to `b/127.json` (the briefs, packed; a deck loads one of them). The index is `index-3.json`; the old `index.json` and its
+data stay for v8.93. If a file is missing or broken the app shows the order of v8.92. **A commander without a brief** (today that is most of the 3,738) gets the same Workshop with the engine worked out by the job; nothing opens by itself, staples still stand apart. Those picks are about as generic as v8.93's
+(32 % of the first 12 among the 300 most played cards, v8.93 35 %); briefs made from the reading itself are the next step, for every commander.
+
+**The reading.** Every one of the 3,716 commanders with text was checked on its own by strict readers: 96.7 % without any fault, 121 small slips and 1 real mistake, all corrected. The 557 that read differently afterwards: 97.3 % without fault,
+15 small slips, no real mistake, corrected too. Hidden test mistakes caught: 67 of 70. Ordinary cards were not checked one by one.
+
+**The briefs.** 263 so far (the cards played most come first, so famous commanders like Atraxa may still be missing), each written by an AI deck builder from the commander's text and a shortlist out of our own data, every sentence checked by a second reader. The writer picks and orders the first 8 to 12 cards of an effect; behind them come
+the cards in an order learned from blind marks (`v95/rank/`). `avoid`: cards that look right and work against this commander are never shown.
+
+**Does it get better?** Yes, for commanders with a brief. Final blind test on 48 commanders nobody had looked at before, settings locked, AI judges who didn't know which version made what:
+| | live v8.93 | first v8.94 | this one |
+|---|---|---|---|
+| whole deck: "would you play it?" (of 10) | 4.3 | 7.1 | **8.4** |
+| best of the three for | 0 | 4 | **44 of 48** |
+| first 12 cards: clearly there because of the commander | 41 % | 36 % | **82 %** |
+| first 12 cards: hardly because of it | 16 % | 19 % | **0 %** |
+| first 12 cards: good lesser-played ones | 2.3 | 1.7 | **4.8** |
+Its decks beat v8.93's for 48 of 48. The price: single cards are a little weaker than in the first v8.94 (7.5 against 8.3), which leaned on staples.
+
+**Good to know.**
+- All of it was built in `oracle-suggest/v94/` and `v95/`; how it works, what was measured and how: `oracle-suggest/next/METHOD-95.md` (and `METHOD-94.md` for the planner). Put together by `oracle-suggest/ship/next94.py`.
+- The limits: the judges are AI; price and power level are not asked for yet.
+- A brief that came by itself lost its ticks when somebody looked at one of its cards; the scanner chat found it before the release. It now stays open under the card (`briefUp`, `busy` in `BriefGate`); `briefflow.cjs` checks it.
+- `build.py` now stops when two things in the page share a name or a script can't be parsed. It found `copyText`, which existed twice (the collection's one is `copyList` now).
+- phase.rs (MIT), Scryfall's tags and Commander Spellbook are credited in `suggest/THANKS.md`.
